@@ -1529,7 +1529,10 @@ por defecto solo el líder):</p>
 <li><strong>Apuesta de experiencia:</strong> el perdedor se la da al ganador. No respeta los niveles seguros, así que el perdedor
   puede bajar de nivel.</li>
 <li><strong>Cuenta para el KDR:</strong> si las kills de la guerra cuentan.</li>
-<li><strong>Habilidades:</strong> solo con ComplexSkills; desactivadas = no se pueden usar las habilidades activas.</li>
+<li><strong>Habilidades:</strong> solo con ComplexSkills; desactivadas = ComplexSkills se apaga por completo para los jugadores
+  mientras están en la arena: atributos, pasivas, clase, habilidad activa y experiencia. Todo vuelve al salir.</li>
+<li><strong>Items:</strong> cada item de <code>war.negotiable-items</code> se puede permitir o prohibir (al principio, todos permitidos). El
+  otro clan ve los prohibidos en el desafío antes de aceptar.</li>
 </ul>
 <p>Cualquier clan puede desafiar a cualquier otro. El otro clan tiene 5 minutos para responder con
 <code>/clan war accept|deny [clan]</code> o con los botones del chat. Quien desafió puede retirarlo con <code>/clan war cancel</code>.</p>
@@ -1548,8 +1551,8 @@ están ocupadas, la guerra espera una libre.</p>
 <li>Los jugadores reciben el kit, van a los puntos de su equipo y quedan congelados 5 segundos.</li>
 <li>Se pelea en modo aventura. Nadie puede poner ni romper bloques, abrir contenedores, tirar ni levantar items, ni
   salir de la arena. Los items del kit llevan una marca invisible: si alguno aparece fuera de una guerra, se borra.</li>
-<li><strong>Items bloqueados</strong> (<code>war.blocked-items</code>): perlas de ender, manzanas doradas, cargas de viento, tótems y frutas
-  chorus por defecto. No se pueden usar elytras.</li>
+<li><strong>Los items prohibidos</strong> (los pactados en el desafío) no se pueden comer ni usar. Un tótem prohibido no salva, y
+  las elytras prohibidas no planean.</li>
 <li><strong>Los comandos están bloqueados</strong>, salvo <code>/clan war surrender</code> y <code>war.allowed-commands</code>.</li>
 <li>Un jugador que iba a morir pasa a <strong>espectador</strong> dentro de la arena hasta que termina la ronda: sin pantalla de
   muerte y sin soltar nada. Salir del servidor o <code>/clan war surrender</code> cuenta como eliminado.</li>
@@ -1622,9 +1625,9 @@ para otra guerra.</p>
 <td>Comandos que se pueden usar en una guerra</td>
 </tr>
 <tr>
-<td><code>blocked-items</code></td>
-<td>ver arriba</td>
-<td>Items que no se pueden usar en la arena</td>
+<td><code>negotiable-items</code></td>
+<td>manzana dorada, manzana encantada, tótem, elytra, perla de ender, fruta chorus, carga de viento</td>
+<td>Items que cada desafío permite o prohíbe (el nombre viejo <code>blocked-items</code> se sigue leyendo)</td>
 </tr>
 <tr>
 <td><code>broadcast</code></td>

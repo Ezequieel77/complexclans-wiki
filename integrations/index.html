@@ -1309,7 +1309,9 @@ Vault works. If the economy fails during a withdrawal, the money goes back to th
   domain, area effects...): helpful effects reach them and harmful ones don't. <code>complexskills.allied-clans: true</code>
   adds members of allied clans. <code>complexskills.clan-allies: false</code> turns it off.</li>
 <li><strong>Arena wars.</strong> Inside a war only teammates count as allies. The proposal has an <strong>Abilities</strong> option: when off,
-  active abilities can't be used in that war. Passive attributes (strength, health...) still apply.</li>
+  ComplexSkills is fully turned off for the players while they are in the arena (attributes, passives, class, active
+  ability, experience), like in its <code>disabled-worlds</code>. It needs a ComplexSkills with the <code>setSuspended</code> API; with an
+  older one only the active ability is blocked (a warning shows in the console).</li>
 </ul>
 <h2 id="worldguard-and-other-protection-plugins">WorldGuard and other protection plugins<a class="headerlink" href="#worldguard-and-other-protection-plugins" title="Permanent link">&para;</a></h2>
 <p>Friendly fire and the arena rules only <strong>cancel</strong> damage, they never allow it: if WorldGuard blocks PvP somewhere,

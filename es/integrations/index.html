@@ -1310,8 +1310,10 @@ compatible con Vault. Si la economía falla durante un retiro, el dinero vuelve 
   <code>complexskills.allied-clans: true</code> suma a los integrantes de clanes aliados. <code>complexskills.clan-allies: false</code> lo
   desactiva.</li>
 <li><strong>Guerras en arena.</strong> Dentro de una guerra solo cuentan como aliados los del mismo equipo. La propuesta tiene la
-  opción <strong>Habilidades</strong>: si está desactivada, no se pueden usar habilidades activas en esa guerra. Los atributos
-  pasivos (fuerza, vida...) siguen aplicando.</li>
+  opción <strong>Habilidades</strong>: si está desactivada, ComplexSkills se apaga por completo para los jugadores mientras están
+  en la arena (atributos, pasivas, clase, habilidad activa, experiencia), como en sus <code>disabled-worlds</code>. Hace falta un
+  ComplexSkills con la API <code>setSuspended</code>; con uno más viejo solo se bloquea la habilidad activa (sale un aviso en la
+  consola).</li>
 </ul>
 <h2 id="worldguard-y-otros-plugins-de-proteccion">WorldGuard y otros plugins de protección<a class="headerlink" href="#worldguard-y-otros-plugins-de-proteccion" title="Permanent link">&para;</a></h2>
 <p>El friendly fire y las reglas de la arena solo <strong>cancelan</strong> daño, nunca lo permiten: si WorldGuard bloquea el PvP en

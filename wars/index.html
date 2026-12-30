@@ -1528,7 +1528,10 @@ default only the leader):</p>
 <li><strong>Money bet:</strong> the same amount from each bank.</li>
 <li><strong>Experience bet:</strong> the loser gives it to the winner. It ignores safe levels, so the loser can drop levels.</li>
 <li><strong>Counts for KDR:</strong> whether kills in the war count.</li>
-<li><strong>Abilities:</strong> only with ComplexSkills; off = active abilities can't be used.</li>
+<li><strong>Abilities:</strong> only with ComplexSkills; off = ComplexSkills is fully turned off for the players while they are in
+  the arena: attributes, passives, class, active ability and experience. Everything comes back when they leave.</li>
+<li><strong>Items:</strong> each item in <code>war.negotiable-items</code> can be allowed or banned (all allowed at first). The other clan
+  sees the banned ones in the challenge before accepting.</li>
 </ul>
 <p>Any clan can challenge any other. The other clan has 5 minutes to answer with <code>/clan war accept|deny [clan]</code> or the
 chat buttons. The challenger can withdraw it with <code>/clan war cancel</code>.</p>
@@ -1546,8 +1549,8 @@ ready in time, the war is cancelled the same way. If every arena is busy, the wa
 <li>Players get the kit, are taken to their team's spawns and stay frozen for 5 seconds.</li>
 <li>Players fight in adventure mode. Nobody can place or break blocks, open containers, drop or pick up items, or
   leave the arena. Kit items carry an invisible mark: if one ever shows up outside a war, it is deleted.</li>
-<li><strong>Blocked items</strong> (<code>war.blocked-items</code>): ender pearls, golden apples, wind charges, totems and chorus fruit by
-  default. Elytra can't be used.</li>
+<li><strong>Banned items</strong> (the ones agreed in the challenge) can't be eaten or used. A banned totem doesn't save you, and
+  banned elytra don't glide.</li>
 <li><strong>Commands are blocked</strong>, except <code>/clan war surrender</code> and <code>war.allowed-commands</code>.</li>
 <li>A player who would die becomes a <strong>spectator</strong> inside the arena until the round ends: no death screen, nothing
   dropped. Leaving the server or <code>/clan war surrender</code> counts as out.</li>
@@ -1618,9 +1621,9 @@ and, with <code>war.broadcast</code>, to the whole server. The same two clans mu
 <td>Commands still allowed in a war</td>
 </tr>
 <tr>
-<td><code>blocked-items</code></td>
-<td>see above</td>
-<td>Items that can't be used in the arena</td>
+<td><code>negotiable-items</code></td>
+<td>golden apple, enchanted golden apple, totem, elytra, ender pearl, chorus fruit, wind charge</td>
+<td>Items each challenge allows or bans (old name <code>blocked-items</code> is still read)</td>
 </tr>
 <tr>
 <td><code>broadcast</code></td>
