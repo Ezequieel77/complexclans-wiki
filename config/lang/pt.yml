@@ -809,7 +809,7 @@ confirm-menu:
     info: {name: "<c:warning>Se render na raid de <clan>", lore: ["<c:muted>Vocês entregam <c:value><count></c> chunk(s) da borda", "<c:muted>escolhidos ao acaso."]}
     confirm: {name: "<c:error>Render-se"}
   war:
-    info: {name: "<c:error>Guerra contra <target>", lore: ["<c:muted>Arena: <c:value><arena></c> · Kit: <c:value><kit>", "<c:muted>Jogadores: <c:value><size></c> vs <c:value><size></c> · <rounds>", "<c:muted>Aposta: <c:money><money></c> e <c:value><xp></c> de experiência cada", "<c:muted>KDR: <kdr></c> <c:muted>· Habilidades: <skills>", "", "<c:muted>Eles têm alguns minutos para aceitar."]}
+    info: {name: "<c:error>Guerra contra <target>", lore: ["<c:muted>Arena: <c:value><arena></c> · Kit: <c:value><kit>", "<c:muted>Jogadores: <c:value><size></c> vs <c:value><size></c> · <rounds>", "<c:muted>Aposta: <c:money><money></c> e <c:value><xp></c> de experiência cada", "<c:muted>KDR: <kdr></c> <c:muted>· Habilidades: <skills>", "<c:muted>Itens proibidos: <c:value><items>", "", "<c:muted>Eles têm alguns minutos para aceitar."]}
     confirm: {name: "<c:error>Enviar o desafio"}
   war-cancel:
     info: {name: "<c:warning>Cancelar a guerra", lore: ["<c:muted>Os dois clãs recebem a aposta de volta (<c:money><amount></c>)."]}
@@ -1181,7 +1181,7 @@ menus:
     random: "qualquer arena livre"
     one-round: "1 rodada"
     best-of-three: "melhor de 3"
-    info: {name: "<c:error><clan> vs <target>", lore: ["<c:muted>Arena: <c:value><arena>", "<c:muted>Kit: <c:value><kit>", "<c:muted>Jogadores: <c:value><size></c> cada · <rounds>", "<c:muted>Aposta: <c:money><money></c> e <c:value><xp></c> xp cada", "<c:muted>KDR: <kdr></c> <c:muted>· Habilidades: <skills>"]}
+    info: {name: "<c:error><clan> vs <target>", lore: ["<c:muted>Arena: <c:value><arena>", "<c:muted>Kit: <c:value><kit>", "<c:muted>Jogadores: <c:value><size></c> cada · <rounds>", "<c:muted>Aposta: <c:money><money></c> e <c:value><xp></c> xp cada", "<c:muted>KDR: <kdr></c> <c:muted>· Habilidades: <skills>", "<c:muted>Itens proibidos: <c:value><items>"]}
     arena: {name: "<c:text>Arena: <c:value><arena>", lore: ["<c:action>Clique: próxima · Clique direito: anterior"]}
     kit: {name: "<c:text>Kit: <c:value><kit>", lore: ["<c:muted>Todos lutam com este kit:", "<c:muted>os seus itens ficam guardados.", "", "<c:action>Clique: próximo · Clique direito: anterior", "<c:action>Shift + clique: ver o kit"]}
     size: {name: "<c:text>Jogadores: <c:value><size></c> <c:muted>vs</c> <c:value><size>", lore: ["<c:muted>Até <max> por time (depois de <max>, volta a 1).", "", "<c:action>Clique: +1 · Clique direito: -1"]}
@@ -1189,8 +1189,19 @@ menus:
     money: {name: "<c:text>Aposta em dinheiro: <c:money><money>", lore: ["<c:muted>Do banco de cada clã, retida até", "<c:muted>o final. O vencedor leva as duas.", "", "<c:action>Clique: mudar"]}
     xp: {name: "<c:text>Aposta de experiência: <c:value><xp>", lore: ["<c:muted>O perdedor a entrega ao vencedor.", "<c:muted>Os níveis seguros não protegem.", "", "<c:action>Clique: mudar"]}
     kdr: {name: "<c:text>Conta para o KDR: <kdr>", lore: ["<c:action>Clique: mudar"]}
-    skills: {name: "<c:text>Habilidades (ComplexSkills): <skills>", lore: ["<c:muted>Desativadas: as habilidades ativas não podem ser usadas.", "", "<c:action>Clique: mudar"]}
+    skills: {name: "<c:text>Habilidades (ComplexSkills): <skills>", lore: ["<c:muted>Desativadas: o ComplexSkills é desligado na", "<c:muted>arena (stats, passivas, classe, habilidade).", "", "<c:action>Clique: mudar"]}
+    items: {name: "<c:text>Itens: <c:value><blocked>/<total></c> <c:muted>proibidos", lore: ["<c:muted>Proibidos: <c:value><items>", "", "<c:action>Clique: escolher quais itens são permitidos"]}
+    no-items: "nenhum"
     send: {name: "<c:error>Enviar o desafio", lore: ["<c:muted>O outro clã aceita ou recusa."]}
+    back: {name: "<c:muted>Voltar"}
+  war-items:
+    title: "Itens na guerra"
+    list:
+      allowed: {name: "<c:success>✔ <item>", lore: ["<c:success>Permitido", "", "<c:action>Clique: proibir"]}
+      blocked: {name: "<c:error>✘ <item>", lore: ["<c:error>Proibido", "", "<c:action>Clique: permitir"]}
+      empty: {name: "<c:muted>Não há itens para combinar (war.negotiable-items)"}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
     back: {name: "<c:muted>Voltar"}
   war-pick:
     title: "Seus jogadores (<count>/<size>)"
@@ -1364,7 +1375,7 @@ raid:
   status-target: "<c:muted> Captura do alvo: faltam <c:value><points></c>"
 
 war:
-  challenged: "<c:error><c:clan><clan></c> desafia o seu clã para uma guerra em arena! <c:muted><size> vs <size>, <rounds> rodada(s), kit <c:value><kit></c><c:muted>, aposta <c:money><money></c><c:muted> e <xp> xp cada, KDR <kdr>, habilidades <skills>. Vocês têm <time>. <click:run_command:'/clan war accept <clan>'><c:success>[Aceitar]</c></click> <click:run_command:'/clan war deny <clan>'><c:error>[Recusar]</c></click>"
+  challenged: "<c:error><c:clan><clan></c> desafia o seu clã para uma guerra em arena! <c:muted><size> vs <size>, <rounds> rodada(s), kit <c:value><kit></c><c:muted>, aposta <c:money><money></c><c:muted> e <xp> xp cada, KDR <kdr>, habilidades <skills>, itens proibidos <items>. Vocês têm <time>. <click:run_command:'/clan war accept <clan>'><c:success>[Aceitar]</c></click> <click:run_command:'/clan war deny <clan>'><c:error>[Recusar]</c></click>"
   challenged-broadcast: "<c:warning><c:clan><clan></c> desafiou o seu clã para uma guerra em arena."
   challenge-broadcast: "<c:text><c:player><actor></c> desafiou <c:clan><target></c> para uma guerra em arena."
   challenge-sent: "<c:success>Desafio enviado para <c:clan><clan></c>. Eles têm <time> para responder."
@@ -1416,7 +1427,7 @@ war:
   command-blocked: "<c:error>Você não pode usar comandos durante a guerra. Para sair: <click:run_command:'/clan war surrender'><c:action>/clan war surrender</c></click>"
   arena-closed: "<c:error>Essa arena está fechada."
   teleport-blocked: "<c:error>Você não pode sair da arena durante a guerra."
-  item-blocked: "<c:error>Esse item não pode ser usado na arena."
+  item-blocked: "<c:error>Esse item foi proibido nesta guerra."
   skills-blocked: "<c:error>As habilidades estão desativadas nesta guerra."
   status-none: "<c:text>Seu clã não está em uma guerra em arena. <c:muted>/clan war <clan> para desafiar um."
   status-record: "<c:muted> Guerras vencidas: <c:value><won></c> <c:muted>· perdidas: <c:value><lost>"
@@ -1425,7 +1436,7 @@ war:
   status-picking: "<c:text>Guerra contra <c:clan><clan></c>: escolhendo jogadores. Prontos: <c:value><count>/<size></c> <c:muted>(deles <other>/<size>, restam <time>)</c> <click:run_command:'/clan war pick'><c:action>[Escolher]</c></click>"
   status-queued: "<c:text>Guerra contra <c:clan><clan></c>: todos estão prontos, esperando uma arena livre."
   status-fight: "<c:text>Guerra contra <c:clan><clan></c> em <c:value><arena></c>: rodada <round>/<rounds>, placar <c:value><score></c>. Vivos: <c:value><alive></c> vs <c:value><enemies></c> <c:muted>(<time>)"
-  status-rules: "<c:muted> Kit <kit> · <size> vs <size> · aposta <money> e <xp> xp · KDR <kdr> · habilidades <skills>"
+  status-rules: "<c:muted> Kit <kit> · <size> vs <size> · aposta <money> e <xp> xp · KDR <kdr> · habilidades <skills> · itens proibidos <items>"
   top-header: "<c:text>Guerras em arena vencidas"
   top-empty: "<c:muted> Nenhuma guerra ainda."
   top-line: "<c:muted> <position>. <c:clan><clan></c> [<tag>] <c:value><won></c> <c:muted>vencidas · <lost> perdidas"

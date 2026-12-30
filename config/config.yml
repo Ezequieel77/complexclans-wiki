@@ -349,8 +349,10 @@ war:
   max-xp-bet: 0
   # Commands players in a war can still use (start of the command, without "/"). /clan war surrender always works.
   allowed-commands: []
-  # Items that can't be used in the arena.
-  blocked-items: [ender_pearl, golden_apple, enchanted_golden_apple, wind_charge, totem_of_undying, chorus_fruit]
+  # Items the clans agree on in each challenge: the challenger marks each one as allowed or banned in the war menu
+  # (all allowed at first) and the other clan sees the list before accepting. Banned ones can't be eaten or used in the
+  # arena (a banned totem doesn't save you, banned elytra don't glide). (Old name: blocked-items, still read.)
+  negotiable-items: [golden_apple, enchanted_golden_apple, totem_of_undying, elytra, ender_pearl, chorus_fruit, wind_charge]
   # Announce the result to the whole server.
   broadcast: true
 

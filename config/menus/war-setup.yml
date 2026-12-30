@@ -33,8 +33,11 @@ elements:
   kdr:
     slot: 16
     material: skeleton_skull
+  items:
+    slot: 21
+    material: golden_apple
   skills:
-    slot: 22
+    slot: 23
     material: enchanted_book
   back:
     slot: 27
