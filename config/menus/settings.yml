@@ -1,0 +1,28 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Settings
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.settings...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 5
+filler: gray_stained_glass_pane
+elements:
+  list:
+    slots: ["10-16", "19-25"]
+  join-mode:
+    slot: 28
+    material: oak_fence_gate
+  requirements:
+    slot: 30
+    material: hopper
+  description:
+    slot: 32
+    material: writable_book
+  competitive:
+    slot: 34
+    material: diamond_sword
+  back:
+    slot: 40
+    material: arrow

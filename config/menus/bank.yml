@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Bank
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.bank...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 4
+filler: gray_stained_glass_pane
+elements:
+  balance:
+    slot: 4
+    material: gold_block
+  deposit:
+    slot: 20
+    material: gold_ingot
+  withdraw:
+    slot: 21
+    material: gold_nugget
+  history:
+    slot: 23
+    material: book
+  capacity:
+    slot: 24
+    material: chest
+  back:
+    slot: 31
+    material: arrow

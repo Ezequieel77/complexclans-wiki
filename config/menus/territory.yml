@@ -1,0 +1,38 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Territory
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.territory...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 5
+filler: gray_stained_glass_pane
+elements:
+  info:
+    slot: 4
+    material: grass_block
+  claim:
+    slot: 19
+    material: lime_dye
+  unclaim:
+    slot: 21
+    material: red_dye
+  map:
+    slot: 23
+    material: filled_map
+  sections:
+    slot: 25
+    material: map
+  upgrades:
+    slot: 29
+    material: beacon
+  chest:
+    slot: 31
+    material: chest
+  raid:
+    slot: 33
+    material: iron_sword
+  back:
+    slot: 40
+    material: arrow

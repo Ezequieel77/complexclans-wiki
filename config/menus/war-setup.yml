@@ -1,0 +1,44 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Arena war proposal
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.war-setup...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 4
+filler: gray_stained_glass_pane
+elements:
+  info:
+    slot: 4
+    material: paper
+  arena:
+    slot: 10
+    material: map
+  kit:
+    slot: 11
+    material: iron_chestplate
+  size:
+    slot: 12
+    material: player_head
+  rounds:
+    slot: 13
+    material: clock
+  money:
+    slot: 14
+    material: gold_ingot
+  xp:
+    slot: 15
+    material: experience_bottle
+  kdr:
+    slot: 16
+    material: skeleton_skull
+  skills:
+    slot: 22
+    material: enchanted_book
+  back:
+    slot: 27
+    material: arrow
+  send:
+    slot: 31
+    material: crossbow

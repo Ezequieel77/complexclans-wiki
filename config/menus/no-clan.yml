@@ -1,0 +1,23 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: No clan
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.no-clan...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 3
+filler: gray_stained_glass_pane
+elements:
+  create:
+    slot: 11
+    material: white_banner
+  invitations:
+    slot: 13
+    material: paper
+  list:
+    slot: 15
+    material: bookshelf
+  close:
+    slot: 22
+    material: barrier

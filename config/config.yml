@@ -1,0 +1,391 @@
+# ═══════════════════════════════════════════════════════════════
+#  ComplexClans
+# ═══════════════════════════════════════════════════════════════
+# /clanadmin reload applies every change here, except "storage" (that needs a restart).
+# Amounts of money accept 1500, 1,500, 1500.50, 10k, 2.5m. Times accept 30s, 5m, 2h, 1d, 1h30m (or seconds).
+
+# Language of the server: en, es, pt (Brazilian Portuguese), or any lang/<code>.yml you create (copy en.yml and translate it).
+language: en
+# true = each player sees the messages in the language of their Minecraft client (if that lang file exists);
+# false = everyone sees "language".
+client-language: false
+
+storage:
+  # sqlite (a file in the plugin folder, nothing to set up) or mysql (MySQL / MariaDB).
+  # One database per server: two servers must not share the same clan tables.
+  type: sqlite
+  file: data.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: complexclans
+    username: root
+    password: ''
+    pool-size: 6
+    properties: useUnicode=true&characterEncoding=utf8
+
+names:
+  # Clan names and tags: length and allowed characters (a Java regular expression).
+  # Names and tags are unique, ignoring upper/lower case.
+  name-min: 3
+  name-max: 24
+  name-pattern: '[A-Za-z0-9_]+'
+  tag-min: 2
+  tag-max: 5
+  tag-pattern: '[A-Za-z0-9]+'
+  # Words that can't be part of a name or tag (ignoring case).
+  blocked-words:
+  - admin
+  - staff
+  - owner
+  - mod
+  # What a player pays to create a clan (0 = free). Needs Vault.
+  create-cost: 0
+  # What the clan bank pays to change the name or the tag (0 = free), and the time between changes.
+  rename-cost: 0
+  rename-cooldown: 1d
+  # Maximum length of rank names.
+  rank-name-max: 16
+
+texts:
+  # Maximum visible length (without formatting) of descriptions.
+  clan-description-max: 120
+  member-description-max: 80
+  # Formatting players can use in descriptions and in the clan chat (with complexclans.description.format /
+  # chat.color-permission). Everything else (click, hover, insertion...) is always removed.
+  # Options: color (any color or hex), bold, italic, underlined, strikethrough, gradient, rainbow, reset.
+  allowed-tags:
+  - color
+  - bold
+  - italic
+  - underlined
+  - strikethrough
+  - gradient
+  - rainbow
+  - reset
+
+capacity:
+  # Members a new clan can have, and how many each upgrade adds.
+  initial: 10
+  per-upgrade: 1
+  # Price of the next upgrade, paid from the clan bank: price + price-increase x (upgrades already bought).
+  price: 1m
+  price-increase: 0
+  # Most upgrades a clan can buy (0 = no limit).
+  max-upgrades: 10
+  # Most members ANY clan can have (0 = no limit). If you lower it below what a clan bought, nobody is kicked and
+  # the clan keeps its upgrades, but nobody new can join while it is over the limit.
+  global-limit: 0
+
+bank:
+  # Limits in money (0 = no limit).
+  max-balance: 0
+  min-deposit: 1
+  max-deposit: 0
+  min-withdraw: 1
+  max-withdraw: 0
+  # When a clan with money in the bank is disbanded: true = the leader gets it, false = it is lost.
+  disband-to-leader: true
+  history-page-size: 10
+
+invitations:
+  # How long an invitation lasts, and most pending invitations per clan.
+  expire: 5m
+  max-pending: 10
+
+requests:
+  # Requests to join a clan with the "restricted" join mode: how long they last, most pending per clan, and how
+  # long a denied player waits before asking again.
+  expire: 1d
+  max-pending: 20
+  cooldown: 1h
+
+# Time a player must wait after leaving (or being kicked from) a clan before joining another one (0 = none).
+rejoin-cooldown: 0
+
+home:
+  # Seconds to wait before teleporting to a clan home (0 = instant). complexclans.home.bypass-warmup skips it.
+  warmup: 10
+  # Clans can buy upgrades (paid from the clan bank) that take 1 second off the wait each, down to min-warmup.
+  min-warmup: 2
+  warmup-upgrade-cost: 1m
+  # Creating a home is paid from the clan bank; deleting one is free.
+  create-cost: 5m
+  # Homes per clan.
+  max-homes: 2
+  cancel-on-move: true
+  cancel-on-damage: true
+  # Seconds a player counts as "in combat" after hitting or being hit by another player. In combat the clan home
+  # can't be used.
+  combat-seconds: 15
+  # Worlds where the clan home can't be set or used.
+  disabled-worlds: []
+
+chat:
+  # Clan chat format (MiniMessage + PlaceholderAPI). <tag>, <clan>, <rank>, <player>, <display> (display name),
+  # <message>.
+  format: '<c:chat>[<tag>]</c> <c:rank><rank></c> <c:player><player></c><c:muted>:</c> <c:chat><message></c>'
+  # What admins see with /clanadmin spy (and what goes to the console).
+  spy-format: '<c:muted>[Spy] [<clan>]</c> <c:player><player></c><c:muted>:</c> <c:text><message></c>'
+  # Ally chat format (/clan allychat): goes to the clan and all its allies. Same placeholders.
+  ally-format: '<c:success>[Ally]</c> <c:chat>[<tag>]</c> <c:player><player></c><c:muted>:</c> <c:success><message></c>'
+  # Bukkit permission to use formatting in the clan chat.
+  color-permission: complexclans.chat.color
+
+history:
+  # Days the clan history is kept (0 = forever). Bank transactions are always kept.
+  keep-days: 180
+  page-size: 10
+
+# Settings of a new clan (each clan can change them in /clan settings).
+clan-defaults:
+  invitations: true
+  requests: true
+  chat: true
+  connection-messages: true
+  friendly-fire: false
+  home: true
+  public-members: true
+  public-balance: false
+  public-description: true
+
+# Requirements a clan with the "restricted" join mode can ask for. Each clan picks which ones it uses.
+#   type: permission  -> permission: <bukkit permission>
+#   type: placeholder -> placeholder: <PlaceholderAPI placeholder> and min: <number> (or equals: <text>)
+# "name" is what players see (MiniMessage).
+requirements:
+  vip:
+    name: '<gold>VIP rank'
+    type: permission
+    permission: group.vip
+  playtime-10h:
+    name: '<aqua>10 hours played'
+    type: placeholder
+    placeholder: '%statistic_hours_played%'
+    min: 10
+
+levels:
+  # false = no levels: upgrades don't depend on the level and no experience is earned.
+  enabled: true
+  max-level: 30
+  # Experience to go from level 1 to 2, and how much more each next level costs.
+  # Level N -> N+1 costs base-cost + cost-increase x (N - 1). With 40 and 6, level 30 needs 3596 in total.
+  base-cost: 40
+  cost-increase: 6
+  # Once a clan reaches one of these levels, it can't drop below it.
+  safe-levels: [5, 10, 15, 20, 25, 30]
+  xp:
+    # Killing a player of another clan (players without a clan and allies give nothing).
+    kill-neutral: 10
+    kill-enemy: 20
+    # Competitive clans lose experience when a member is killed by a player of another clan:
+    # death-neutral (or death-enemy) + death-per-member x members of the clan. Big clans lose more.
+    death-neutral: 5
+    death-enemy: 15
+    death-per-member: 1
+    # Experience for killing the Ender Dragon, split between the clans by the damage of their members.
+    ender-dragon: 300
+    # Time before the same clan can get dragon experience again.
+    ender-dragon-cooldown: 24h
+  # The level at which each upgrade becomes usable (1st, 2nd, 3rd...). Clans still pay for them; the level only
+  # decides how many can be bought and used. If a clan drops a level, the extra upgrades stop working (nothing is
+  # deleted or refunded) until the level is back: nobody is kicked, but nobody new can join while over capacity;
+  # the newest homes are locked.
+  unlocks:
+    capacity: [3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
+    homes: [1, 10]
+    home-warmup: [2, 6, 10, 14, 18, 22, 26, 30]
+  anti-abuse:
+    # Most experience a clan can earn per day, and a single player can earn for their clan per day (0 = no limit).
+    # The day changes at 00:00, server time.
+    clan-daily-cap: 800
+    player-daily-cap: 200
+    # The same victim gives no experience (and takes none) to the same killer again within this time.
+    same-victim-cooldown: 30m
+    # No experience and no KDR between players with the same IP.
+    same-ip: true
+
+competitive:
+  # Clans in competitive mode appear in the monthly KDR ranking and lose experience when their members are killed
+  # by other clans. Turning it on resets the KDR of every member. The KDR of competitive clans is reset on the 1st
+  # of every month (server time), after saving the ranking of the month.
+  # Time between changes of the mode (it can't be turned off in combat either).
+  toggle-cooldown: 7d
+  # Kills a clan needs in the month to appear in the KDR ranking.
+  min-kills: 20
+  # Console commands for the top clans when a month closes. {clan}, {tag}, {leader}, {position}; with {player},
+  # the command runs once for each member.
+  rewards: {}
+  #  1:
+  #  - 'eco give {player} 100000'
+  #  2:
+  #  - 'eco give {player} 50000'
+
+relations:
+  # Most allies per clan (0 = no alliances).
+  max-allies: 3
+  # How long an alliance or peace proposal lasts.
+  request-expire: 5m
+  # Time before the relation between the same two clans can change again.
+  change-cooldown: 1h
+
+# ═══════════════════════════════════════════════════════════════
+#  Territory (claims, protection, base upgrades, clan chest)
+# ═══════════════════════════════════════════════════════════════
+territory:
+  enabled: true
+  # Worlds where clans can claim. Empty = every overworld (normal) world.
+  worlds: []
+  # Price of each chunk (from the clan bank) and % given back when it is released.
+  claim-cost: 5000000
+  unclaim-refund: 50
+  # Most chunks = clan level x this. A clan with more chunks than that is "in danger" and can be raided.
+  chunks-per-level: 1
+  # Free chunks that must stay between territories of different clans (diagonals count, allies too).
+  min-distance: 1
+  # Experience per chunk per day (does not count for the daily limit).
+  xp-per-chunk: 2
+  # true = clan homes can only be set inside the clan territory.
+  home-in-territory-only: false
+  # Protection of claimed chunks from things that aren't players. false = it works inside bases too.
+  # explosions: false = TNT, creepers, beds, end crystals... break blocks in bases (clans must protect them
+  # with walls, water or obsidian). Explosions coming from outside a base never break it while this is true.
+  protect:
+    explosions: true
+    fire-spread: true
+    pistons: true
+    liquids: true
+    hoppers: true
+    mob-griefing: true
+  # What allies and visitors (anyone else) can do in a territory.
+  # Options: build, break, containers, doors, redstone, animals, decorations, buckets, fire
+  allies: [doors]
+  visitors: []
+  upgrades:
+    # More experience from mobs killed by members inside the base: step % per level, up to max levels.
+    mob-xp:
+      step: 5
+      max: 6
+      cost: 3000000
+    # Faster crops inside the base (for anyone): step % per level, up to max levels.
+    crop-growth:
+      step: 5
+      max: 6
+      cost: 3000000
+    # Effects for members inside the base. Each buy or level up costs "cost". Every effect on uses one slot (level II too).
+    beacon:
+      cost: 5000000
+      max-active: 5
+      # true = allies inside the base get the effects too.
+      allies: false
+      # effect: max level (1 to 3)
+      effects:
+        speed: 2
+        haste: 2
+        resistance: 2
+        jump_boost: 2
+        strength: 2
+        regeneration: 1
+        fire_resistance: 1
+        hero_of_the_village: 3
+        invisibility: 1
+        luck: 3
+        night_vision: 1
+  # Shared clan chest (/clan chest). Opens anywhere. 1 row = 9 slots.
+  chest:
+    start-rows: 1
+    max-rows: 6
+    row-cost: 5000000
+  # Information about another clan (chunks, upgrades, effects, chest, online members). Never coordinates.
+  intel:
+    cost: 2500000
+    duration: 1h
+
+# ═══════════════════════════════════════════════════════════════
+#  Raids (/clan raid <clan>)
+# ═══════════════════════════════════════════════════════════════
+# A raid needs: both clans competitive, enemies, at least min-level, and the defender in danger (more chunks than
+# its level allows) and not protected. The defender can't refuse.
+raids:
+  min-level: 10
+  cost: 1000000
+  duration: 12h
+  # Points to take a chunk: each sneaking attacker inside the target chunk adds 1 per second.
+  capture-points: 300
+  # Points left when the defender gets an alert.
+  capture-alerts: [300, 240, 180, 120, 60, 30, 15, 10, 5]
+  # Experience lost per death between the two clans (no safe levels during raids), and the most per hour.
+  death-loss: 100
+  max-loss-per-hour: 500
+  # A taken chunk is shared for this long (only both clans can use it). Then it is free.
+  shared-time: 12h
+  # Raid protection after a raid; the defender can take revenge during revenge-time.
+  defender-protection: 24h
+  attacker-protection: 1h
+  revenge-time: 1h
+  # The attacker can surrender paying this; the defender gets the payout.
+  attacker-surrender-cost: 1500000
+  attacker-surrender-payout: 1000000
+
+# Arena wars (/clan war <clan>). Arenas and kits are made by the staff (/clanadmin arena, /clanadmin kit).
+# Players fight with a kit: their own items are saved before entering and given back after (also after a crash).
+war:
+  enabled: true
+  # Time the other clan has to accept, and the time both leaders have to pick and get their players ready.
+  accept-time: 5m
+  pick-time: 5m
+  # Time a picked player has to confirm.
+  confirm-time: 60s
+  # Time between two wars of the same two clans.
+  cooldown: 30m
+  # Seconds frozen in the spawn before each round.
+  countdown: 5
+  # Time limit of a round: when it ends, the team with more players alive wins the round.
+  round-time: 10m
+  # Most players per team.
+  max-size: 10
+  # Largest bets (0 = no limit). The money comes from the clan banks; the experience can make a clan lose levels.
+  max-money-bet: 0
+  max-xp-bet: 0
+  # Commands players in a war can still use (start of the command, without "/"). /clan war surrender always works.
+  allowed-commands: []
+  # Items that can't be used in the arena.
+  blocked-items: [ender_pearl, golden_apple, enchanted_golden_apple, wind_charge, totem_of_undying, chorus_fruit]
+  # Announce the result to the whole server.
+  broadcast: true
+
+# ComplexSkills (only if it is installed): who counts as an ally for abilities (healing aura, domain, area effects).
+complexskills:
+  # Members of the same clan.
+  clan-allies: true
+  # Members of allied clans too.
+  allied-clans: false
+
+# Most ranks a clan can have (the leader rank included).
+max-ranks: 10
+
+menus:
+  # Buttons the player can't use: false = shown locked (with the reason), true = hidden.
+  hide-locked-buttons: false
+
+# Colors of the messages. Each one is a name (red, gold...) or a hex color (#FF8800).
+colors:
+  text: '#B8BEC8'
+  value: '#FFFFFF'
+  muted: '#6B7280'
+  brand: '#4FC3F7'
+  clan: '#4FC3F7'
+  player: '#E8EAED'
+  rank: '#FF9F43'
+  permission: '#4DE0C3'
+  money: '#FFD166'
+  chat: '#7C8CFF'
+  action: '#B3E5FC'
+  success: '#5BE37D'
+  warning: '#FFB347'
+  error: '#FF5C5C'
+
+# Prefix of the chat messages.
+prefix:
+  enabled: true
+  text: '<c:brand><bold>Clans</bold></c> <c:muted>»</c> '

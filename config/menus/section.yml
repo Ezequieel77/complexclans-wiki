@@ -1,0 +1,28 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Section
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.section...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 5
+filler: gray_stained_glass_pane
+elements:
+  info:
+    slot: 4
+    material: map
+  list:
+    slots: ["10-16", "19-25"]
+  add-here:
+    slot: 37
+    material: lime_dye
+  remove-here:
+    slot: 39
+    material: orange_dye
+  delete:
+    slot: 41
+    material: barrier
+  back:
+    slot: 43
+    material: arrow

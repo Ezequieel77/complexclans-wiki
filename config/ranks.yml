@@ -1,0 +1,100 @@
+# ═══════════════════════════════════════════════════════════════
+#  Ranks of new clans
+# ═══════════════════════════════════════════════════════════════
+# Every new clan gets these ranks. After that, each clan edits its own ranks (/clan rank, or the menu): changing
+# this file doesn't change existing clans.
+#
+# - priority: higher = more important (1 to 999999, no repeats). It only decides who can manage whom:
+#   you can only manage members and ranks BELOW your own. It does NOT give permissions.
+# - permissions: what the rank can do. There is no inheritance: a higher rank only has the permissions listed.
+# - default: true on exactly one rank: the one new members get.
+# The leader rank is created automatically: it has every permission and is above everyone.
+#
+# Permissions:
+#   clan.invite, clan.invite.revoke, clan.requests.manage, clan.kick, clan.ban, clan.members.former,
+#   clan.manage.equal (manage members of your same rank), clan.description.edit.self, clan.description.edit.others,
+#   clan.rank.create, clan.rank.delete, clan.rank.edit, clan.rank.assign, clan.rank.permission.manage,
+#   clan.bank.view, clan.bank.deposit, clan.bank.withdraw, clan.bank.history, clan.capacity.buy,
+#   clan.home.set, clan.home.delete, clan.home.upgrade, clan.home.teleport, clan.home.teleport.others,
+#   clan.chat.use, clan.description.edit, clan.rename, clan.tag, clan.settings.edit, clan.friendlyfire.toggle,
+#   clan.history.view, clan.relations (allies and enemies; by default only the leader)
+#   clan.war (challenge clans to arena wars, accept them and pick the players; by default only the leader)
+#   Territory: clan.claim, clan.sections, clan.base.upgrade, clan.chest, clan.intel, clan.raid
+#   Inside the base: clan.base.build, clan.base.break, clan.base.containers, clan.base.doors, clan.base.redstone,
+#   clan.base.animals, clan.base.decorations, clan.base.buckets, clan.base.fire
+
+leader-name: Leader
+
+ranks:
+  officer:
+    name: Officer
+    priority: 100
+    permissions:
+    - clan.invite
+    - clan.invite.revoke
+    - clan.requests.manage
+    - clan.kick
+    - clan.ban
+    - clan.members.former
+    - clan.description.edit.self
+    - clan.description.edit.others
+    - clan.rank.assign
+    - clan.bank.view
+    - clan.bank.deposit
+    - clan.bank.withdraw
+    - clan.bank.history
+    - clan.capacity.buy
+    - clan.home.set
+    - clan.home.upgrade
+    - clan.home.teleport
+    - clan.home.teleport.others
+    - clan.chat.use
+    - clan.description.edit
+    - clan.friendlyfire.toggle
+    - clan.history.view
+    - clan.claim
+    - clan.sections
+    - clan.chest
+    - clan.intel
+    - clan.base.build
+    - clan.base.break
+    - clan.base.containers
+    - clan.base.doors
+    - clan.base.redstone
+    - clan.base.animals
+    - clan.base.decorations
+    - clan.base.buckets
+    - clan.base.fire
+  veteran:
+    name: Veteran
+    priority: 50
+    permissions:
+    - clan.invite
+    - clan.description.edit.self
+    - clan.bank.view
+    - clan.bank.deposit
+    - clan.bank.history
+    - clan.home.teleport
+    - clan.chat.use
+    - clan.history.view
+    - clan.chest
+    - clan.base.build
+    - clan.base.break
+    - clan.base.containers
+    - clan.base.doors
+    - clan.base.redstone
+    - clan.base.animals
+    - clan.base.decorations
+  member:
+    name: Member
+    priority: 10
+    default: true
+    permissions:
+    - clan.description.edit.self
+    - clan.bank.view
+    - clan.bank.deposit
+    - clan.home.teleport
+    - clan.chat.use
+    - clan.base.containers
+    - clan.base.doors
+    - clan.base.redstone

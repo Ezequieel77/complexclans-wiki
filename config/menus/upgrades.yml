@@ -1,0 +1,26 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Base upgrades
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.upgrades...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 3
+filler: gray_stained_glass_pane
+elements:
+  mob:
+    slot: 10
+    material: experience_bottle
+  crop:
+    slot: 12
+    material: wheat
+  beacon:
+    slot: 14
+    material: beacon
+  chest:
+    slot: 16
+    material: chest
+  back:
+    slot: 22
+    material: arrow

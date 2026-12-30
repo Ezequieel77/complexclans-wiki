@@ -1,0 +1,62 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Main
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.main...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 6
+filler: gray_stained_glass_pane
+elements:
+  info:
+    slot: 4
+    material: white_banner
+  members:
+    slot: 11
+    material: player_head
+  ranks:
+    slot: 13
+    material: golden_helmet
+  bank:
+    slot: 15
+    material: gold_ingot
+  home:
+    slot: 20
+    material: red_bed
+  invitations:
+    slot: 22
+    material: paper
+  requests:
+    slot: 24
+    material: writable_book
+  settings:
+    slot: 29
+    material: comparator
+  history:
+    slot: 31
+    material: book
+  chat:
+    slot: 33
+    material: oak_sign
+  level:
+    slot: 38
+    material: experience_bottle
+  relations:
+    slot: 40
+    material: shield
+  top:
+    slot: 42
+    material: gold_block
+  territory:
+    slot: 47
+    material: grass_block
+  chest:
+    slot: 51
+    material: chest
+  leave:
+    slot: 45
+    material: oak_door
+  close:
+    slot: 49
+    material: barrier

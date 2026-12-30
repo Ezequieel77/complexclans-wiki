@@ -1,0 +1,16 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Join requirements
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.requirements...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 4
+filler: gray_stained_glass_pane
+elements:
+  list:
+    slots: ["10-16", "19-25"]
+  back:
+    slot: 31
+    material: arrow

@@ -1,0 +1,46 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Clan info
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.clan-info...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 6
+filler: gray_stained_glass_pane
+elements:
+  info:
+    slot: 4
+    material: white_banner
+  intel:
+    slot: 2
+    material: spyglass
+  raid:
+    slot: 6
+    material: netherite_sword
+  war:
+    slot: 8
+    material: crossbow
+  ally:
+    slot: 11
+    material: lime_banner
+  neutral:
+    slot: 13
+    material: white_banner
+  enemy:
+    slot: 15
+    material: red_banner
+  list:
+    slots: ["19-25", "28-34", "37-43"]
+  previous:
+    slot: 45
+    material: arrow
+  join:
+    slot: 47
+    material: lime_dye
+  back:
+    slot: 49
+    material: oak_door
+  next:
+    slot: 53
+    material: arrow

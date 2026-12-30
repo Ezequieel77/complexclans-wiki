@@ -1,0 +1,32 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Rank
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.rank...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 4
+filler: gray_stained_glass_pane
+elements:
+  info:
+    slot: 4
+    material: iron_helmet
+  rename:
+    slot: 19
+    material: name_tag
+  priority:
+    slot: 20
+    material: comparator
+  default:
+    slot: 21
+    material: leather_helmet
+  permissions:
+    slot: 23
+    material: tripwire_hook
+  delete:
+    slot: 25
+    material: red_dye
+  back:
+    slot: 31
+    material: arrow

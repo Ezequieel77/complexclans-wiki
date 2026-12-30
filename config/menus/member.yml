@@ -1,0 +1,31 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Member
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.member...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 4
+filler: gray_stained_glass_pane
+elements:
+  head:
+    slot: 4
+  rank:
+    slot: 19
+    material: golden_helmet
+  kick:
+    slot: 20
+    material: iron_boots
+  ban:
+    slot: 21
+    material: anvil
+  description:
+    slot: 23
+    material: name_tag
+  transfer:
+    slot: 25
+    material: nether_star
+  back:
+    slot: 31
+    material: arrow

@@ -1,0 +1,26 @@
+# ═══════════════════════════════════════════════════════════════
+#  Menu: Home
+# ═══════════════════════════════════════════════════════════════
+# Layout of the menu. Texts come from the lang file (menus.home...). To change one here, give the element a "name"
+# and/or "lore" (list of lines, MiniMessage). Slots: 0 = top left, 8 = top right, 9 = second row... "slots" also
+# accepts ranges like "10-16". "material" changes the item. "filler" fills the empty slots ("none" = empty).
+# To hide an element, give it "slots: []".
+
+rows: 3
+filler: gray_stained_glass_pane
+elements:
+  info:
+    slot: 4
+    material: red_bed
+  teleport:
+    slot: 11
+    material: ender_pearl
+  rename:
+    slot: 13
+    material: name_tag
+  delete:
+    slot: 15
+    material: barrier
+  back:
+    slot: 22
+    material: arrow

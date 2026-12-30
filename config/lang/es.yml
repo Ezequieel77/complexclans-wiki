@@ -1,0 +1,1687 @@
+# ═══════════════════════════════════════════════════════════════
+#  ComplexClans - Español
+# ═══════════════════════════════════════════════════════════════
+# Formato MiniMessage. Colores con significado: <c:text>, <c:value>, <c:muted>, <c:clan>, <c:player>, <c:rank>,
+# <c:permission>, <c:money>, <c:chat>, <c:action>, <c:success>, <c:warning>, <c:error> (se cambian en config.yml).
+# Los valores van entre < >, como <player>. Las claves que falten usan el texto en inglés del plugin.
+
+error:
+  players-only: "<c:error>Solo los jugadores pueden hacer eso."
+  no-bukkit-permission: "<c:error>No tienes permiso para hacer eso."
+  unknown-command: "<c:error>Comando desconocido. <c:muted>/clan help"
+  usage: "<c:error>Uso: <c:value><usage>"
+  storage: "<c:error>No se pudieron guardar los datos del clan. No cambió nada; avisa a un administrador."
+  internal: "<c:error>Algo salió mal. No cambió nada; avisa a un administrador."
+  cancelled: "<c:error>Otro plugin bloqueó esta acción."
+  no-clan: "<c:error>No estás en un clan."
+  clan-gone: "<c:error>Ese clan ya no existe."
+  already-in-clan: "<c:error>Ya estás en un clan."
+  not-member: "<c:error>No eres integrante de ese clan."
+  no-permission: "<c:error>Tu rango en el clan no puede hacer eso <c:muted>(<permission>)</c>."
+  self: "<c:error>No puedes hacerte eso a ti mismo."
+  target-leader: "<c:error>Eso no se le puede hacer al líder."
+  hierarchy: "<c:error><c:player><player></c> tiene el mismo rango que tú o uno más alto."
+  rank-hierarchy: "<c:error>El rango <c:rank><rank></c> no está por debajo del tuyo."
+  rank-leader: "<c:error>El rango de líder no se cambia así. <c:muted>(/clan transfer)"
+  target-not-member: "<c:error><c:player><player></c> no está en el clan."
+  target-has-clan: "<c:error><c:player><player></c> ya está en un clan."
+  unknown-clan: "<c:error>No existe el clan <c:clan><clan></c>."
+  unknown-player: "<c:error>Jugador desconocido: <c:player><player></c>."
+  not-online: "<c:error><c:player><player></c> no está conectado."
+  unknown-rank: "<c:error>No existe el rango <c:rank><rank></c>."
+  unknown-permission: "<c:error>No existe el permiso de clan <c:permission><permission></c>."
+  unknown-requirement: "<c:error>No existe el requisito <c:value><value></c>."
+  not-a-number: "<c:error><c:value><value></c> no es un número válido."
+  invalid-duration: "<c:error><c:value><value></c> no es un tiempo válido (30s, 5m, 2h, 1d)."
+  same-value: "<c:error>Ese ya es el valor actual."
+  text-too-long: "<c:error>Demasiado largo: como máximo <c:value><max></c> caracteres."
+  leader-only: "<c:error>Solo el líder puede hacer eso."
+  leader-cannot-leave: "<c:error>El líder no puede salir. Primero transfiere el clan <c:muted>(/clan transfer)</c> o bórralo."
+  already-leader: "<c:error><c:player><player></c> ya es el líder."
+  name-length: "<c:error>El nombre debe tener de <c:value><min></c> a <c:value><max></c> caracteres."
+  name-invalid: "<c:error>El nombre tiene caracteres no permitidos."
+  name-blocked: "<c:error>El nombre o el tag no puede contener <c:value><word></c>."
+  name-taken: "<c:error>Ya existe un clan llamado <c:clan><name></c>."
+  tag-length: "<c:error>El tag debe tener de <c:value><min></c> a <c:value><max></c> caracteres."
+  tag-invalid: "<c:error>El tag tiene caracteres no permitidos."
+  tag-taken: "<c:error>Ya existe un clan con el tag <c:clan><tag></c>."
+  rename-cooldown: "<c:error>Puedes volver a cambiarlo en <c:value><time></c>."
+  economy-unavailable: "<c:error>La economía no está disponible en este servidor."
+  economy-failed: "<c:error>Falló el plugin de economía. El dinero volvió al banco."
+  not-enough-money: "<c:error>No tienes <c:money><amount></c>."
+  bank-not-enough: "<c:error>El banco del clan no tiene <c:money><amount></c>."
+  bank-full: "<c:error>El banco del clan no puede tener más de <c:money><amount></c>."
+  deposit-min: "<c:error>El depósito mínimo es <c:money><amount></c>."
+  deposit-max: "<c:error>El depósito máximo es <c:money><amount></c>."
+  withdraw-min: "<c:error>El retiro mínimo es <c:money><amount></c>."
+  withdraw-max: "<c:error>El retiro máximo es <c:money><amount></c>."
+  capacity-max: "<c:error>El clan ya tiene todas las ampliaciones de capacidad."
+  capacity-changed: "<c:error>La capacidad cambió mientras tanto. Inténtalo de nuevo."
+  clan-full: "<c:error><c:clan><clan></c> está lleno (<c:value><capacity></c> integrantes)."
+  banned: "<c:error>Estás bloqueado en <c:clan><clan></c>."
+  target-banned: "<c:error><c:player><player></c> está bloqueado en el clan. <c:muted>(/clan unban)"
+  already-banned: "<c:error><c:player><player></c> ya está bloqueado."
+  not-banned: "<c:error><c:player><player></c> no está bloqueado."
+  rejoin-cooldown: "<c:error>Saliste de un clan hace poco. Puedes entrar a otro en <c:value><time></c>."
+  already-member: "<c:error><c:player><player></c> ya está en el clan."
+  invites-blocked: "<c:error><c:player><player></c> no acepta invitaciones."
+  already-invited: "<c:error><c:player><player></c> ya tiene una invitación."
+  invitation-limit: "<c:error>El clan tiene demasiadas invitaciones pendientes (<c:value><max></c>)."
+  invitations-disabled: "<c:error>El clan tiene las invitaciones desactivadas. <c:muted>(/clan settings)"
+  not-invited: "<c:error><c:player><player></c> no tiene invitación."
+  no-invitation: "<c:error>No tienes una invitación de <c:clan><clan></c>."
+  clan-closed: "<c:error><c:clan><clan></c> está cerrado: hace falta una invitación."
+  requests-disabled: "<c:error><c:clan><clan></c> no acepta solicitudes ahora."
+  requirements: "<c:error>No cumples los requisitos de <c:clan><clan></c>:"
+  request-cooldown: "<c:error>Puedes volver a pedirlo en <c:value><time></c>."
+  already-requested: "<c:error>Ya pediste entrar a <c:clan><clan></c>."
+  request-limit: "<c:error><c:clan><clan></c> tiene demasiadas solicitudes pendientes. Inténtalo más tarde."
+  no-request: "<c:error>No hay una solicitud de <c:player><player></c>."
+  rank-limit: "<c:error>El clan ya tiene el máximo de rangos (<c:value><max></c>)."
+  rank-name-length: "<c:error>Los nombres de rango tienen de 1 a <c:value><max></c> caracteres."
+  rank-name-invalid: "<c:error>Los nombres de rango solo pueden tener letras, números, espacios, - y _."
+  rank-name-taken: "<c:error>Ya existe el rango <c:rank><rank></c>."
+  rank-priority-range: "<c:error>La prioridad va de 1 a <c:value><max></c>."
+  rank-priority-above: "<c:error>La prioridad debe estar por debajo de la tuya (como máximo <c:value><max></c>)."
+  rank-priority-taken: "<c:error>El rango <c:rank><rank></c> ya tiene la prioridad <c:value><priority></c>."
+  rank-default-delete: "<c:error>El rango predeterminado no se puede borrar. Primero haz predeterminado a otro rango."
+  permission-not-owned: "<c:error>Solo puedes dar o quitar permisos que tú mismo tienes (<c:permission><permission></c>)."
+  members-hidden: "<c:error>Ese clan no muestra su lista de integrantes."
+  no-home: "<c:error>El clan no tiene home. <c:muted>(/clan home set)"
+  home-disabled: "<c:error>El home del clan está desactivado. <c:muted>(/clan settings)"
+  home-world: "<c:error>El home del clan no se puede usar en ese mundo."
+  home-world-missing: "<c:error>El mundo del home del clan (<c:value><world></c>) no está cargado."
+  in-combat: "<c:error>Estás en combate. Espera <c:value><seconds></c>s."
+  target-in-combat: "<c:error>Ese jugador está en combate. Espera <c:value><seconds></c>s."
+  teleport-failed: "<c:error>Falló el teletransporte."
+  home-name: "<c:error>Los nombres de home tienen de 1 a 16 letras, números, - o _ (y no pueden ser set, delete, rename, upgrade, list ni bring)."
+  home-exists: "<c:error>Ya existe un home llamado <c:value><home></c>."
+  home-limit: "<c:error>El clan ya tiene el máximo de <c:value><max></c> homes. Primero borra uno."
+  unknown-home: "<c:error>No existe un home llamado <c:value><home></c>. <c:muted>/clan home list"
+  home-choose: "<c:error>El clan tiene varios homes: <c:value><homes></c>. <c:muted>/clan home <nombre>"
+  warmup-max: "<c:error>La espera del home ya está en el mínimo (<c:value><seconds></c>s)."
+  chat-disabled: "<c:error>El chat del clan está desactivado. <c:muted>(/clan settings)"
+  muted: "<c:error>No puedes usar el chat del clan durante <c:value><time></c>."
+  not-muted: "<c:error><c:value><target></c> no está silenciado."
+  level-required: "<c:error>Tu clan necesita nivel <c:value><level></c> para eso. <c:muted>/clan level"
+  home-locked: "<c:error>El home <c:value><home></c> está bloqueado: el clan necesita volver al nivel <c:value><level></c>."
+  level-range: "<c:error>El nivel tiene que estar entre 1 y <c:value><max></c>."
+  already-competitive: "<c:error>El clan ya está en modo competitivo."
+  not-competitive: "<c:error>El clan no está en modo competitivo."
+  competitive-cooldown: "<c:error>El modo competitivo se puede volver a cambiar en <c:value><time></c>."
+  relation-self: "<c:error>Ese es tu propio clan."
+  already-ally: "<c:error><c:clan><clan></c> ya es aliado."
+  already-enemy: "<c:error><c:clan><clan></c> ya es enemigo."
+  already-neutral: "<c:error><c:clan><clan></c> ya es neutral."
+  enemy-first: "<c:error><c:clan><clan></c> es enemigo: primero hagan las paces. <c:muted>/clan neutral <clan>"
+  allies-disabled: "<c:error>Las alianzas están desactivadas en este servidor."
+  ally-limit: "<c:error>Tu clan ya tiene el máximo de <c:value><max></c> aliados."
+  ally-limit-other: "<c:error><c:clan><clan></c> ya tiene el máximo de <c:value><max></c> aliados."
+  proposal-pending: "<c:error>Ya le enviaste una propuesta a <c:clan><clan></c>. <c:muted>/clan neutral <clan> la retira."
+  relation-cooldown: "<c:error>La relación con <c:clan><clan></c> se puede volver a cambiar en <c:value><time></c>."
+  no-allies: "<c:error>Tu clan no tiene aliados."
+  territory-disabled: "<c:error>Los territorios están desactivados en este servidor."
+  claim-world: "<c:error>No se puede reclamar en este mundo."
+  claim-own: "<c:error>Este chunk ya es tuyo."
+  claim-taken: "<c:error>Este chunk es de <c:clan><clan></c>."
+  claim-shared: "<c:error>Este chunk fue tomado en una raid: queda libre en <c:value><time></c>."
+  claim-limit: "<c:error>Tu clan ya tiene <c:value><max></c> chunks, lo máximo que permite su nivel (<level>)."
+  claim-not-adjacent: "<c:error>Los chunks nuevos tienen que tocar un lado de uno de tus chunks."
+  claim-too-close: "<c:error>Muy cerca de <c:clan><clan></c>: deja <c:value><distance></c> chunk(s) libre(s) entre territorios."
+  claim-not-own: "<c:error>Este chunk no es de tu clan."
+  claim-none: "<c:error>Este chunk no es de nadie."
+  unclaim-parent: "<c:error>El chunk padre solo se puede liberar cuando es el último."
+  unclaim-split: "<c:error>Liberar este chunk partiría tu territorio en dos."
+  unclaim-raid: "<c:error>No se pueden liberar chunks durante una raid."
+  competitive-danger: "<c:error>Tu clan está en peligro (más chunks de los que permite su nivel): no puede salir del modo competitivo."
+  section-name: "<c:error>Nombres de sección: de 1 a 16 letras, números, - o _."
+  section-exists: "<c:error>Ya hay una sección llamada <c:value><section></c>."
+  section-limit: "<c:error>Como máximo <c:value><max></c> secciones."
+  unknown-section: "<c:error>No hay ninguna sección llamada <c:value><section></c>."
+  upgrade-max: "<c:error>Esa mejora ya está al máximo."
+  unknown-effect: "<c:error>Efecto desconocido: <c:value><effect></c>."
+  effect-max: "<c:error>Ese efecto ya está en su nivel máximo."
+  effect-not-bought: "<c:error>Primero compra el efecto."
+  effect-active-limit: "<c:error>Como máximo puede haber <c:value><max></c> efectos encendidos a la vez."
+  chest-max: "<c:error>El cofre del clan ya tiene el tamaño máximo."
+  chest-not-empty: "<c:error>Primero vacía el cofre del clan."
+  chest-broken: "<c:error>No se pudo leer el cofre del clan. Avisa a un admin (no se perdió nada)."
+  home-territory: "<c:error>Los homes del clan solo se pueden poner dentro de tu territorio."
+  intel-own: "<c:error>Ese es tu propio clan."
+  intel-active: "<c:error>Ya tienes esa información por <c:value><time></c>."
+  raid-not-enemy: "<c:error>Tienen que ser enemigos de <c:clan><clan></c> para hacerle una raid."
+  raid-not-competitive: "<c:error><c:clan><clan></c> no está en modo competitivo: ambos clanes tienen que estarlo."
+  raid-level: "<c:error><c:clan><clan></c> necesita nivel <c:value><level></c> o más para las raids."
+  raid-busy: "<c:error><c:clan><clan></c> ya está en una raid."
+  raid-not-danger: "<c:error><c:clan><clan></c> no está en peligro (no tiene más chunks de los que permite su nivel)."
+  raid-protected: "<c:error><c:clan><clan></c> está protegido de raids por <c:value><time></c>."
+  no-raid: "<c:error>Tu clan no está en una raid."
+  raid-active: "<c:error>No durante una raid."
+  raid-not-attacking: "<c:error>Tu clan no está atacando a nadie."
+  raid-target-not-theirs: "<c:error>Párate en un chunk de <c:clan><clan></c>."
+  raid-no-excess: "<c:error><c:clan><clan></c> ya no tiene chunks de más para tomar."
+  raid-target-parent: "<c:error>El chunk padre no se puede tomar."
+  raid-target-border: "<c:error>Solo se pueden tomar chunks del borde (al lado de un chunk que no es suyo)."
+  raid-target-split: "<c:error>Tomar este chunk partiría su territorio en dos: elige otro chunk del borde."
+  war-disabled: "<c:error>Las guerras en arena están desactivadas."
+  war-bad-name: "<c:error>\"<name>\" no es un nombre válido (letras, números, - y _, hasta 32)."
+  arena-exists: "<c:error>Ya hay una arena llamada <c:value><arena></c>."
+  unknown-arena: "<c:error>No hay ninguna arena llamada <c:value><arena></c>."
+  arena-busy: "<c:error>La arena <c:value><arena></c> está en uso."
+  arena-not-ready: "<c:error>La arena <c:value><arena></c> no está lista (necesita puntos de aparición de los dos equipos dentro)."
+  arena-spawn-outside: "<c:error>Párate dentro de la arena <c:value><arena></c> (primero marca pos1 y pos2)."
+  no-arenas: "<c:error>No hay arenas listas. Pídele al staff que cree una."
+  unknown-kit: "<c:error>No hay ningún kit llamado <c:value><kit></c>."
+  kit-busy: "<c:error>El kit <c:value><kit></c> lo está usando una guerra."
+  no-kits: "<c:error>No hay kits. Pídele al staff que cree uno."
+  unknown-world: "<c:error>El mundo <c:value><world></c> no está cargado."
+  war-busy: "<c:error><c:clan><clan></c> ya tiene una guerra (o un desafío) en curso."
+  war-cooldown: "<c:error>Pelearon con <c:clan><clan></c> hace poco: espera <c:value><time></c>."
+  war-size: "<c:error>Los equipos van de 1 a <c:value><max></c> jugadores."
+  war-rounds: "<c:error>Es 1 ronda o al mejor de 3."
+  war-money-max: "<c:error>La apuesta de dinero no puede pasar de <c:money><amount></c>."
+  war-xp-max: "<c:error>La apuesta de experiencia no puede pasar de <c:value><amount></c>."
+  war-few-members: "<c:error><c:clan><clan></c> no tiene <c:value><size></c> integrantes."
+  war-money: "<c:error><c:clan><clan></c> no tiene <c:money><amount></c> en el banco para la apuesta."
+  war-xp: "<c:error><c:clan><clan></c> no tiene <c:value><amount></c> de experiencia para la apuesta."
+  war-no-challenge: "<c:error>No hay ningún desafío para responder."
+  no-war: "<c:error>Tu clan no está en guerra."
+  war-active: "<c:error>No durante una guerra en arena."
+  war-started: "<c:error>La guerra ya empezó: solo puedes rendirte (/clan war surrender)."
+  war-not-picking: "<c:error>Tu clan no está eligiendo jugadores para una guerra."
+  war-not-member: "<c:error><c:player><player></c> no está en tu clan."
+  war-team-full: "<c:error>Ya elegiste <c:value><size></c> jugadores. Haz click en uno para sacarlo."
+  war-offline: "<c:error><c:player><player></c> no está conectado."
+  war-copy-pending: "<c:error><c:player><player></c> primero tiene que recuperar sus items (que vuelva a entrar al servidor)."
+  war-player-busy: "<c:error><c:player><player></c> ya está en otra guerra."
+  war-not-picked: "<c:error>Nadie te eligió para una guerra."
+  war-not-alive: "<c:error>No estás peleando en una guerra."
+
+clan:
+  created: "<c:success>¡Clan <c:clan><name></c> <c:muted>[<tag>]</c> creado! <c:muted>/clan para abrir el menú."
+  disbanded: "<c:success>El clan <c:clan><clan></c> fue borrado."
+  disbanded-broadcast: "<c:warning>Tu clan <c:clan><clan></c> fue borrado."
+  renamed: "<c:success>El clan ahora se llama <c:clan><name></c>."
+  renamed-broadcast: "<c:text>El clan ahora se llama <c:clan><name></c>."
+  retagged: "<c:success>El tag del clan ahora es <c:clan><tag></c>."
+  description-set: "<c:success>Descripción del clan actualizada."
+  description-cleared: "<c:success>Descripción del clan borrada."
+  transferred: "<c:success><c:player><player></c> es el nuevo líder."
+  transferred-broadcast: "<c:text><c:player><player></c> es el nuevo líder del clan."
+
+member:
+  joined: "<c:success>¡Entraste a <c:clan><clan></c>!"
+  joined-broadcast: "<c:success><c:player><player></c> entró al clan."
+  left: "<c:success>Saliste de <c:clan><clan></c>."
+  left-broadcast: "<c:text><c:player><player></c> salió del clan."
+  kicked: "<c:success><c:player><player></c> fue expulsado."
+  kicked-you: "<c:warning><c:player><actor></c> te expulsó de <c:clan><clan></c>."
+  kicked-broadcast: "<c:text><c:player><actor></c> expulsó a <c:player><player></c>."
+  banned: "<c:success><c:player><player></c> quedó bloqueado en el clan."
+  banned-you: "<c:warning>Te bloquearon en <c:clan><clan></c>."
+  unbanned: "<c:success><c:player><player></c> ya no está bloqueado."
+  bans-header: "<c:text>Jugadores bloqueados <c:muted>(<count>)"
+  bans-line: "<c:muted> • <c:player><player></c> por <actor>, <date>"
+  description-set: "<c:success>Descripción de <c:player><player></c> actualizada."
+  description-cleared: "<c:success>Descripción de <c:player><player></c> borrada."
+
+rank:
+  created: "<c:success>Rango <c:rank><rank></c> creado (prioridad <c:value><priority></c>). <c:muted>/clan rank perms <rank>"
+  deleted: "<c:success>Rango <c:rank><rank></c> borrado. <c:value><count></c> integrantes pasaron a <c:rank><default></c>."
+  renamed: "<c:success>El rango ahora se llama <c:rank><rank></c>."
+  priority-set: "<c:success><c:rank><rank></c> ahora tiene prioridad <c:value><priority></c>."
+  default-set: "<c:success>Los nuevos integrantes reciben el rango <c:rank><rank></c>."
+  permission-granted: "<c:success><c:rank><rank></c> ahora puede usar <c:permission><permission></c>."
+  permission-revoked: "<c:success><c:rank><rank></c> ya no puede usar <c:permission><permission></c>."
+  assigned: "<c:success><c:player><player></c> ahora es <c:rank><rank></c>."
+  assigned-you: "<c:text>Tu rango en el clan ahora es <c:rank><rank></c> <c:muted>(por <actor>)."
+  list-header: "<c:text>Rangos de <c:clan><clan></c>"
+  list-leader: "<c:muted> • <c:rank><rank></c> <c:muted>(líder, <count>)"
+  list-default: "<c:muted> • <c:rank><rank></c> <c:muted>(prioridad <priority>, predeterminado, <count>)"
+  list-line: "<c:muted> • <c:rank><rank></c> <c:muted>(prioridad <priority>, <count>)"
+  perms-header: "<c:text>Permisos de <c:rank><rank></c>"
+  perms-on: "<c:success> ✔ <c:permission><name>"
+  perms-off: "<c:muted> ✘ <name>"
+
+invite:
+  sent: "<c:success>Invitación enviada a <c:player><player></c>."
+  received: "<c:text><c:player><actor></c> te invitó a <c:clan><clan></c> <c:muted>[<tag>]</c>. <click:run_command:'/clan accept <clan>'><c:success>[Aceptar]</c></click> <click:run_command:'/clan deny <clan>'><c:error>[Rechazar]</c></click> <c:muted>(<time>)"
+  revoked: "<c:success>Invitación a <c:player><player></c> retirada."
+  denied: "<c:success>Rechazaste la invitación de <c:clan><clan></c>."
+  denied-broadcast: "<c:text><c:player><player></c> rechazó la invitación al clan."
+  blocked: "<c:success>Ya no recibes invitaciones de clanes."
+  unblocked: "<c:success>Vuelves a recibir invitaciones de clanes."
+  list-header: "<c:text>Tus invitaciones <c:muted>(<count>)"
+  list-blocked: "<c:warning> Estás bloqueando las invitaciones. <c:muted>/clan invites toggle"
+  list-line: "<c:muted> • <c:clan><clan></c> <c:muted>[<tag>] de <actor>, <time></c> <click:run_command:'/clan accept <clan>'><c:success>[Aceptar]</c></click> <click:run_command:'/clan deny <clan>'><c:error>[Rechazar]</c></click>"
+  sent-header: "<c:text>Invitaciones enviadas <c:muted>(<count>)"
+  sent-line: "<c:muted> • <c:player><player></c> <c:muted>(<time>)"
+  pending-on-join: "<c:text>Tienes <c:value><count></c> invitación(es) de clan. <click:run_command:'/clan invites'><c:action>[Ver]</c></click>"
+
+request:
+  sent: "<c:success>Pediste entrar a <c:clan><clan></c>. El clan te responderá pronto."
+  received: "<c:text><c:player><player></c> quiere entrar al clan. <click:run_command:'/clan requests accept <player>'><c:success>[Aceptar]</c></click> <click:run_command:'/clan requests deny <player>'><c:error>[Rechazar]</c></click>"
+  accepted: "<c:success>Solicitud de <c:player><player></c> aceptada."
+  denied: "<c:success>Solicitud de <c:player><player></c> rechazada."
+  denied-you: "<c:warning><c:clan><clan></c> rechazó tu solicitud."
+  cancelled: "<c:success>Retiraste tu solicitud a <c:clan><clan></c>."
+  list-header: "<c:text>Solicitudes para entrar <c:muted>(<count>)"
+  list-line: "<c:muted> • <c:player><player></c> <c:muted>(<time>)</c> <click:run_command:'/clan requests accept <player>'><c:success>[Aceptar]</c></click> <click:run_command:'/clan requests deny <player>'><c:error>[Rechazar]</c></click>"
+  missing-line: "<c:muted> ✘ "
+
+bank:
+  balance: "<c:text>Banco del clan: <c:money><amount>"
+  unavailable: "<c:warning> La economía no está disponible: depósitos y retiros desactivados."
+  deposited: "<c:success>Depositaste <c:money><amount></c>. Saldo: <c:money><balance></c>."
+  withdrew: "<c:success>Retiraste <c:money><amount></c>. Saldo: <c:money><balance></c>."
+  history-header: "<c:text>Movimientos del banco <c:muted>(página <page>)"
+  history-empty: "<c:muted> Sin movimientos."
+  history-line: "<c:muted> <date> <c:text><type></c> <c:player><player></c> <c:money><amount></c> → <balance>"
+  type:
+    deposit: "Depósito"
+    withdraw: "Retiro"
+    capacity: "Ampliación de capacidad"
+    rename: "Cambio de nombre/tag"
+    refund: "Devolución"
+    disband: "Clan borrado"
+    admin-set: "Admin: fijar"
+    admin-add: "Admin: sumar"
+    admin-take: "Admin: quitar"
+    home: "Home creado"
+    home-warmup: "Mejora de espera del home"
+    claim: "Chunk reclamado"
+    unclaim-refund: "Chunk liberado (devolución)"
+    base-upgrade: "Mejora de la base"
+    beacon: "Efecto del faro"
+    chest: "Fila del cofre del clan"
+    intel: "Información de clan"
+    raid: "Raid declarada"
+    raid-surrender: "Rendición en raid"
+    raid-payout: "Pago por rendición en raid"
+    war-bet: "Apuesta de guerra en arena"
+    war-prize: "Premio de guerra en arena"
+    war-refund: "Devolución de apuesta de guerra"
+
+capacity:
+  info: "<c:text>Integrantes: <c:value><count>/<capacity></c>. Siguiente ampliación: <c:value><next></c> integrantes por <c:money><price></c>. <click:run_command:'/clan capacity buy'><c:action>[Comprar]</c></click>"
+  maxed: "<c:muted> El clan tiene todas las ampliaciones."
+  global-limit: "<c:warning> El límite del servidor es <c:value><limit></c> integrantes: no entra nadie nuevo mientras el clan esté por encima."
+  bought: "<c:success>Capacidad ampliada a <c:value><capacity></c> integrantes por <c:money><amount></c>."
+  bought-broadcast: "<c:text>Ahora el clan tiene lugar para <c:value><capacity></c> integrantes <c:muted>(por <actor>)."
+
+home:
+  set: "<c:success>Home <c:value><home></c> creado aquí (<c:money><amount></c> del banco)."
+  set-broadcast: "<c:text><c:player><actor></c> creó el home del clan <c:value><home></c>."
+  deleted: "<c:success>Home <c:value><home></c> borrado."
+  renamed: "<c:success>El home <c:value><from></c> ahora se llama <c:value><home></c>."
+  upgraded: "<c:success>La espera de los homes del clan ahora es de <c:value><seconds></c>s (<c:money><amount></c> del banco)."
+  list-header: "<c:text>Homes del clan <c:muted>(<count>/<max>, espera <seconds>s)"
+  list-empty: "<c:muted> Todavía ninguno. /clan home set <nombre>"
+  list-line: "<c:muted> • <click:run_command:'/clan home <home>'><hover:show_text:'<c:action>Click: ir'><c:value><home></c></hover></click> <c:muted><world> <x> <y> <z>"
+  warmup: "<c:text>Teletransporte a <c:value><home></c> en <c:value><seconds></c>s. No te muevas."
+  countdown: "<c:text>Home del clan en <c:value><seconds></c>..."
+  teleported: "<c:success>Bienvenido al home del clan."
+  cancelled-move: "<c:warning>Teletransporte cancelado: te moviste."
+  cancelled-damage: "<c:warning>Teletransporte cancelado: recibiste o hiciste daño."
+  brought: "<c:success><c:player><player></c> fue llevado al home del clan."
+  brought-you: "<c:text><c:player><actor></c> te llevó al home del clan."
+
+chat:
+  mode-on: "<c:success>Chat del clan activado: todo lo que escribas va al clan. <c:muted>/clan chat para desactivarlo."
+  mode-off: "<c:success>Chat del clan desactivado: vuelves a escribir en el chat global."
+  member-online: "<c:muted>+ <c:player><player></c> entró al servidor."
+  member-offline: "<c:muted>- <c:player><player></c> salió del servidor."
+  muted-player: "<c:success><c:value><target></c> no puede usar el chat del clan durante <c:value><time></c>."
+  muted-clan: "<c:success>El chat de <c:clan><target></c> queda silenciado durante <c:value><time></c>."
+  unmuted: "<c:success><c:value><target></c> puede volver a usar el chat del clan."
+  ally-mode-on: "<c:success>Chat de aliados activado: todo lo que escribas va a tu clan y sus aliados. <c:muted>/clan allychat para desactivarlo."
+
+ff:
+  enabled: "<c:warning>Friendly fire ACTIVADO: los integrantes se pueden dañar entre sí."
+  disabled: "<c:success>Friendly fire DESACTIVADO: los integrantes no se pueden dañar entre sí."
+  enabled-broadcast: "<c:warning><c:player><actor></c> ACTIVÓ el friendly fire."
+  disabled-broadcast: "<c:text><c:player><actor></c> DESACTIVÓ el friendly fire."
+  status-on: "<c:text>El friendly fire está <c:warning>ACTIVADO</c>. <c:muted>/clan ff off"
+  status-off: "<c:text>El friendly fire está <c:success>DESACTIVADO</c>. <c:muted>/clan ff on"
+
+settings:
+  changed: "<c:success>Opción <c:value><setting></c> → <c:value><value></c>."
+  unchanged: "<c:muted>La opción <setting> ya tenía ese valor."
+  join-mode: "<c:success>Modo de entrada: <c:value><mode></c>."
+  requirement-on: "<c:success>Requisito <c:value><requirement></c> agregado."
+  requirement-off: "<c:success>Requisito <c:value><requirement></c> quitado."
+  name:
+    invitations: "Invitaciones"
+    requests: "Solicitudes para entrar"
+    chat: "Chat del clan"
+    connection-messages: "Avisos de conexión"
+    friendly-fire: "Friendly fire"
+    home: "Home del clan"
+    public-members: "Integrantes públicos"
+    public-balance: "Saldo público"
+    public-description: "Descripción pública"
+  description:
+    invitations: "Los integrantes con permiso pueden invitar jugadores."
+    requests: "Los jugadores pueden pedir entrar (modo restringido)."
+    chat: "Los integrantes pueden usar el chat del clan."
+    connection-messages: "Avisar al clan cuando un integrante entra o sale del servidor."
+    friendly-fire: "Los integrantes se pueden dañar entre sí."
+    home: "Los integrantes pueden ir al home del clan."
+    public-members: "Cualquiera puede ver la lista de integrantes."
+    public-balance: "Cualquiera puede ver el saldo del banco."
+    public-description: "Cualquiera puede ver la descripción."
+
+join-mode:
+  open: "Abierto"
+  restricted: "Restringido"
+  closed: "Cerrado"
+
+leave-reason:
+  left: "salió"
+  kicked: "expulsado"
+  banned: "bloqueado"
+  admin: "quitado por un administrador"
+  disbanded: "clan borrado"
+  "null": "-"
+
+confirm:
+  disband: "<c:warning>¿Borrar <c:clan><clan></c>? Todos salen del clan y no se puede deshacer."
+  leave: "<c:warning>¿Salir de <c:clan><clan></c>?"
+  kick: "<c:warning>¿Expulsar a <c:player><player></c>?"
+  ban: "<c:warning>¿Bloquear a <c:player><player></c> en el clan?"
+  transfer: "<c:warning>¿Hacer líder a <c:player><player></c>? Tú recibes su rango."
+  rank-delete: "<c:warning>¿Borrar el rango <c:rank><rank></c>? Sus integrantes reciben el rango predeterminado."
+  capacity: "<c:warning>¿Comprar lugar para <c:value><capacity></c> integrantes por <c:money><amount></c> del banco?"
+  home-create: "<c:warning>¿Crear el home <c:value><home></c> aquí por <c:money><amount></c> del banco?"
+  home-delete: "<c:warning>¿Borrar el home <c:value><home></c>?"
+  home-upgrade: "<c:warning>¿Bajar la espera de los homes a <c:value><seconds></c>s por <c:money><amount></c> del banco?"
+  hint: "<click:run_command:'/clan confirm'><c:action>[Confirmar]</c></click> <c:muted>o escribe /clan confirm antes de <seconds>s."
+  nothing: "<c:error>No hay nada que confirmar."
+  enemy: "<c:warning>¿Declarar enemigo a <c:clan><clan></c>? Vale para los dos clanes y para hacer las paces tienen que aceptar los dos."
+  competitive-on: "<c:warning>¿Activar el modo competitivo? Se reinicia el KDR de todos los integrantes y el clan pierde experiencia cuando otros clanes matan a sus integrantes."
+  competitive-off: "<c:warning>¿Desactivar el modo competitivo? El clan sale del ranking de KDR."
+  claim: "<c:warning>¿Reclamar este chunk por <c:money><amount></c> del banco?"
+  unclaim: "<c:warning>¿Liberar este chunk? El banco recupera <c:money><amount></c>."
+  raid: "<c:warning>¿Hacerle una raid a <c:clan><clan></c> por <c:money><amount></c>? Dura <time>; cada muerte entre ustedes quita 100 de experiencia y los niveles seguros no protegen."
+  raid-surrender-attacker: "<c:warning>¿Rendirse en la raid? Cuesta <c:money><amount></c> del banco."
+  raid-surrender-defender: "<c:warning>¿Rendirse en la raid? Entregas <c:value><count></c> chunk(s) del borde elegidos al azar."
+  war-cancel: "<c:warning>¿Cancelar la guerra? Los dos clanes recuperan su apuesta."
+
+prompt:
+  hint: "<c:muted>Escríbelo en el chat, o <c:action>cancelar</c>."
+  cancelled: "<c:muted>Cancelado."
+  clan-name: "<c:text>Escribe el <c:value>nombre</c> del nuevo clan:"
+  clan-tag: "<c:text>Escribe el <c:value>tag</c> (nombre corto) del clan:"
+  invite: "<c:text>Escribe el nombre del jugador a invitar:"
+  deposit: "<c:text>¿Cuánto quieres depositar?"
+  withdraw: "<c:text>¿Cuánto quieres retirar?"
+  rank-name: "<c:text>Escribe el nombre del rango:"
+  rank-priority: "<c:text>Escribe la prioridad (1 a <c:value><max></c>; mayor = más importante):"
+  member-description: "<c:text>Escribe la descripción (como máximo <c:value><max></c> caracteres, <c:action>-</c> para borrarla):"
+  home-name: "<c:text>Escribe el nombre del home (letras, números, - y _):"
+  clan-description: "<c:text>Escribe la descripción del clan (como máximo <c:value><max></c> caracteres, <c:action>-</c> para borrarla):"
+  section-name: "<c:text>Escribe el <c:value>nombre</c> de la sección (letras, números, - o _):"
+  war-money: "<c:text>¿Cuánto dinero apuesta cada clan? (<c:value>0</c> = nada; el ganador se lleva las dos)"
+  war-xp: "<c:text>¿Cuánta experiencia de clan apuesta cada clan? (<c:value>0</c> = nada; el perdedor puede bajar de nivel)"
+
+info:
+  header: "<c:clan><bold><clan></bold></c> <c:muted>[<tag>]"
+  leader: "<c:muted> Líder: <c:player><player>"
+  members: "<c:muted> Integrantes: <c:value><count>/<capacity>"
+  mode: "<c:muted> Modo de entrada: <c:value><mode>"
+  created: "<c:muted> Creado: <c:value><date>"
+  balance: "<c:muted> Banco: <c:money><amount>"
+  description: "<c:muted> Descripción: "
+  ff-on: "<c:muted> Friendly fire: <c:warning>activado"
+  ff-off: "<c:muted> Friendly fire: <c:success>desactivado"
+  member-list: "<c:muted> <c:player><players>"
+  level: "<c:muted> Nivel: <c:value><level></c> <c:muted>(<xp> de experiencia)"
+
+list:
+  header: "<c:text>Clanes <c:muted>(<count>) página <page>/<pages>"
+  line: "<c:muted> • <click:run_command:'/clan info <clan>'><c:clan><clan></c></click> <c:muted>[<tag>] <count>/<capacity>, <mode>"
+
+members:
+  header: "<c:text>Integrantes de <c:clan><clan></c> <c:muted>(<count>/<capacity>)"
+  line-online: "<c:success> ● <c:player><player></c> <c:rank><rank>"
+  line-offline: "<c:muted> ● <c:player><player></c> <c:rank><rank></c> <c:muted>(visto <seen>)"
+
+former:
+  header: "<c:text>Antiguos integrantes <c:muted>(página <page>)"
+  empty: "<c:muted> Nadie todavía."
+  line: "<c:muted> • <c:player><player></c> <c:muted><joined> → <left> (<reason>)"
+
+profile:
+  header: "<c:text>Perfil de <c:player><player>"
+  no-clan: "<c:muted> Sin clan."
+  clan: "<c:muted> Clan: <c:clan><clan></c> (<c:rank><rank></c>)"
+  joined: "<c:muted> Integrante desde: <c:value><date>"
+  contributed: "<c:muted> Aportado: <c:money><amount>"
+  description: "<c:muted> Descripción: "
+  seen: "<c:muted> Última conexión: <c:value><date>"
+  past-header: "<c:muted> Clanes:"
+  past-line: "<c:muted>  • <c:clan><clan></c> <c:muted><joined> → <left>"
+  kdr: "<c:muted> KDR: <c:value><kdr></c> <c:muted>(<kills> kills, <deaths> muertes)"
+
+history:
+  header: "<c:text>Historial del clan <c:muted>(página <page>)"
+  empty: "<c:muted> Nada todavía."
+  line: "<c:muted> <date> "
+  admin-mark: " <c:warning>[admin]"
+  category:
+    all: "Todo"
+    clan: "Clan"
+    member: "Integrantes"
+    rank: "Rangos"
+    invite: "Invitaciones"
+    request: "Solicitudes"
+    bank: "Banco"
+    settings: "Opciones"
+    home: "Home"
+    level: "Nivel"
+    relation: "Relaciones"
+    competitive: "Competitivo"
+    territory: "Territorio"
+    raid: "Raids"
+    war: "Guerras en arena"
+  action:
+    unknown: "<c:player><actor></c> <c:text><action>"
+    clan:
+      create: "<c:player><actor></c> <c:text>creó el clan <c:clan><name></c> [<tag>]"
+      disband: "<c:player><actor></c> <c:text>borró el clan"
+      rename: "<c:player><actor></c> <c:text>renombró el clan <c:clan><from></c> → <c:clan><to>"
+      tag: "<c:player><actor></c> <c:text>cambió el tag <c:clan><from></c> → <c:clan><to>"
+      description: "<c:player><actor></c> <c:text>cambió la descripción"
+      transfer: "<c:player><actor></c> <c:text>hizo líder a <c:player><to>"
+    member:
+      join: "<c:player><player></c> <c:text>entró <c:muted>(<via>)"
+      left: "<c:player><player></c> <c:text>salió"
+      kicked: "<c:player><actor></c> <c:text>expulsó a <c:player><player>"
+      banned: "<c:player><actor></c> <c:text>expulsó y bloqueó a <c:player><player>"
+      admin: "<c:player><actor></c> <c:text>quitó a <c:player><player>"
+      ban: "<c:player><actor></c> <c:text>bloqueó a <c:player><player>"
+      unban: "<c:player><actor></c> <c:text>desbloqueó a <c:player><player>"
+      description: "<c:player><actor></c> <c:text>cambió la descripción de <c:player><player>"
+    invite:
+      send: "<c:player><actor></c> <c:text>invitó a <c:player><player>"
+      revoke: "<c:player><actor></c> <c:text>retiró la invitación de <c:player><player>"
+      deny: "<c:player><player></c> <c:text>rechazó la invitación"
+    request:
+      send: "<c:player><player></c> <c:text>pidió entrar"
+      deny: "<c:player><actor></c> <c:text>rechazó la solicitud de <c:player><player>"
+    rank:
+      create: "<c:player><actor></c> <c:text>creó el rango <c:rank><rank></c> (<priority>)"
+      delete: "<c:player><actor></c> <c:text>borró el rango <c:rank><rank>"
+      rename: "<c:player><actor></c> <c:text>renombró <c:rank><rank></c> → <c:rank><name>"
+      priority: "<c:player><actor></c> <c:text>puso la prioridad de <c:rank><rank></c> en <priority>"
+      default: "<c:player><actor></c> <c:text>hizo predeterminado a <c:rank><rank>"
+      permission-grant: "<c:player><actor></c> <c:text>le dio <c:permission><permission></c> a <c:rank><rank>"
+      permission-revoke: "<c:player><actor></c> <c:text>le quitó <c:permission><permission></c> a <c:rank><rank>"
+      assign: "<c:player><actor></c> <c:text>pasó a <c:player><player></c> de <c:rank><from></c> a <c:rank><to>"
+    settings:
+      change: "<c:player><actor></c> <c:text>puso <setting> en <value>"
+      join-mode: "<c:player><actor></c> <c:text>puso el modo de entrada en <value>"
+      requirement: "<c:player><actor></c> <c:text>requisito <requirement>: <value>"
+    bank:
+      deposit: "<c:player><actor></c> <c:text>depositó <c:money><amount>"
+      withdraw: "<c:player><actor></c> <c:text>retiró <c:money><amount>"
+      capacity: "<c:player><actor></c> <c:text>compró lugar para <capacity> integrantes (<c:money><amount></c>)"
+      admin: "<c:player><actor></c> <c:text>banco <mode> <c:money><amount>"
+      admin-capacity: "<c:player><actor></c> <c:text>cambió las ampliaciones de capacidad <from> → <to>"
+    home:
+      set: "<c:player><actor></c> <c:text>creó el home <home> (<world> <x> <y> <z>)"
+      delete: "<c:player><actor></c> <c:text>borró el home <home>"
+      rename: "<c:player><actor></c> <c:text>renombró el home <from> → <to>"
+      upgrade: "<c:player><actor></c> <c:text>bajó la espera de los homes a <seconds>s"
+    level:
+      up: "<c:success>El clan llegó al nivel <c:value><to>"
+      down: "<c:error>El clan bajó al nivel <c:value><to>"
+      admin: "<c:player><actor></c> <c:text>puso la experiencia en <xp> (nivel <level>)"
+    competitive:
+      "on": "<c:player><actor></c> <c:text>activó el modo competitivo"
+      "off": "<c:player><actor></c> <c:text>desactivó el modo competitivo"
+    relation:
+      ally: "<c:player><actor></c> <c:text>alianza con <c:clan><clan>"
+      enemy: "<c:player><actor></c> <c:text>enemigos de <c:clan><clan>"
+      neutral: "<c:player><actor></c> <c:text>neutrales con <c:clan><clan>"
+    territory:
+      claim: "<c:player><actor></c> <c:text>reclamó el chunk <x>, <z> (<c:money><amount></c>)"
+      unclaim: "<c:player><actor></c> <c:text>liberó el chunk <x>, <z> (devolución <c:money><amount></c>)"
+      admin-unclaim: "<c:player><actor></c> <c:text>(admin) liberó el chunk <x>, <z>"
+      section-create: "<c:player><actor></c> <c:text>creó la sección <section>"
+      section-delete: "<c:player><actor></c> <c:text>borró la sección <section>"
+      upgrade-mob: "<c:player><actor></c> <c:text>compró experiencia de mobs +<percent>% (<c:money><amount></c>)"
+      upgrade-crop: "<c:player><actor></c> <c:text>compró crecimiento de cultivos +<percent>% (<c:money><amount></c>)"
+      beacon: "<c:player><actor></c> <c:text>compró <effect> <level> (<c:money><amount></c>)"
+      chest: "<c:player><actor></c> <c:text>amplió el cofre del clan a <rows> filas (<c:money><amount></c>)"
+      intel: "<c:player><actor></c> <c:text>compró información de <c:clan><clan></c> (<c:money><amount></c>)"
+    raid:
+      start: "<c:player><actor></c> <c:text>declaró una raid contra <c:clan><clan></c>"
+      started: "<c:clan><clan></c> <c:text>declaró una raid contra el clan"
+      capture: "<c:text>El clan tomó un chunk de <c:clan><clan></c>"
+      lost-chunk: "<c:clan><clan></c> <c:text>tomó el chunk <x>, <z>"
+      end-time: "<c:text>Terminó la raid con <c:clan><clan></c> (se acabó el tiempo)"
+      end-attacker-surrender: "<c:text>Terminó la raid con <c:clan><clan></c> (el atacante se rindió)"
+      end-defender-surrender: "<c:text>Terminó la raid con <c:clan><clan></c> (el defensor se rindió)"
+      end-admin: "<c:text>Un admin terminó la raid con <c:clan><clan></c>"
+      end-disband: "<c:text>Terminó la raid con <c:clan><clan></c> (clan borrado)"
+    war:
+      accepted: "<c:player><actor></c> <c:text>aceptó una guerra en arena con <c:clan><clan></c> (apuesta <c:money><amount></c>)"
+      won: "<c:text>Ganó la guerra en arena contra <c:clan><clan></c> <c:muted>(<score>)"
+      lost: "<c:text>Perdió la guerra en arena contra <c:clan><clan></c> <c:muted>(<score>)"
+      draw: "<c:text>La guerra en arena con <c:clan><clan></c> terminó en empate <c:muted>(<score>)"
+      cancelled-by: "<c:text><c:clan><clan></c> canceló la guerra en arena (se devolvieron las apuestas)"
+      cancelled-admin: "<c:text>Un admin canceló la guerra en arena (se devolvieron las apuestas)"
+      cancelled-timeout: "<c:text>Se canceló la guerra en arena: los jugadores no estuvieron listos a tiempo (se devolvieron las apuestas)"
+      cancelled-no-kit: "<c:text>Se canceló la guerra en arena: se borró el kit (se devolvieron las apuestas)"
+      cancelled-restart: "<c:text>Se canceló la guerra en arena por un reinicio del servidor (se devolvieron las apuestas)"
+
+admin:
+  help-header: "<c:text>Administración de clanes"
+  help-lines: |-
+    <c:action>/clanadmin info <clan></c> <c:muted>- todo sobre un clan
+    <c:action>/clanadmin disband|rename|tag|description <clan> ...</c> <c:muted>- cambiar un clan
+    <c:action>/clanadmin leader|add|kick <clan> <jugador></c> <c:muted>- integrantes
+    <c:action>/clanadmin rank <clan> <jugador> <rango></c> <c:muted>- poner un rango
+    <c:action>/clanadmin money <clan> <set|add|take> <monto></c> <c:muted>- banco
+    <c:action>/clanadmin capacity <clan> <ampliaciones></c> <c:muted>- capacidad
+    <c:action>/clanadmin ff|setting <clan> ...</c> <c:muted>- opciones
+    <c:action>/clanadmin home <clan> [home]|history <clan></c> <c:muted>- home, historial
+    <c:action>/clanadmin mute|unmute <jugador|clan:nombre> [tiempo]</c> <c:muted>- chat de clanes
+    <c:action>/clanadmin spy</c> <c:muted>- ver todos los chats de clanes
+    <c:action>/clanadmin verify</c> <c:muted>- revisar y reparar los datos
+    <c:action>/clanadmin xp <clan> <give|take|set> <cantidad></c> · <c:action>level <clan> <nivel></c> <c:muted>- experiencia
+    <c:action>/clanadmin competitive <clan> <on|off></c> · <c:action>season end</c> <c:muted>- modo competitivo
+    <c:action>/clanadmin relation <clan> <clan> <ally|neutral|enemy></c> <c:muted>- relaciones
+    <c:action>/clanadmin editor</c> <c:muted>- editar la configuración, rangos y menús en el juego · <c:action>/clanadmin panel</c> <c:muted>- administrar clanes
+    <c:action>/clanadmin arena create|pos1|pos2|spawn|clearspawns|delete|info|tp|list</c> <c:muted>- arenas de guerra
+    <c:action>/clanadmin kit create|delete|preview|list</c> <c:muted>- kits de guerra · <c:action>/clanadmin war end <clan></c>
+    <c:action>/clanadmin reload</c> <c:muted>- recargar la configuración
+  info-header: "<c:text>Clan <c:clan><clan></c> <c:muted>[<tag>]"
+  info-line: "<c:muted> <key>: <c:value><value>"
+  reloaded: "<c:success>ComplexClans recargado (<count> avisos de configuración, ver la consola)."
+  spy-on: "<c:success>Ves todos los chats de clanes."
+  spy-off: "<c:success>Ya no ves los chats de otros clanes."
+  verified: "<c:success>Datos revisados: <c:value><count></c> problemas reparados (ver la consola)."
+  member-added: "<c:success><c:player><player></c> agregado a <c:clan><clan></c>."
+  balance-set: "<c:success>Banco de <c:clan><clan></c>: <c:money><balance></c>."
+  capacity-set: "<c:success><c:clan><clan></c> ahora tiene lugar para <c:value><capacity></c> integrantes."
+  xp-set: "<c:success><c:clan><clan></c>: nivel <c:value><level></c> (<xp> de experiencia)."
+  relation-set: "<c:success><c:clan><clan></c> y <c:clan><other></c> ahora son <c:value><relation></c>."
+  season-ended: "<c:success>Mes <c:value><season></c> cerrado: <c:value><count></c> clanes en el ranking, KDR reiniciado."
+  bypass-on: "<c:success>Ahora ignoras la protección de los territorios."
+  bypass-off: "<c:success>La protección de los territorios vuelve a aplicarse a ti."
+  unclaimed: "<c:success>Chunk <c:value><x>, <z></c> de <c:clan><clan></c> liberado."
+  raid-ended: "<c:success>La raid de <c:clan><clan></c> terminó."
+  arena-created: "<c:success>Arena <c:value><arena></c> creada aquí. Ahora: <c:action>/clanadmin arena pos1|pos2 <arena></c> (esquinas) y después <c:action>spawn <arena> 1|2</c>."
+  arena-corner: "<c:success>Esquina de <c:value><arena></c> marcada. Puntos: <count1> / <count2>. Lista para usar."
+  arena-corner-pending: "<c:success>Esquina de <c:value><arena></c> marcada. <c:warning>Todavía no está lista: los dos equipos necesitan puntos de aparición dentro (<count1> / <count2>)."
+  arena-spawn: "<c:success>Punto agregado. Equipo 1: <c:value><count1></c>, equipo 2: <c:value><count2></c>. Lista para usar."
+  arena-spawn-pending: "<c:success>Punto agregado. Equipo 1: <c:value><count1></c>, equipo 2: <c:value><count2></c>. <c:warning>Todavía no está lista."
+  arena-spawns-cleared: "<c:success>Se borraron los puntos de aparición de <c:value><arena></c>."
+  arena-spawns-cleared-pending: "<c:success>Se borraron los puntos de aparición de <c:value><arena></c>. Agrégalos de nuevo con <c:action>/clanadmin arena spawn <arena> 1|2</c>."
+  arena-deleted: "<c:success>Arena <c:value><arena></c> borrada."
+  arena-none: "<c:muted>No hay arenas. <c:action>/clanadmin arena create <nombre></c>"
+  arena-line: "<c:muted> <c:value><arena></c> <c:muted>(<world>) puntos <count1>/<count2> · <state>"
+  arena-info: "<c:text>Arena <c:value><arena></c> <c:muted>(<world>) de <from> a <to> · puntos <count1>/<count2> · <state>"
+  arena-ready: "<c:success>lista"
+  arena-not-ready: "<c:warning>no está lista"
+  arena-busy: "<c:error>en uso"
+  kit-created: "<c:success>Kit <c:value><kit></c> guardado desde tu inventario."
+  kit-replaced: "<c:success>Kit <c:value><kit></c> reemplazado con tu inventario."
+  kit-deleted: "<c:success>Kit <c:value><kit></c> borrado."
+  kit-none: "<c:muted>No hay kits. <c:action>/clanadmin kit create <nombre></c> guarda tu inventario."
+  kit-list: "<c:text>Kits: <c:value><kits>"
+  kit-preview-title: "Kit <kit>"
+  war-ended: "<c:success>Terminó la guerra de <c:clan><clan></c> (se devolvieron las apuestas)."
+
+help:
+  header: "<c:text>Comandos de clanes <c:muted>(/clan abre el menú)"
+  lines: |-
+    <c:action>/clan create <nombre> <tag></c> <c:muted>- crear un clan
+    <c:action>/clan info [clan]</c> <c:muted>- información · <c:action>/clan list</c> <c:muted>- todos los clanes
+    <c:action>/clan join <clan></c> <c:muted>- entrar o pedir entrar · <c:action>/clan invites</c> <c:muted>- tus invitaciones
+    <c:action>/clan accept|deny <clan></c> <c:muted>- responder una invitación
+    <c:action>/clan invite|revoke <jugador></c> <c:muted>- invitaciones · <c:action>/clan requests</c> <c:muted>- solicitudes
+    <c:action>/clan members [clan]</c> <c:muted>- integrantes · <c:action>/clan former</c> <c:muted>- antiguos integrantes
+    <c:action>/clan kick|ban|unban <jugador></c> <c:muted>- integrantes · <c:action>/clan leave</c> <c:muted>- salir del clan
+    <c:action>/clan rank ...</c> <c:muted>- rangos y permisos
+    <c:action>/clan bank [deposit|withdraw|history]</c> <c:muted>- banco · <c:action>/clan capacity [buy]</c>
+    <c:action>/clan home [nombre|list|set|delete|rename|upgrade|bring]</c> <c:muted>- homes del clan
+    <c:action>/clan chat [mensaje]</c> <c:muted>- chat del clan · <c:action>/clan ff [on|off]</c> <c:muted>- friendly fire
+    <c:action>/clan allychat [mensaje]</c> <c:muted>- chat con tus aliados · <c:action>/clan relations</c>
+    <c:action>/clan ally|enemy|neutral <clan></c> <c:muted>- relaciones con otros clanes
+    <c:action>/clan level</c> <c:muted>- nivel · <c:action>/clan top [level|kdr|season|wars]</c> <c:muted>- rankings
+    <c:action>/clan competitive [on|off]</c> <c:muted>- modo competitivo (ranking mensual de KDR)
+    <c:action>/clan claim|unclaim</c> <c:muted>- chunks · <c:action>/clan map</c> · <c:action>/clan territory</c> <c:muted>- menú de la base
+    <c:action>/clan chest</c> <c:muted>- cofre del clan · <c:action>/clan intel <clan></c> <c:muted>- información de un clan
+    <c:action>/clan raid <clan>|targethere|surrender|status</c> <c:muted>- raids
+    <c:action>/clan war <clan>|accept|deny|pick|cancel|surrender|status</c> <c:muted>- guerras en arena
+    <c:action>/clan settings</c> <c:muted>- opciones · <c:action>/clan history</c> <c:muted>- historial
+    <c:action>/clan description|bio <texto></c> <c:muted>- descripciones · <c:action>/clan profile [jugador]</c>
+    <c:action>/clan transfer <jugador></c> <c:muted>- nuevo líder · <c:action>/clan rename|tag</c> · <c:action>/clan disband</c>
+
+permission-category:
+  members: "Integrantes"
+  ranks: "Rangos"
+  bank: "Banco"
+  home: "Home"
+  clan: "Clan"
+  territory: "Territorio"
+  base: "Base"
+
+permissions:
+  clan-invite: "Invitar jugadores"
+  clan-invite-revoke: "Retirar invitaciones"
+  clan-requests-manage: "Aceptar o rechazar solicitudes"
+  clan-kick: "Expulsar integrantes"
+  clan-ban: "Bloquear jugadores"
+  clan-members-former: "Ver antiguos integrantes"
+  clan-manage-equal: "Administrar integrantes del mismo rango"
+  clan-description-edit-self: "Editar la descripción propia"
+  clan-description-edit-others: "Editar descripciones de otros"
+  clan-rank-create: "Crear rangos"
+  clan-rank-delete: "Borrar rangos"
+  clan-rank-edit: "Editar rangos"
+  clan-rank-assign: "Cambiar el rango de integrantes"
+  clan-rank-permission-manage: "Editar permisos de rangos"
+  clan-bank-view: "Ver el banco"
+  clan-bank-deposit: "Depositar"
+  clan-bank-withdraw: "Retirar"
+  clan-bank-history: "Ver los movimientos del banco"
+  clan-capacity-buy: "Comprar capacidad"
+  clan-home-set: "Poner el home"
+  clan-home-delete: "Borrar el home"
+  clan-home-teleport: "Ir al home"
+  clan-home-teleport-others: "Llevar a otros al home"
+  clan-home-upgrade: "Comprar mejoras de espera del home"
+  clan-chat-use: "Usar el chat del clan"
+  clan-description-edit: "Editar la descripción del clan"
+  clan-rename: "Renombrar el clan"
+  clan-tag: "Cambiar el tag"
+  clan-settings-edit: "Cambiar las opciones"
+  clan-friendlyfire-toggle: "Activar o desactivar el friendly fire"
+  clan-history-view: "Ver el historial"
+  clan-relations: "Manejar aliados y enemigos"
+  clan-claim: "Reclamar y liberar chunks"
+  clan-sections: "Administrar las secciones de la base"
+  clan-base-upgrade: "Comprar mejoras de la base"
+  clan-chest: "Usar el cofre del clan"
+  clan-intel: "Comprar información de otros clanes"
+  clan-raid: "Declarar raids y rendirse"
+  clan-war: "Desafiar, aceptar y organizar guerras en arena"
+  clan-base-build: "Base: poner bloques"
+  clan-base-break: "Base: romper bloques"
+  clan-base-containers: "Base: cofres y contenedores"
+  clan-base-doors: "Base: puertas, trampillas y vallas"
+  clan-base-redstone: "Base: botones, palancas y redstone"
+  clan-base-animals: "Base: animales"
+  clan-base-decorations: "Base: marcos y soportes de armadura"
+  clan-base-buckets: "Base: cubetas"
+  clan-base-fire: "Base: fuego y TNT"
+
+confirm-menu:
+  disband:
+    info: {name: "<c:warning>Borrar <clan>", lore: ["<c:muted>Todos salen del clan.", "<c:muted>No se puede deshacer."]}
+    confirm: {name: "<c:error><bold>Borrar"}
+  leave:
+    info: {name: "<c:warning>Salir de <clan>"}
+    confirm: {name: "<c:error>Salir"}
+  kick:
+    info: {name: "<c:warning>Expulsar a <player>"}
+    confirm: {name: "<c:error>Expulsar"}
+  ban:
+    info: {name: "<c:warning>Bloquear a <player>", lore: ["<c:muted>Se lo expulsa y no se lo puede", "<c:muted>invitar ni puede pedir entrar."]}
+    confirm: {name: "<c:error>Bloquear"}
+  transfer:
+    info: {name: "<c:warning>Hacer líder a <player>", lore: ["<c:muted>Tú recibes su rango."]}
+    confirm: {name: "<c:success>Transferir"}
+  rank-delete:
+    info: {name: "<c:warning>Borrar el rango <rank>", lore: ["<c:muted>Sus integrantes reciben el rango predeterminado."]}
+    confirm: {name: "<c:error>Borrar"}
+  capacity:
+    info: {name: "<c:text>Lugar para <capacity> integrantes", lore: ["<c:muted>Precio: <c:money><amount>", "<c:muted>Se paga con el banco del clan."]}
+    confirm: {name: "<c:success>Comprar"}
+  home-create:
+    info: {name: "<c:text>Nuevo home <home>", lore: ["<c:muted>Donde estás parado.", "<c:muted>Precio: <c:money><amount>", "<c:muted>Se paga con el banco del clan."]}
+    confirm: {name: "<c:success>Crear"}
+  home-delete:
+    info: {name: "<c:warning>Borrar el home <home>", lore: ["<c:muted>Es gratis; crear otro se vuelve a pagar."]}
+    confirm: {name: "<c:error>Borrar"}
+  home-upgrade:
+    info: {name: "<c:text>Espera del home: <seconds>s", lore: ["<c:muted>Precio: <c:money><amount>", "<c:muted>Se paga con el banco del clan."]}
+    confirm: {name: "<c:success>Comprar"}
+  invitation:
+    info: {name: "<c:text>Invitación de <clan>"}
+    confirm: {name: "<c:success>Aceptar"}
+    cancel: {name: "<c:error>Rechazar"}
+  request:
+    info: {name: "<c:text><player> quiere entrar"}
+    confirm: {name: "<c:success>Aceptar"}
+    cancel: {name: "<c:error>Rechazar"}
+  revoke:
+    info: {name: "<c:text>Invitación a <player>"}
+    confirm: {name: "<c:error>Retirar"}
+    cancel: {name: "<c:muted>Volver"}
+  join:
+    info: {name: "<c:text>Entrar a <clan>"}
+    confirm: {name: "<c:success>Entrar"}
+  join-request:
+    info: {name: "<c:text>Pedir entrar a <clan>", lore: ["<c:muted>El clan acepta o rechaza la solicitud."]}
+    confirm: {name: "<c:success>Pedir"}
+  enemy:
+    info: {name: "<c:error>Declarar enemigo a <clan>", lore: ["<c:muted>Vale para los dos clanes.", "<c:muted>Las kills entre ustedes dan el doble de experiencia.", "<c:muted>Para hacer las paces tienen que aceptar los dos."]}
+    confirm: {name: "<c:error>Declarar"}
+  ally:
+    info: {name: "<c:success>Proponer alianza a <clan>", lore: ["<c:muted>La aceptan desde su menú o con", "<c:muted>/clan ally <tu clan>."]}
+    confirm: {name: "<c:success>Proponer"}
+  ally-accept:
+    info: {name: "<c:success>Aceptar la alianza con <clan>", lore: ["<c:muted>Sin PvP entre aliados, salvo que los dos", "<c:muted>clanes tengan el friendly fire activado."]}
+    confirm: {name: "<c:success>Aceptar"}
+  ally-break:
+    info: {name: "<c:warning>Romper la alianza con <clan>", lore: ["<c:muted>Pasan a ser neutrales."]}
+    confirm: {name: "<c:error>Romper"}
+  peace:
+    info: {name: "<c:text>Proponer la paz a <clan>", lore: ["<c:muted>Si la aceptan, pasan a ser neutrales."]}
+    confirm: {name: "<c:success>Proponer"}
+  peace-accept:
+    info: {name: "<c:success>Aceptar la paz con <clan>", lore: ["<c:muted>Pasan a ser neutrales."]}
+    confirm: {name: "<c:success>Aceptar"}
+  competitive-on:
+    info: {name: "<c:warning>Activar el modo competitivo", lore: ["<c:error>Se reinicia el KDR de todos los integrantes.", "<c:muted>El clan entra al ranking mensual de KDR", "<c:muted>(se reinicia cada mes) y pierde experiencia", "<c:muted>cuando otros clanes matan a sus integrantes."]}
+    confirm: {name: "<c:success>Activar"}
+  competitive-off:
+    info: {name: "<c:text>Desactivar el modo competitivo", lore: ["<c:muted>El clan sale del ranking de KDR y deja", "<c:muted>de perder experiencia. No se reinicia nada."]}
+    confirm: {name: "<c:error>Desactivar"}
+  claim:
+    info: {name: "<c:text>Reclamar el chunk <x>, <z>", lore: ["<c:muted>Precio: <c:money><amount></c> (banco del clan)."]}
+    confirm: {name: "<c:success>Reclamar"}
+  unclaim:
+    info: {name: "<c:warning>Liberar el chunk <x>, <z>", lore: ["<c:muted>El banco recupera <c:money><amount></c>."]}
+    confirm: {name: "<c:error>Liberar"}
+  raid:
+    info: {name: "<c:error>Raid a <clan>", lore: ["<c:muted>Precio: <c:money><amount></c>. Dura <time>.", "<c:muted>No la pueden rechazar. Cada muerte entre", "<c:muted>ustedes quita 100 de experiencia (máx. 500", "<c:muted>por hora) y los niveles seguros no protegen.", "<c:muted>Toma sus chunks de más agachándote adentro."]}
+    confirm: {name: "<c:error>Atacar"}
+  raid-surrender-attacker:
+    info: {name: "<c:warning>Rendirse en la raid contra <clan>", lore: ["<c:muted>Cuesta <c:money><amount></c> del banco."]}
+    confirm: {name: "<c:error>Rendirse"}
+  raid-surrender-defender:
+    info: {name: "<c:warning>Rendirse en la raid de <clan>", lore: ["<c:muted>Entregas <c:value><count></c> chunk(s) del borde", "<c:muted>elegidos al azar."]}
+    confirm: {name: "<c:error>Rendirse"}
+  war:
+    info: {name: "<c:error>Guerra contra <target>", lore: ["<c:muted>Arena: <c:value><arena></c> · Kit: <c:value><kit>", "<c:muted>Jugadores: <c:value><size></c> contra <c:value><size></c> · <rounds>", "<c:muted>Apuesta: <c:money><money></c> y <c:value><xp></c> de experiencia cada uno", "<c:muted>KDR: <kdr></c> <c:muted>· Habilidades: <skills>", "", "<c:muted>Tienen unos minutos para aceptar."]}
+    confirm: {name: "<c:error>Enviar el desafío"}
+  war-cancel:
+    info: {name: "<c:warning>Cancelar la guerra", lore: ["<c:muted>Los dos clanes recuperan su apuesta (<c:money><amount></c>)."]}
+    confirm: {name: "<c:error>Cancelar la guerra"}
+  section-delete:
+    info: {name: "<c:warning>Borrar la sección <section>", lore: ["<c:muted>Sus chunks vuelven a los permisos de rango."]}
+    confirm: {name: "<c:error>Borrar"}
+  upgrade-mob:
+    info: {name: "<c:text>Experiencia de mobs +<percent>%", lore: ["<c:muted>Precio: <c:money><amount></c>."]}
+    confirm: {name: "<c:success>Comprar"}
+  upgrade-crop:
+    info: {name: "<c:text>Crecimiento de cultivos +<percent>%", lore: ["<c:muted>Precio: <c:money><amount></c>."]}
+    confirm: {name: "<c:success>Comprar"}
+  upgrade-chest:
+    info: {name: "<c:text>Cofre del clan: <slots> espacios", lore: ["<c:muted>Precio: <c:money><amount></c>."]}
+    confirm: {name: "<c:success>Comprar"}
+  beacon-buy:
+    info: {name: "<c:text>Faro: <effect> I", lore: ["<c:muted>Precio: <c:money><amount></c>."]}
+    confirm: {name: "<c:success>Comprar"}
+  beacon-manage:
+    info: {name: "<c:text><effect>", lore: ["<c:muted>Subir a nivel <level> por <c:money><amount></c>,", "<c:muted>o <state>."]}
+    confirm: {name: "<c:success>Subir"}
+    cancel: {name: "<c:text>Encender/apagar"}
+  intel:
+    info: {name: "<c:text>Información de <clan>", lore: ["<c:muted>Precio: <c:money><amount></c>. Dura <time>.", "<c:muted>Chunks, mejoras, efectos encendidos, cofre,", "<c:muted>miembros conectados y protección de raids.", "<c:muted>Nunca coordenadas."]}
+    confirm: {name: "<c:success>Comprar"}
+
+menus:
+  "on": "<c:success>ACTIVADO"
+  "off": "<c:error>DESACTIVADO"
+  "yes": "sí"
+  "no": "no"
+  locked: "<c:error>Tu rango no puede usar esto (<permission>)."
+  main:
+    title: "<clan> [<tag>]"
+    info:
+      name: "<c:clan><bold><clan></bold></c> <c:muted>[<tag>]"
+      lore:
+      - "<c:muted>Líder: <c:player><leader>"
+      - "<c:muted>Integrantes: <c:value><count>/<capacity>"
+      - "<c:muted>Banco: <c:money><balance>"
+      - "<c:muted>Modo de entrada: <c:value><mode>"
+      - "<c:muted>Friendly fire: <ff>"
+      - "<c:muted>Tu rango: <c:rank><rank>"
+      - "<c:muted>Nivel: <c:value><level>"
+    members: {name: "<c:text>Integrantes", lore: ["<c:muted><count> integrantes", "", "<c:action>Click: verlos"]}
+    ranks: {name: "<c:text>Rangos", lore: ["<c:muted><count> rangos", "", "<c:action>Click: verlos y editarlos"]}
+    bank: {name: "<c:money>Banco", lore: ["<c:muted>Saldo: <c:money><balance>", "", "<c:action>Click: abrir"]}
+    home: {name: "<c:text>Homes del clan", lore: ["<c:muted>Homes: <c:value><count>/<max>", "<c:muted>Espera: <c:value><seconds>s", "", "<c:action>Click: abrir"]}
+    requests: {name: "<c:text>Solicitudes", lore: ["<c:muted>Solicitudes para entrar: <c:value><count>", "<c:muted>Invitaciones enviadas: <c:value><sent>", "", "<c:action>Click: responderlas"]}
+    invitations: {name: "<c:text>Invitar a un jugador", lore: ["", "<c:action>Click: escribir un nombre"]}
+    settings: {name: "<c:text>Opciones", lore: ["<c:muted>Modo de entrada, chat, friendly fire...", "", "<c:action>Click: abrir"]}
+    history: {name: "<c:text>Historial", lore: ["<c:muted>Quién hizo qué y cuándo.", "", "<c:action>Click: abrir"]}
+    chat: {name: "<c:chat>Modo de chat", lore: ["<c:muted>Ahora: <state>", "<c:muted>Clan: todo lo que escribas va al clan.", "<c:muted>Aliados: al clan y sus aliados.", "", "<c:action>Click: <next>"]}
+    level: {name: "<c:success>Nivel <level></c> <c:muted>/ <max>", lore: ["<c:value><bar></c> <c:muted><percent>%", "<c:muted>Experiencia: <c:value><progress>/<cost></c> <c:muted>(total <xp>)", "<c:muted>Nivel seguro: <c:value><safe></c> <c:muted>(no se baja de ahí)", "<c:muted>Experiencia que queda hoy: <c:value><today>", "", "<c:muted>Lo que se puede usar con este nivel:", "<c:muted> Ampliaciones de capacidad: <c:value><capacity>/<capacity_max>", "<c:muted> Homes: <c:value><homes>/<homes_max>", "<c:muted> Mejoras de espera del home: <c:value><warmup>/<warmup_max>", "", "<c:muted>Modo competitivo: <competitive>", "<c:muted>Se gana matando jugadores de otros clanes", "<c:muted>(los enemigos dan el doble) y al Ender Dragon."]}
+    relations: {name: "<c:text>Relaciones", lore: ["<c:muted>Aliados: <c:success><allies>", "<c:muted>Enemigos: <c:error><enemies>", "<c:muted>Propuestas recibidas: <c:value><proposals>", "", "<c:action>Click: ver"]}
+    top: {name: "<c:money>Rankings", lore: ["<c:muted>Tu clan por nivel: <c:value>#<level>", "<c:muted>Por KDR del mes: <c:value><kdr>", "", "<c:action>Click: abrir"]}
+    leave: {name: "<c:error>Salir del clan", lore: ["", "<c:action>Click: salir"]}
+    territory: {name: "<c:text>Territorio", lore: ["<c:muted>Chunks: <c:value><count>/<max>", "<c:muted>Estado: <state>", "", "<c:action>Click: abrir"]}
+    chest: {name: "<c:text>Cofre del clan", lore: ["<c:muted><slots> espacios, compartidos por el clan.", "", "<c:action>Click: abrir"]}
+    close: {name: "<c:error>Cerrar"}
+  no-clan:
+    title: "Clanes"
+    create: {name: "<c:success>Crear un clan", lore: ["<c:muted>Costo: <c:money><cost>", "", "<c:action>Click: escribir el nombre y el tag"]}
+    invitations: {name: "<c:text>Tus invitaciones", lore: ["<c:muted>Pendientes: <c:value><count>", "", "<c:action>Click: verlas"]}
+    list: {name: "<c:text>Todos los clanes", lore: ["<c:muted><count> clanes", "", "<c:action>Click: verlos y entrar a uno"]}
+    close: {name: "<c:error>Cerrar"}
+  members:
+    title: "Integrantes (<count>/<capacity>)"
+    list:
+      online: {name: "<c:success>● <c:player><player>", lore: ["<c:muted>Rango: <c:rank><rank>", "<c:muted>Integrante desde: <c:value><joined>", "<c:muted>Aportado: <c:money><contributed>", "", "<c:action>Click: administrar"]}
+      offline: {name: "<c:muted>● <c:player><player>", lore: ["<c:muted>Rango: <c:rank><rank>", "<c:muted>Integrante desde: <c:value><joined>", "<c:muted>Última conexión: <c:value><seen>", "<c:muted>Aportado: <c:money><contributed>", "", "<c:action>Click: administrar"]}
+      empty: {name: "<c:muted>Nadie"}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    back: {name: "<c:muted>Volver"}
+  member:
+    title: "<player>"
+    no-description: "sin descripción"
+    head: {name: "<c:player><player>", lore: ["<c:muted>Rango: <c:rank><rank>", "<c:muted>Integrante desde: <c:value><joined>", "<c:muted>Aportado: <c:money><contributed>", "<c:muted><description>"]}
+    rank: {name: "<c:rank>Cambiar rango", lore: ["", "<c:action>Click: elegir"]}
+    kick: {name: "<c:error>Expulsar", lore: ["", "<c:action>Click: expulsar"]}
+    ban: {name: "<c:error>Bloquear", lore: ["<c:muted>Expulsarlo y no dejarlo volver.", "", "<c:action>Click: bloquear"]}
+    description: {name: "<c:text>Descripción", lore: ["", "<c:action>Click: escribirla"]}
+    transfer: {name: "<c:warning>Hacer líder", lore: ["<c:muted>Tú recibes su rango.", "", "<c:action>Click: transferir"]}
+    back: {name: "<c:muted>Volver"}
+  assign:
+    title: "Rango de <player>"
+    list:
+      name: "<c:rank><rank>"
+      lore: ["<c:muted>Prioridad: <c:value><priority>", "", "<c:action>Click: asignar"]
+      current: {name: "<c:rank><rank> <c:success>(actual)", lore: ["<c:muted>Prioridad: <c:value><priority>"]}
+      empty: {name: "<c:muted>No hay rangos por debajo del tuyo"}
+    back: {name: "<c:muted>Volver"}
+  ranks:
+    title: "Rangos"
+    list:
+      name: "<c:rank><rank>"
+      lore: ["<c:muted>Prioridad: <c:value><priority>", "<c:muted>Integrantes: <c:value><count>", "<c:muted>Permisos: <c:value><permissions>", "", "<c:action>Click: editar"]
+      leader: {name: "<c:rank><rank> <c:muted>(líder)", lore: ["<c:muted>Integrantes: <c:value><count>", "<c:muted>Todos los permisos.", "<c:muted>Cambia con /clan transfer."]}
+      default: {name: "<c:rank><rank> <c:muted>(predeterminado)", lore: ["<c:muted>Prioridad: <c:value><priority>", "<c:muted>Integrantes: <c:value><count>", "<c:muted>Permisos: <c:value><permissions>", "<c:muted>Lo reciben los nuevos integrantes.", "", "<c:action>Click: editar"]}
+      empty: {name: "<c:muted>Sin rangos"}
+    create: {name: "<c:success>Nuevo rango", lore: ["", "<c:action>Click: escribir el nombre y la prioridad"]}
+    back: {name: "<c:muted>Volver"}
+  rank:
+    title: "Rango <rank>"
+    info: {name: "<c:rank><rank>", lore: ["<c:muted>Prioridad: <c:value><priority>", "<c:muted>Predeterminado: <c:value><default>", "<c:muted>Permisos: <c:value><permissions>"]}
+    rename: {name: "<c:text>Renombrar", lore: ["", "<c:action>Click: escribir el nombre"]}
+    priority: {name: "<c:text>Prioridad", lore: ["<c:muted>Mayor = más importante.", "<c:muted>No da permisos.", "", "<c:action>Click: escribirla"]}
+    default: {name: "<c:text>Hacer predeterminado", lore: ["<c:muted>Los nuevos integrantes reciben este rango.", "", "<c:action>Click: hacer predeterminado"]}
+    permissions: {name: "<c:permission>Permisos", lore: ["", "<c:action>Click: editar"]}
+    delete: {name: "<c:error>Borrar", lore: ["<c:muted>Sus integrantes reciben el rango predeterminado.", "", "<c:action>Click: borrar"]}
+    back: {name: "<c:muted>Volver"}
+  permissions:
+    title: "Permisos de <rank>"
+    not-owned: "<c:warning>No lo tienes: no puedes cambiarlo."
+    list:
+      "on": {name: "<c:success>✔ <c:permission><name>", lore: ["<c:muted>Categoría: <category>", "<note>", "<c:action>Click: quitarlo"]}
+      "off": {name: "<c:muted>✘ <name>", lore: ["<c:muted>Categoría: <category>", "<note>", "<c:action>Click: darlo"]}
+      empty: {name: "<c:muted>Sin permisos"}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    back: {name: "<c:muted>Volver"}
+  bank:
+    title: "Banco de <clan>"
+    available: "<c:success>disponible"
+    unavailable: "<c:error>el servidor no tiene economía"
+    balance: {name: "<c:money><balance>", lore: ["<c:muted>Economía: <state>"]}
+    deposit: {name: "<c:success>Depositar", lore: ["", "<c:action>Click: escribir el monto"]}
+    withdraw: {name: "<c:warning>Retirar", lore: ["", "<c:action>Click: escribir el monto"]}
+    history: {name: "<c:text>Movimientos", lore: ["", "<c:action>Click: abrir"]}
+    capacity: {name: "<c:text>Capacidad", lore: ["<c:muted>Integrantes: <c:value><count>/<capacity>", "<c:muted>Ampliaciones en uso: <c:value><usable>/<bought>", "<c:muted>Siguiente: <c:value><next></c> por <c:money><price>", "<note>", "<c:action>Click: comprar"]}
+    back: {name: "<c:muted>Volver"}
+  transactions:
+    title: "Movimientos (página <page>)"
+    list:
+      in: {name: "<c:success>+ <amount> <c:muted><type>", lore: ["<c:muted><date>", "<c:muted>Por: <c:player><player>", "<c:muted>Saldo: <before> → <c:money><after>", "<c:muted><reason>"]}
+      out: {name: "<c:error>- <amount> <c:muted><type>", lore: ["<c:muted><date>", "<c:muted>Por: <c:player><player>", "<c:muted>Saldo: <before> → <c:money><after>", "<c:muted><reason>"]}
+      empty: {name: "<c:muted>Sin movimientos"}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    back: {name: "<c:muted>Volver"}
+  settings:
+    title: "Opciones de <clan>"
+    locked: "<c:error>Tu rango no puede cambiarla."
+    list:
+      "on": {name: "<c:success>✔ <name>", lore: ["<c:muted><description>", "<note>", "<c:action>Click: desactivar"]}
+      "off": {name: "<c:muted>✘ <name>", lore: ["<c:muted><description>", "<note>", "<c:action>Click: activar"]}
+    join-mode: {name: "<c:text>Modo de entrada: <c:value><mode>", lore: ["<c:muted>Abierto: /clan join entra.", "<c:muted>Restringido: piden entrar y ustedes aceptan.", "<c:muted>Cerrado: solo con invitación.", "", "<c:action>Click: cambiar a <next>"]}
+    requirements: {name: "<c:text>Requisitos para entrar", lore: ["<c:muted>Para el modo restringido.", "<c:muted>Activos: <c:value><count>", "", "<c:action>Click: elegir"]}
+    description: {name: "<c:text>Descripción del clan", lore: ["", "<c:action>Click: escribirla"]}
+    competitive-ready: "ya"
+    competitive: {name: "<c:text>Modo competitivo: <state>", lore: ["<c:muted>Ranking mensual de KDR (se reinicia cada mes).", "<c:muted>El clan pierde experiencia cuando otros", "<c:muted>clanes matan a sus integrantes.", "<c:muted>Al activarlo se reinicia el KDR de todos.", "<c:muted>Se puede volver a cambiar: <c:value><wait>", "", "<c:action>Click: cambiar (solo el líder)"]}
+    back: {name: "<c:muted>Volver"}
+  requirements:
+    title: "Requisitos para entrar"
+    list:
+      "on": {name: "<c:success>✔ <name>", lore: ["<c:muted><id>", "", "<c:action>Click: quitar"]}
+      "off": {name: "<c:muted>✘ <name>", lore: ["<c:muted><id>", "", "<c:action>Click: exigir"]}
+      empty: {name: "<c:muted>El servidor no tiene requisitos", lore: ["<c:muted>config.yml → requirements"]}
+    back: {name: "<c:muted>Volver"}
+  invitations:
+    title: "Tus invitaciones"
+    list:
+      name: "<c:clan><clan></c> <c:muted>[<tag>]"
+      lore: ["<c:muted>De: <c:player><actor>", "<c:muted>Integrantes: <c:value><count>", "<c:muted>Vence en: <c:value><time>", "", "<c:action>Click: aceptar o rechazar"]
+      empty: {name: "<c:muted>Sin invitaciones"}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    back: {name: "<c:muted>Volver"}
+  requests:
+    title: "Solicitudes e invitaciones"
+    list:
+      request: {name: "<c:player><player></c> <c:muted>quiere entrar", lore: ["<c:muted>Vence en: <c:value><time>", "", "<c:action>Click: aceptar o rechazar"]}
+      invite: {name: "<c:muted>Invitado: <c:player><player>", lore: ["<c:muted>Por: <actor>", "<c:muted>Vence en: <c:value><time>", "", "<c:action>Click: retirar"]}
+      empty: {name: "<c:muted>Nada pendiente"}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    back: {name: "<c:muted>Volver"}
+  history:
+    title: "Historial (página <page>)"
+    list:
+      name: "<c:text>?"
+      lore: ["<c:muted><date>"]
+      empty: {name: "<c:muted>Nada todavía"}
+    filter: {name: "<c:text>Filtro: <c:value><filter>", lore: ["", "<c:action>Click: <next>"]}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    back: {name: "<c:muted>Volver"}
+  clans:
+    title: "Clanes"
+    list:
+      open: {name: "<c:clan><clan></c> <c:muted>[<tag>]", lore: ["<c:muted>Líder: <c:player><leader>", "<c:muted>Integrantes: <c:value><count>/<capacity>", "<c:muted>Modo de entrada: <c:success><mode>", "<c:muted><description>", "", "<c:action>Click: entrar"]}
+      restricted: {name: "<c:clan><clan></c> <c:muted>[<tag>]", lore: ["<c:muted>Líder: <c:player><leader>", "<c:muted>Integrantes: <c:value><count>/<capacity>", "<c:muted>Modo de entrada: <c:warning><mode>", "<c:muted><description>", "", "<c:action>Click: pedir entrar"]}
+      closed: {name: "<c:clan><clan></c> <c:muted>[<tag>]", lore: ["<c:muted>Líder: <c:player><leader>", "<c:muted>Integrantes: <c:value><count>/<capacity>", "<c:muted>Modo de entrada: <c:error><mode>", "<c:muted><description>", "", "<c:muted>Solo con invitación"]}
+      empty: {name: "<c:muted>Todavía no hay clanes"}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    back: {name: "<c:muted>Volver"}
+  homes:
+    title: "Homes del clan (<count>/<max>)"
+    manage: "<c:action>Click: ir, renombrar o borrar"
+    go: "<c:action>Click: ir"
+    list:
+      name: "<c:value><home>"
+      lore: ["<c:muted><world> <x> <y> <z>", "", "<action>"]
+      locked: {name: "<c:muted><home> <c:error>(bloqueado)", lore: ["<c:muted><world> <x> <y> <z>", "<c:error>El clan bajó de nivel: no se puede", "<c:error>usar hasta recuperarlo.", "", "<action>"]}
+      empty: {name: "<c:muted>Todavía no hay homes", lore: ["<c:muted>Crea uno con el botón de abajo."]}
+    create: {name: "<c:success>Nuevo home", lore: ["<c:muted>Donde estás parado.", "<c:muted>Homes: <c:value><count>/<max>", "<c:muted>Precio: <c:money><amount></c> (banco del clan)", "<c:muted>Borrar un home es gratis.", "<note>", "<c:action>Click: escribir el nombre"]}
+    upgrade: {name: "<c:text>Homes más rápidos", lore: ["<c:muted>Espera ahora: <c:value><seconds>s", "<c:muted>Siguiente: <c:value><next>s</c> por <c:money><amount>", "<c:muted>Mínimo: <c:value><min>s", "<note>", "<c:action>Click: comprar"]}
+    back: {name: "<c:muted>Volver"}
+  home:
+    title: "Home <home>"
+    info: {name: "<c:value><home>", lore: ["<c:muted><world> <x> <y> <z>", "<c:muted>Espera: <c:value><seconds>s"]}
+    teleport: {name: "<c:success>Ir", lore: ["", "<c:action>Click: teletransportarse"]}
+    rename: {name: "<c:text>Renombrar", lore: ["", "<c:action>Click: escribir el nombre"]}
+    delete: {name: "<c:error>Borrar", lore: ["<c:muted>Gratis.", "", "<c:action>Click: borrar"]}
+    back: {name: "<c:muted>Volver"}
+  clan-info:
+    title: "<clan> [<tag>]"
+    hidden: "oculto"
+    no-description: "sin descripción"
+    info:
+      name: "<c:clan><bold><clan></bold></c> <c:muted>[<tag>]"
+      lore:
+      - "<c:muted>Líder: <c:player><leader>"
+      - "<c:muted>Integrantes: <c:value><count>/<capacity></c> <c:muted>(<online> conectados)"
+      - "<c:muted>Modo de entrada: <c:value><mode>"
+      - "<c:muted>Creado: <c:value><created>"
+      - "<c:muted>Banco: <c:money><balance>"
+      - "<c:muted>Friendly fire: <ff>"
+      - "<c:muted>Nivel: <c:value><level></c> <c:muted>· Competitivo: <c:value><competitive>"
+      - "<c:muted>Para tu clan: <c:value><relation>"
+      - "<c:muted>Territorio: <territory>"
+      - "<c:muted>Raid: <c:value><raid>"
+      - ""
+      - "<c:muted><description>"
+    list:
+      online: {name: "<c:success>● <c:player><player>", lore: ["<c:muted>Rango: <c:rank><rank>", "<c:muted>KDR: <c:value><kdr></c> <c:muted>(<kills>/<deaths>)", "<c:muted>Integrante desde: <c:value><joined>", "<c:muted>Conectado ahora", "", "<c:muted><description>"]}
+      offline: {name: "<c:muted>● <c:player><player>", lore: ["<c:muted>Rango: <c:rank><rank>", "<c:muted>KDR: <c:value><kdr></c> <c:muted>(<kills>/<deaths>)", "<c:muted>Integrante desde: <c:value><joined>", "<c:muted>Última conexión: <c:value><seen>", "", "<c:muted><description>"]}
+      hidden: {name: "<c:muted>Lista de integrantes privada"}
+      empty: {name: "<c:muted>Nadie"}
+    join: {name: "<c:success>Entrar", lore: ["<c:muted>Modo de entrada: <c:value><mode>", "", "<c:action>Click: entrar o pedir entrar"]}
+    propose: "<c:action>Click: proponer"
+    they-proposed: "<c:success>Ellos lo propusieron. <c:action>Click: aceptar"
+    enemy-first: "<c:error>Son enemigos: primero hagan las paces."
+    break: "<c:action>Click: romper la alianza"
+    relation-wait: "<c:error>Se puede volver a cambiar en <time>."
+    in-danger: "<c:error>en peligro"
+    not-in-danger: "<c:success>a salvo"
+    in-raid: "en una raid"
+    raid-danger: "<c:error>En peligro: se le puede hacer una raid."
+    raid-safe: "<c:muted>No está en peligro (solo raids de venganza)."
+    intel: {name: "<c:text>Información", lore: ["<c:muted>Mira su territorio, mejoras y", "<c:muted>efectos por un tiempo.", "<c:muted>Precio: <c:money><amount>", "", "<c:action>Click: abrir"]}
+    raid: {name: "<c:error>Raid", lore: ["<state>", "<c:muted>Precio: <c:money><amount>", "", "<c:action>Click: declarar"]}
+    war: {name: "<c:error>Guerra en arena", lore: ["<c:muted>Desafía a <c:clan><clan></c> a pelear en una arena,", "<c:muted>con un kit y una apuesta.", "", "<c:action>Click: preparar el desafío"]}
+    ally: {name: "<c:success>Aliado", lore: ["<c:muted>Sin PvP entre aliados (salvo que los dos", "<c:muted>tengan el friendly fire activado) y chat de aliados.", "<c:muted>Tienen que aceptar los dos clanes.", "<c:error><wait>", "<state>"]}
+    neutral: {name: "<c:text>Neutral", lore: ["<c:muted>Las kills dan la experiencia normal.", "<c:error><wait>", "<state>"]}
+    enemy: {name: "<c:error>Enemigo", lore: ["<c:muted>Las kills dan el doble de experiencia, y", "<c:muted>los clanes competitivos pierden más al morir.", "<c:muted>Vale para los dos clanes, sin preguntar.", "<c:error><wait>", "", "<c:action>Click: declarar"]}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    back: {name: "<c:muted>Volver"}
+  confirm:
+    title: "¿Estás seguro?"
+    confirm: {name: "<c:success>Confirmar"}
+    info: {name: "<c:text>?"}
+    cancel: {name: "<c:error>Cancelar"}
+  needs-level: "<c:error>Necesita nivel <level> del clan."
+  chat-mode:
+    none: "<c:muted>chat normal"
+    clan: "<c:chat>clan"
+    ally: "<c:success>aliados"
+  relations:
+    title: "Relaciones de <clan>"
+    list:
+      ally: {name: "<c:success>Aliado: <c:clan><clan></c> <c:muted>[<tag>]", lore: ["<c:muted>Nivel <c:value><level></c> <c:muted>· <count> integrantes", "<c:muted>Desde: <c:value><since>", "", "<c:action>Click: información"]}
+      enemy: {name: "<c:error>Enemigo: <c:clan><clan></c> <c:muted>[<tag>]", lore: ["<c:muted>Nivel <c:value><level></c> <c:muted>· <count> integrantes", "<c:muted>Desde: <c:value><since>", "", "<c:action>Click: información"]}
+      ally-proposal: {name: "<c:success>Propuesta de alianza de <c:clan><clan>", lore: ["<c:muted>Nivel <c:value><level></c> <c:muted>· <count> integrantes", "", "<c:action>Click: responder"]}
+      peace-proposal: {name: "<c:text>Propuesta de paz de <c:clan><clan>", lore: ["<c:muted>Nivel <c:value><level></c> <c:muted>· <count> integrantes", "", "<c:action>Click: responder"]}
+      empty: {name: "<c:muted>Sin aliados ni enemigos", lore: ["<c:muted>Abre otro clan en /clan top o", "<c:muted>/clan info <clan> para cambiarlo."]}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    back: {name: "<c:muted>Volver"}
+  top:
+    title: "Ranking: <tab>"
+    level: "nivel"
+    kdr: "KDR del mes"
+    unranked: "fuera del ranking"
+    tab: {name: "<c:text>Mostrando: <c:value><current>", lore: ["<c:muted>En el ranking de KDR solo están los clanes", "<c:muted>competitivos con al menos <min> kills este mes.", "", "<c:action>Click: ver <next>"]}
+    list:
+      level: {name: "<c:value>#<position></c> <c:clan><clan></c> <c:muted>[<tag>]", lore: ["<c:muted>Nivel <c:value><level></c> <c:muted>(<xp> de experiencia)", "<c:muted>Integrantes: <c:value><count>", "<c:muted>Competitivo: <c:value><competitive>", "", "<c:action>Click: información"]}
+      kdr: {name: "<c:value>#<position></c> <c:clan><clan></c> <c:muted>[<tag>]", lore: ["<c:muted>KDR: <c:value><kdr></c> <c:muted>(<kills>/<deaths>)", "<c:muted>Nivel <c:value><level>", "", "<c:action>Click: información"]}
+      empty: {name: "<c:muted>Todavía nadie"}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    back: {name: "<c:muted>Volver"}
+  chest-title: "Cofre de <clan>"
+  territory:
+    title: "Territorio de <clan>"
+    danger: "<c:error>EN PELIGRO (<count> chunk(s) de más)"
+    safe: "<c:success>a salvo"
+    attacking: "<c:error>Atacando a <clan>"
+    defending: "<c:error>Atacados por <clan>"
+    no-raid: "<c:muted>Sin raid"
+    info: {name: "<c:text>Territorio: <c:value><count>/<max></c> chunks", lore: ["<c:muted>Estado: <state>", "<c:muted>Chunk padre: <c:value><parent>", "<c:muted>Experiencia por día: <c:value>+<xp>", "<c:muted>Protección contra raids: <c:value><shield>", "<c:muted>Venganza disponible contra: <c:value><revenge>", "", "<c:muted>Más chunks de los que permite tu nivel =", "<c:muted>peligro: los enemigos pueden atacarte."]}
+    claim: {name: "<c:success>Reclamar este chunk", lore: ["<c:muted>Chunk <x>, <z> (dueño: <owner>)", "<c:muted>Precio: <c:money><amount></c> (banco del clan)", "<c:muted>Tiene que tocar un lado de tu territorio.", "", "<c:action>Click: reclamar"]}
+    unclaim: {name: "<c:error>Liberar este chunk", lore: ["<c:muted>Devolución: <c:money><amount>", "<c:muted>El chunk padre va al final.", "", "<c:action>Click: liberar"]}
+    map: {name: "<c:text>Mapa", lore: ["<c:muted>El territorio a tu alrededor, en el chat.", "", "<c:action>Click: mostrar"]}
+    sections: {name: "<c:text>Secciones", lore: ["<c:muted>Grupos de chunks con sus propios", "<c:muted>permisos por rango.", "<c:muted>Secciones: <c:value><count>", "", "<c:action>Click: abrir"]}
+    upgrades: {name: "<c:text>Mejoras de la base", lore: ["<c:muted>Experiencia de mobs: <c:value>+<mob>%", "<c:muted>Crecimiento de cultivos: <c:value>+<crop>%", "<c:muted>Efectos del faro encendidos: <c:value><effects>/<max>", "", "<c:action>Click: abrir"]}
+    chest: {name: "<c:text>Cofre del clan", lore: ["<c:muted><slots> espacios, compartidos por el clan.", "", "<c:action>Click: abrir"]}
+    raid: {name: "<c:text>Raid", lore: ["<state>", "<c:muted>Tiempo restante: <c:value><time>", "<c:muted>Captura restante: <c:value><points>", "<c:muted>/clan raid targethere: elige un chunk", "<c:muted>Agáchate adentro para tomarlo.", "", "<c:action>Click: rendirse"]}
+    back: {name: "<c:muted>Volver"}
+  sections:
+    title: "Secciones de <clan>"
+    list:
+      name: "<c:value><section>"
+      lore: ["<c:muted>Chunks: <c:value><count>", "", "<c:action>Click: administrar"]
+      empty: {name: "<c:muted>Todavía no hay secciones", lore: ["<c:muted>Sin secciones, los permisos de", "<c:muted>rango se aplican en todos lados."]}
+    create: {name: "<c:success>Nueva sección", lore: ["<c:muted>Empieza con los permisos", "<c:muted>actuales de cada rango.", "", "<c:action>Click: escribir el nombre"]}
+    back: {name: "<c:muted>Volver"}
+  section:
+    title: "Sección <section>"
+    info: {name: "<c:value><section>", lore: ["<c:muted>Chunks: <c:value><count>", "<c:muted>En sus chunks, cada rango solo puede hacer", "<c:muted>lo que se marque aquí (el líder, todo)."]}
+    list:
+      name: "<c:rank><rank>"
+      lore: ["<c:muted>Permisos: <c:value><count>/<max>", "", "<c:action>Click: editar"]
+      empty: {name: "<c:muted>Sin rangos"}
+    add-here: {name: "<c:success>Agregar el chunk donde estás", lore: ["<c:muted>Chunk <x>, <z>", "", "<c:action>Click: agregar"]}
+    remove-here: {name: "<c:warning>Sacar el chunk donde estás", lore: ["<c:muted>Chunk <x>, <z>", "<c:muted>Vuelve a los permisos de rango.", "", "<c:action>Click: sacar"]}
+    delete: {name: "<c:error>Borrar la sección", lore: ["", "<c:action>Click: borrar"]}
+    back: {name: "<c:muted>Volver"}
+  section-flags:
+    title: "<section>: <rank>"
+    list:
+      "on": {name: "<c:success>✔ <flag>", lore: ["", "<c:action>Click: quitar"]}
+      "off": {name: "<c:muted>✘ <flag>", lore: ["", "<c:action>Click: dar"]}
+      empty: {name: "<c:muted>Nada"}
+    back: {name: "<c:muted>Volver"}
+  upgrades:
+    title: "Mejoras de la base"
+    mob: {name: "<c:text>Experiencia de mobs: <c:value>+<percent>%", lore: ["<c:muted>Los mobs que matan los miembros dentro", "<c:muted>de la base sueltan más experiencia.", "<c:muted>Siguiente: <c:value><next></c> <c:muted>(máx. +<max>%)", "<c:muted>Precio: <c:money><amount>", "", "<c:action>Click: comprar"]}
+    crop: {name: "<c:text>Crecimiento de cultivos: <c:value>+<percent>%", lore: ["<c:muted>Los cultivos dentro de la base", "<c:muted>crecen más rápido.", "<c:muted>Siguiente: <c:value><next></c> <c:muted>(máx. +<max>%)", "<c:muted>Precio: <c:money><amount>", "", "<c:action>Click: comprar"]}
+    beacon: {name: "<c:text>Faro", lore: ["<c:muted>Efectos para los miembros dentro de la base.", "<c:muted>Encendidos: <c:value><active>/<max>", "", "<c:action>Click: abrir"]}
+    chest: {name: "<c:text>Cofre del clan: <c:value><slots></c> espacios", lore: ["<c:muted>Máximo: <max> espacios.", "<c:muted>Siguiente fila: <c:money><amount>", "", "<c:action>Click: comprar"]}
+    back: {name: "<c:muted>Volver"}
+  beacon:
+    title: "Faro (<active>/<max> encendidos)"
+    turn-on: "encenderlo"
+    turn-off: "apagarlo"
+    list:
+      new: {name: "<c:muted><effect>", lore: ["<c:muted>Sin comprar. Nivel máximo: <max>", "<c:muted>Precio: <c:money><amount>", "", "<c:action>Click: comprar"]}
+      "on": {name: "<c:success><effect> <level>", lore: ["<c:success>Encendido", "<c:muted>Nivel máximo: <max>", "", "<c:action>Click: subir o apagar"]}
+      "off": {name: "<c:text><effect> <level>", lore: ["<c:muted>Apagado", "<c:muted>Nivel máximo: <max>", "", "<c:action>Click: subir o encender"]}
+      empty: {name: "<c:muted>Sin efectos"}
+    back: {name: "<c:muted>Volver"}
+  intel:
+    title: "Información: <clan>"
+    danger: "<c:error>en peligro"
+    safe: "<c:success>no está en peligro"
+    info: {name: "<c:clan><clan></c> <c:muted>(quedan <time>)", lore: ["<c:muted>Nivel: <c:value><level>", "<c:muted>Chunks: <c:value><count>/<max></c> <c:muted>(de más: <excess>)", "<c:muted>Experiencia de mobs: <c:value>+<mob>%", "<c:muted>Crecimiento de cultivos: <c:value>+<crop>%", "<c:muted>Efectos encendidos: <c:value><effects>", "<c:muted>Cofre del clan: <c:value><slots></c> <c:muted>espacios", "<c:muted>Conectados: <c:value><online>/<size>", "<c:muted>Protección contra raids: <c:value><shield>"]}
+    hidden: {name: "<c:clan><clan></c>", lore: ["<c:muted>Nivel: <c:value><level>", "<c:muted>Estado: <state>", "", "<c:muted>Compra la información para ver su", "<c:muted>territorio, mejoras y efectos."]}
+    buy: {name: "<c:success>Comprar información", lore: ["<c:muted>Precio: <c:money><amount>", "<c:muted>Dura: <c:value><time>", "", "<c:action>Click: comprar"]}
+    back: {name: "<c:muted>Volver"}
+
+# Solo lo ven los integrantes del clan. <before>/<after>: KDR antes y después.
+  war-setup:
+    title: "Guerra contra <clan>"
+    random: "cualquier arena libre"
+    one-round: "1 ronda"
+    best-of-three: "al mejor de 3"
+    info: {name: "<c:error><clan> contra <target>", lore: ["<c:muted>Arena: <c:value><arena>", "<c:muted>Kit: <c:value><kit>", "<c:muted>Jugadores: <c:value><size></c> por equipo · <rounds>", "<c:muted>Apuesta: <c:money><money></c> y <c:value><xp></c> de xp cada uno", "<c:muted>KDR: <kdr></c> <c:muted>· Habilidades: <skills>"]}
+    arena: {name: "<c:text>Arena: <c:value><arena>", lore: ["<c:action>Click: siguiente · Click derecho: anterior"]}
+    kit: {name: "<c:text>Kit: <c:value><kit>", lore: ["<c:muted>Todos pelean con este kit:", "<c:muted>tus propios items quedan a salvo.", "", "<c:action>Click: siguiente · Click derecho: anterior", "<c:action>Shift + click: ver el kit"]}
+    size: {name: "<c:text>Jugadores: <c:value><size></c> <c:muted>contra</c> <c:value><size>", lore: ["<c:muted>Hasta <max> por equipo (después de <max>, vuelve a 1).", "", "<c:action>Click: +1 · Click derecho: -1"]}
+    rounds: {name: "<c:text>Rondas: <c:value><rounds>", lore: ["<c:action>Click: cambiar"]}
+    money: {name: "<c:text>Apuesta de dinero: <c:money><money>", lore: ["<c:muted>Sale del banco de cada clan y queda", "<c:muted>retenida. El ganador se lleva las dos.", "", "<c:action>Click: cambiar"]}
+    xp: {name: "<c:text>Apuesta de experiencia: <c:value><xp>", lore: ["<c:muted>El perdedor se la da al ganador.", "<c:muted>Los niveles seguros no protegen.", "", "<c:action>Click: cambiar"]}
+    kdr: {name: "<c:text>Cuenta para el KDR: <kdr>", lore: ["<c:action>Click: cambiar"]}
+    skills: {name: "<c:text>Habilidades (ComplexSkills): <skills>", lore: ["<c:muted>Desactivadas: no se pueden usar", "<c:muted>las habilidades activas.", "", "<c:action>Click: cambiar"]}
+    send: {name: "<c:error>Enviar el desafío", lore: ["<c:muted>El otro clan acepta o rechaza."]}
+    back: {name: "<c:muted>Volver"}
+  war-pick:
+    title: "Tus jugadores (<count>/<size>)"
+    info: {name: "<c:error>Guerra contra <clan>", lore: ["<c:muted>Elegidos: <c:value><count>/<size>", "<c:muted>Listos: <c:value><confirmed>/<size></c> <c:muted>· los de ellos: <c:value><other>/<size>", "<c:muted>Tiempo restante: <c:value><time>", "", "<c:muted>Cada elegido confirma en el chat."]}
+    list:
+      confirmed: {name: "<c:success>✔ <c:player><player>", lore: ["<c:success>Listo", "", "<c:action>Click: sacar"]}
+      waiting: {name: "<c:warning>… <c:player><player>", lore: ["<c:muted>Esperando que confirme", "", "<c:action>Click: sacar"]}
+      free: {name: "<c:text><c:player><player>", lore: ["<c:action>Click: elegir"]}
+      offline: {name: "<c:muted><player>", lore: ["<c:muted>Desconectado"]}
+      empty: {name: "<c:muted>Nadie"}
+    previous: {name: "<c:action>← Página <page>"}
+    next: {name: "<c:action>Página <page> →"}
+    cancel: {name: "<c:error>Cancelar la guerra", lore: ["<c:muted>Se devuelven las dos apuestas (<c:money><amount></c>)."]}
+    back: {name: "<c:muted>Volver"}
+
+kdr:
+  kill: "<c:success>⚔ <c:player><player></c> mató a <c:player><victim></c>. <c:muted>KDR <before> → <c:value><after></c> <c:muted>(<kills>/<deaths>)"
+  kill-xp: "<c:success>⚔ <c:player><player></c> mató a <c:player><victim></c>. <c:muted>KDR <before> → <c:value><after></c> <c:muted>(<kills>/<deaths>) · <c:success>+<amount> de experiencia"
+  death: "<c:error>☠ <c:player><killer></c> mató a <c:player><player></c>. <c:muted>KDR <before> → <c:value><after></c> <c:muted>(<kills>/<deaths>)"
+  death-xp: "<c:error>☠ <c:player><killer></c> mató a <c:player><player></c>. <c:muted>KDR <before> → <c:value><after></c> <c:muted>(<kills>/<deaths>) · <c:error>-<amount> de experiencia"
+  death-other: "<c:error>☠ <c:player><player></c> murió. <c:muted>KDR <before> → <c:value><after></c> <c:muted>(<kills>/<deaths>)"
+  same-ip: "<c:muted><killer> mató a <victim>, pero esta kill no cuenta para el KDR ni la experiencia."
+
+level:
+  up-broadcast: "<c:success>¡El clan llegó al nivel <c:value><level></c>!"
+  down-broadcast: "<c:error>El clan bajó al nivel <c:value><level></c>. Las mejoras por encima dejan de funcionar hasta recuperarlo."
+  near-down: "<c:warning>Cuidado: al clan le faltan <c:value><xp></c> de experiencia para bajar del nivel <c:value><level></c>."
+  kill-xp: "<c:success>+<amount> de experiencia para el clan"
+  kill-enemy-xp: "<c:success>+<amount> de experiencia para el clan <c:error>(enemigo)"
+  death-xp: "<c:error>-<amount> de experiencia del clan"
+  dragon-broadcast: "<c:success>El Ender Dragon le dio al clan <c:value><amount></c> de experiencia (<percent>% del daño)."
+  dragon-cooldown: "<c:muted>El clan ya cobró experiencia de un dragón; puede volver a cobrar en <time>."
+  info-header: "<c:text>Clan <c:clan><clan></c> <c:muted>· nivel <c:value><level></c><c:muted>/<max>"
+  info-xp: "<c:muted> Experiencia: <c:value><progress>/<cost></c> <c:muted>(total <xp>, faltan <next> para el siguiente nivel)"
+  info-safe: "<c:muted> Nivel seguro: <c:value><level></c> <c:muted>(no se baja de ahí)"
+  info-today: "<c:muted> Experiencia que queda hoy: <c:value><amount>"
+  info-unlocks: "<c:muted> En uso: capacidad <c:value><capacity>/<capacity_max></c><c:muted>, homes <c:value><homes>/<homes_max></c><c:muted>, espera del home <c:value><warmup>/<warmup_max>"
+  info-competitive-on: "<c:muted> Modo competitivo: <c:warning>activado"
+  info-competitive-off: "<c:muted> Modo competitivo: <c:value>desactivado"
+
+relation:
+  name:
+    own: "tu clan"
+    ally: "aliado"
+    neutral: "neutral"
+    enemy: "enemigo"
+  ally-proposed: "<c:success>Alianza propuesta a <c:clan><clan></c>. La aceptan con /clan ally <tu clan>."
+  ally-request: "<c:success><c:clan><clan></c> propone una alianza (<time>). <click:run_command:'/clan ally <clan>'><c:action>[Aceptar]</c></click>"
+  ally-formed: "<c:success>Ahora son aliados de <c:clan><clan></c>."
+  ally-broadcast: "<c:success>El clan ahora es aliado de <c:clan><clan></c>."
+  ally-broken: "<c:success>Se rompió la alianza con <c:clan><clan></c>."
+  ally-broken-broadcast: "<c:warning>Se rompió la alianza con <c:clan><clan></c>."
+  enemy-declared: "<c:success><c:clan><clan></c> ahora es enemigo."
+  enemy-broadcast: "<c:error>El clan ahora es enemigo de <c:clan><clan></c>: las kills entre ustedes dan el doble de experiencia."
+  peace-proposed: "<c:success>Paz propuesta a <c:clan><clan></c>."
+  peace-request: "<c:text><c:clan><clan></c> propone la paz (<time>). <click:run_command:'/clan neutral <clan>'><c:action>[Aceptar]</c></click>"
+  peace-made: "<c:success>Paz con <c:clan><clan></c>: ahora son neutrales."
+  peace-broadcast: "<c:success>El clan hizo las paces con <c:clan><clan></c>."
+  proposal-withdrawn: "<c:success>Propuesta a <c:clan><clan></c> retirada."
+  ally-admin-broadcast: "<c:success>Un administrador hizo al clan aliado de <c:clan><clan></c>."
+  enemy-admin-broadcast: "<c:error>Un administrador hizo al clan enemigo de <c:clan><clan></c>."
+  neutral-admin-broadcast: "<c:text>Un administrador hizo al clan neutral con <c:clan><clan></c>."
+  list-header: "<c:text>Relaciones de <c:clan><clan>"
+  list-allies: "<c:muted> Aliados (<count>/<max>): <c:success><clans>"
+  list-enemies: "<c:muted> Enemigos (<count>): <c:error><clans>"
+  list-ally-proposal: "<c:muted> • <c:clan><clan></c> <c:muted>propone una alianza: <click:run_command:'/clan ally <clan>'><c:action>[Aceptar]</c></click>"
+  list-peace-proposal: "<c:muted> • <c:clan><clan></c> <c:muted>propone la paz: <click:run_command:'/clan neutral <clan>'><c:action>[Aceptar]</c></click>"
+
+competitive:
+  enabled: "<c:success>Modo competitivo activado: se reinició el KDR de todos los integrantes."
+  disabled: "<c:success>Modo competitivo desactivado."
+  enabled-broadcast: "<c:warning><c:player><actor></c> activó el modo competitivo: se reinició el KDR de todos."
+  disabled-broadcast: "<c:text><c:player><actor></c> desactivó el modo competitivo."
+  status-on: "<c:text>Modo competitivo: <c:warning>activado"
+  status-off: "<c:text>Modo competitivo: <c:value>desactivado"
+  status-wait: "<c:muted> Se puede volver a cambiar en <c:value><time>"
+  status-usage: "<c:muted> /clan competitive <on|off> (solo el líder). Activado: ranking mensual de KDR y pérdida de experiencia cuando otros clanes matan a los integrantes; al activarlo se reinicia el KDR de todos."
+  season-position: "<c:success>Mes <c:value><season></c> cerrado: ¡el clan terminó <c:value>#<position></c> en el ranking de KDR!"
+  season-reset: "<c:text>Empezó un nuevo mes competitivo: se reinició el KDR del clan."
+  no-seasons: "<c:muted>Todavía no se cerró ningún mes."
+  season-header: "<c:text>Ranking de KDR de <c:value><season>"
+  season-empty: "<c:muted> Ningún clan clasificó."
+  season-line: "<c:muted> #<position> <c:clan><clan></c> <c:muted>KDR <c:value><kdr></c> <c:muted>(<kills>/<deaths>)"
+  season-others: "<c:muted> Otros meses: <seasons> <c:muted>(/clan top season <mes>)"
+
+territory:
+  shared-name: "una raid"
+  denied: "<c:error>No puedes <action> aquí (<c:clan><clan></c>)."
+  flag:
+    build: "poner bloques"
+    break: "romper bloques"
+    containers: "abrir contenedores"
+    doors: "usar puertas"
+    redstone: "usar redstone"
+    animals: "tocar animales"
+    decorations: "tocar decoraciones"
+    buckets: "usar cubetas"
+    fire: "usar fuego"
+  effect:
+    speed: "Velocidad"
+    haste: "Prisa"
+    resistance: "Resistencia"
+    jump_boost: "Salto"
+    strength: "Fuerza"
+    regeneration: "Regeneración"
+    fire_resistance: "Resistencia al fuego"
+    hero_of_the_village: "Héroe de la aldea"
+    invisibility: "Invisibilidad"
+    luck: "Suerte"
+    night_vision: "Visión nocturna"
+  title-enter: "<c:success>Territorio de <clan>"
+  title-leave: "<c:error>Territorio de <clan>"
+  title-shared: "<c:warning>Chunk tomado en una raid"
+  subtitle-own: "<c:muted>Tu clan"
+  subtitle-ally: "<c:muted>Aliado"
+  subtitle-enemy: "<c:error>Enemigo"
+  subtitle-other: ""
+  subtitle-leave: "<c:muted>Saliste"
+  claimed-parent: "<c:success>Chunk padre reclamado (<count>/<max>) por <c:money><amount></c>. Solo se puede liberar al final."
+  claimed: "<c:success>Chunk reclamado (<count>/<max>) por <c:money><amount></c>."
+  claimed-broadcast: "<c:success><c:player><actor></c> reclamó un chunk (<count>/<max>)."
+  unclaimed: "<c:success>Chunk liberado (<count>/<max>). Devolución: <c:money><amount></c>."
+  section-created: "<c:success>Sección <c:value><section></c> creada."
+  section-deleted: "<c:success>Sección <c:value><section></c> borrada."
+  section-assigned: "<c:success>El chunk ahora es parte de <c:value><section></c>."
+  section-removed: "<c:success>El chunk ya no está en ninguna sección."
+  mob-upgraded: "<c:success>Experiencia de mobs en la base: +<percent>% (<c:money><amount></c>)."
+  crop-upgraded: "<c:success>Crecimiento de cultivos en la base: +<percent>% (<c:money><amount></c>)."
+  effect-bought: "<c:success>Efecto del faro comprado, nivel <level> (<c:money><amount></c>)."
+  effect-bought-off: "<c:success>Efecto del faro comprado (<c:money><amount></c>). Quedó apagado: ya hay <max> encendidos."
+  effect-on: "<c:success>Efecto encendido."
+  effect-off: "<c:success>Efecto apagado."
+  chest-upgraded: "<c:success>El cofre del clan ahora tiene <slots> espacios (<c:money><amount></c>)."
+  intel-bought: "<c:success>Información de <c:clan><clan></c> comprada (<c:money><amount></c>) por <time>."
+  daily-xp: "<c:success>El territorio le dio al clan <c:value><amount></c> de experiencia hoy (<count> chunks)."
+
+raid:
+  declared: "<c:success>Raid contra <c:clan><clan></c> declarada (<c:money><amount></c>). Dura <time>."
+  revenge-declared: "<c:success>Venganza contra <c:clan><clan></c> declarada (<c:money><amount></c>). Dura <time>."
+  declared-broadcast: "<c:error><c:player><actor></c> declaró una raid contra <c:clan><clan></c> (<time>). Usa /clan raid targethere en uno de sus chunks del borde y agáchate adentro."
+  revenge-broadcast: "<c:error><c:player><actor></c> declaró la venganza contra <c:clan><clan></c> (<time>)."
+  declared-defender: "<c:error>¡<c:clan><clan></c> le declaró una raid a tu clan (<time>)! Defiendan los chunks del borde."
+  revenge-defender: "<c:error>¡<c:clan><clan></c> se está vengando de tu clan (<time>)!"
+  target-set: "<c:success>Objetivo elegido. Agáchate dentro del chunk: faltan <c:value><points></c>."
+  target-broadcast: "<c:success><c:player><actor></c> eligió un chunk de <c:clan><clan></c>: agáchense adentro para tomarlo (faltan <points>)."
+  target-lost: "<c:warning>El chunk objetivo ya no se puede tomar. Elijan otro."
+  capture-alert-defender: "<c:error>¡<c:clan><clan></c> está tomando uno de sus chunks: faltan <c:value><points></c>!"
+  capture-alert-attacker: "<c:success>Tomando un chunk de <c:clan><clan></c>: faltan <c:value><points></c>."
+  progress-reset: "<c:error><c:player><player></c> murió: se perdió el progreso de la captura."
+  captured-attacker: "<c:success>¡Chunk de <c:clan><clan></c> tomado! Chunks de más que le quedan: <excess>. Queda compartido por <time>."
+  captured-defender: "<c:error><c:clan><clan></c> tomó uno de sus chunks. Chunks de más que les quedan: <excess>."
+  captured-defender-safe: "<c:error><c:clan><clan></c> tomó uno de sus chunks. Ya no tienen chunks de más: pueden rendirse gratis (/clan raid surrender)."
+  surrendered-attacker: "<c:success>Te rendiste en la raid contra <c:clan><clan></c> (<c:money><amount></c>)."
+  surrendered-defender: "<c:success>Te rendiste: <c:value><count></c> chunk(s) entregados a <c:clan><clan></c>."
+  surrendered-defender-free: "<c:success>Te rendiste en la raid de <c:clan><clan></c> sin entregar nada."
+  ended-time-attacker: "<c:text>Terminó la raid contra <c:clan><clan></c>. Tu clan está protegido por <time> (menos de su venganza)."
+  ended-time-defender: "<c:text>Terminó la raid de <c:clan><clan></c>. Protegidos de raids por <time>; venganza disponible por <revenge>."
+  ended-attacker-surrender-attacker: "<c:text>Tu clan se rindió en la raid contra <c:clan><clan></c>."
+  ended-attacker-surrender-defender: "<c:success>¡<c:clan><clan></c> se rindió en la raid! Protegidos por <time>; venganza disponible por <revenge>."
+  ended-defender-surrender-attacker: "<c:success><c:clan><clan></c> se rindió en la raid."
+  ended-defender-surrender-defender: "<c:text>Tu clan se rindió en la raid de <c:clan><clan></c>. Protegidos por <time>; venganza disponible por <revenge>."
+  ended-admin-attacker: "<c:text>Un admin terminó la raid contra <c:clan><clan></c>."
+  ended-admin-defender: "<c:text>Un admin terminó la raid de <c:clan><clan></c>. Protegidos por <time>; venganza disponible por <revenge>."
+  status-none: "<c:text>Tu clan no está en una raid."
+  status-shield: "<c:muted> Protegidos de raids por <c:value><time>"
+  status-revenge: "<c:muted> Venganza contra <c:clan><clan></c> disponible por <c:value><time>"
+  status-usage: "<c:muted> /clan raid <clan> · targethere · surrender"
+  status-attacking: "<c:text>Atacando a <c:clan><clan></c> <c:muted>(quedan <time>)"
+  status-defending: "<c:text>Atacados por <c:clan><clan></c> <c:muted>(quedan <time>)"
+  status-excess: "<c:muted> Chunks de más del defensor: <c:value><count>"
+  status-target: "<c:muted> Captura del objetivo: faltan <c:value><points>"
+
+war:
+  challenged: "<c:error>¡<c:clan><clan></c> desafía a tu clan a una guerra en arena! <c:muted><size> contra <size>, <rounds> ronda(s), kit <c:value><kit></c><c:muted>, apuesta <c:money><money></c><c:muted> y <xp> de xp cada uno, KDR <kdr>, habilidades <skills>. Tienen <time>. <click:run_command:'/clan war accept <clan>'><c:success>[Aceptar]</c></click> <click:run_command:'/clan war deny <clan>'><c:error>[Rechazar]</c></click>"
+  challenged-broadcast: "<c:warning><c:clan><clan></c> desafió a tu clan a una guerra en arena."
+  challenge-broadcast: "<c:text><c:player><actor></c> desafió a <c:clan><target></c> a una guerra en arena."
+  challenge-sent: "<c:success>Desafío enviado a <c:clan><clan></c>. Tienen <time> para responder."
+  challenge-expired: "<c:muted>Venció el desafío de guerra en arena con <c:clan><clan></c>."
+  accepted: "<c:success>Guerra aceptada. Elige a tus jugadores: <click:run_command:'/clan war pick'><c:action>[Elegir]</c></click>"
+  accepted-broadcast: "<c:error>¡Guerra en arena contra <c:clan><clan></c>! Los líderes eligen a los jugadores."
+  pick-hint: "<c:text>Elige <c:value><size></c> jugadores en <time>: <click:run_command:'/clan war pick'><c:action>[Elegir jugadores]</c></click>"
+  denied: "<c:success>Rechazaste el desafío de <c:clan><clan></c>."
+  denied-broadcast: "<c:muted><c:clan><clan></c> rechazó su desafío de guerra en arena."
+  withdrawn: "<c:success>Desafío retirado."
+  withdrawn-broadcast: "<c:muted><c:clan><clan></c> retiró su desafío de guerra en arena."
+  cancelled-by: "<c:warning><c:clan><clan></c> canceló la guerra en arena. Se devolvió la apuesta (<c:money><amount></c>)."
+  cancelled-admin: "<c:warning>Un admin canceló la guerra en arena. Se devolvió la apuesta (<c:money><amount></c>)."
+  cancelled-timeout: "<c:warning>Se canceló la guerra en arena: los jugadores no estuvieron listos a tiempo. Se devolvió la apuesta (<c:money><amount></c>)."
+  cancelled-no-kit: "<c:warning>Se canceló la guerra en arena: se borró el kit. Se devolvió la apuesta (<c:money><amount></c>)."
+  picked: "<c:error>¡Te eligieron para la guerra en arena contra <c:clan><clan></c>! Tus items quedan a salvo: se pelea con un kit. <click:run_command:'/clan war confirm'><c:success>[Confirmar]</c></click> <c:muted>(<time>)"
+  unpicked: "<c:muted>Ya no estás en la guerra en arena."
+  pick-done: "<c:success><c:player><player></c> elegido (<count>/<size>). Esperando que confirme."
+  unpick-done: "<c:success>Sacaste a <c:player><player></c>."
+  confirmed: "<c:success>Confirmado. No te desconectes: te llevarán a la arena."
+  confirmed-leader: "<c:success><c:player><player></c> está listo (<count>/<size>)."
+  confirm-expired: "<c:warning><c:player><player></c> no confirmó a tiempo: elige a otro."
+  pick-left: "<c:warning><c:player><player></c> se desconectó: elige a otro."
+  queued: "<c:text>Todos listos. Esperando una arena libre…"
+  started: "<c:error>¡La guerra contra <c:clan><clan></c> empieza en la arena <c:value><arena></c>!"
+  copy-failed: "<c:error>No se pudieron guardar tus items, así que quedas fuera de la guerra. No se tocó nada."
+  restored: "<c:success>Recuperaste tus items."
+  title-round: "<c:error>Ronda <round>"
+  subtitle-round: "<c:muted>de <rounds>"
+  title-countdown: "<c:warning><seconds>"
+  title-fight: "<c:error>¡A pelear!"
+  subtitle-fight: "<c:muted><time>"
+  title-round-won: "<c:clan><clan></c> <c:text>gana la ronda"
+  title-round-draw: "<c:text>Ronda empatada"
+  subtitle-round-time: "<c:muted>Se acabó el tiempo · <score>"
+  subtitle-score: "<c:muted><score>"
+  title-won: "¡<c:clan><clan></c> <c:success>gana!"
+  title-draw: "<c:text>Empate"
+  killed: "<c:error>☠ <c:player><player></c> <c:muted>murió a manos de</c> <c:player><killer>"
+  died: "<c:error>☠ <c:player><player></c> <c:muted>quedó fuera"
+  left: "<c:warning><c:player><player></c> abandonó la guerra."
+  surrendered: "<c:warning><c:player><player></c> se rindió."
+  ended-won: "<c:success>¡Tu clan ganó la guerra en arena contra <c:clan><clan></c> (<score>)! Premio: <c:money><amount></c> y <c:value><xp></c> de experiencia."
+  ended-lost: "<c:error>Tu clan perdió la guerra en arena contra <c:clan><clan></c> (<score>)."
+  ended-draw: "<c:text>La guerra en arena con <c:clan><clan></c> terminó en empate (<score>). Se devolvieron las apuestas."
+  ended-admin: "<c:warning>Un admin terminó la guerra en arena con <c:clan><clan></c>. Se devolvieron las apuestas."
+  broadcast-won: "<c:brand>⚔ <c:clan><winner></c> <c:text>ganó la guerra en arena contra</c> <c:clan><loser></c> <c:muted>(<score>)"
+  broadcast-draw: "<c:brand>⚔ <c:text>La guerra en arena entre</c> <c:clan><clan></c> <c:text>y</c> <c:clan><target></c> <c:text>terminó en empate</c> <c:muted>(<score>)"
+  command-blocked: "<c:error>No puedes usar comandos durante la guerra. Para salir: <click:run_command:'/clan war surrender'><c:action>/clan war surrender</c></click>"
+  arena-closed: "<c:error>Esa arena está cerrada."
+  teleport-blocked: "<c:error>No puedes salir de la arena durante la guerra."
+  item-blocked: "<c:error>Ese item no se puede usar en la arena."
+  skills-blocked: "<c:error>Las habilidades están desactivadas en esta guerra."
+  status-none: "<c:text>Tu clan no está en una guerra en arena. <c:muted>/clan war <clan> para desafiar a uno."
+  status-record: "<c:muted> Guerras ganadas: <c:value><won></c> <c:muted>· perdidas: <c:value><lost>"
+  status-sent: "<c:text>Desafío enviado a <c:clan><target></c> <c:muted>(quedan <time>).</c> <click:run_command:'/clan war cancel'><c:action>[Retirar]</c></click>"
+  status-received: "<c:text><c:clan><clan></c> desafió a tu clan <c:muted>(quedan <time>).</c> <click:run_command:'/clan war accept <clan>'><c:success>[Aceptar]</c></click> <click:run_command:'/clan war deny <clan>'><c:error>[Rechazar]</c></click>"
+  status-picking: "<c:text>Guerra contra <c:clan><clan></c>: eligiendo jugadores. Listos: <c:value><count>/<size></c> <c:muted>(ellos <other>/<size>, quedan <time>)</c> <click:run_command:'/clan war pick'><c:action>[Elegir]</c></click>"
+  status-queued: "<c:text>Guerra contra <c:clan><clan></c>: todos listos, esperando una arena libre."
+  status-fight: "<c:text>Guerra contra <c:clan><clan></c> en <c:value><arena></c>: ronda <round>/<rounds>, marcador <c:value><score></c>. Vivos: <c:value><alive></c> contra <c:value><enemies></c> <c:muted>(<time>)"
+  status-rules: "<c:muted> Kit <kit> · <size> contra <size> · apuesta <money> y <xp> de xp · KDR <kdr> · habilidades <skills>"
+  top-header: "<c:text>Guerras en arena ganadas"
+  top-empty: "<c:muted> Todavía no hay guerras."
+  top-line: "<c:muted> <position>. <c:clan><clan></c> [<tag>] <c:value><won></c> <c:muted>ganadas · <lost> perdidas"
+
+map:
+  header: "<c:text>Mapa del territorio <c:muted>(chunk <x>, <z>; norte arriba)"
+  you: "<c:value>✦"
+  wild: "<dark_gray>■"
+  own: "<c:success>■"
+  ally: "<c:chat>■"
+  enemy: "<c:error>■"
+  other: "<c:text>■"
+  danger: "<c:warning>■"
+  shared: "<c:money>▣"
+  legend: "<c:value>✦</c> <c:muted>tú · <c:success>■</c> <c:muted>tuyo · <c:chat>■</c> <c:muted>aliado · <c:error>■</c> <c:muted>enemigo · <c:text>■</c> <c:muted>otro · <c:warning>■</c> <c:muted>en peligro · <c:money>▣</c> <c:muted>raid"
+
+# Editor en el juego (/clanadmin editor) y panel de clanes (/clanadmin panel).
+editor:
+  save: "Guardar"
+  cancel: "Cancelar"
+  delete: "Borrar"
+  back: {name: "<c:muted>Volver"}
+  previous: {name: "<c:muted>Página anterior"}
+  next: {name: "<c:muted>Página siguiente"}
+  problem: "<c:error>✘ <c:muted><where>:</c> <c:text><text>"
+  more-problems: "<c:muted>... y <count> más (ver la consola)."
+  no-changes: "<c:muted>No cambió nada."
+  invalid: "<c:error>No se guardó: el cambio tiene problemas."
+  failed: "<c:error>No se pudo editar <c:value><file></c>: <reason>"
+  conflict: "<c:error><c:value><file></c> cambió mientras lo editabas (otro admin, o a mano). No se pisó nada: vuelve a abrirlo."
+  saved: "<c:success><c:value><file></c> guardado y recargado. <c:muted>(copia de la versión anterior en backups/editor/)"
+  invalid-id: "<c:error>\"<value>\" no es un id válido: de 1 a 32 letras minúsculas, números, - o _."
+  id-exists: "<c:error>Ya hay uno llamado \"<value>\"."
+  home:
+    title: "Editor de ComplexClans"
+    config:
+      name: "<c:text>Configuración"
+      lore: |-
+        <c:muted>config.yml: niveles, territorio, raids...
+        <c:warning>Los premios del competitivo ejecutan comandos de consola.
+    ranks:
+      name: "<c:text>Rangos de clanes nuevos"
+      lore: |-
+        <c:muted>ranks.yml. Los clanes que ya existen no cambian.
+    menus:
+      name: "<c:text>Menús"
+      lore: |-
+        <c:muted>Casillas, materiales y textos de los botones.
+    panel:
+      name: "<c:text>Panel de clanes"
+      lore: |-
+        <c:muted>Nivel, dinero, miembros y raids de cada clan.
+  config:
+    title: "Config: <path>"
+    form-title: "<path>"
+    values:
+      name: "<c:success>Editar los valores"
+      lore: |-
+        <c:muted>Números, textos, sí/no y listas de <path>.
+    section:
+      name: "<c:text><section>"
+      lore: |-
+        <c:muted><path>
+    not-a-list: "<c:error><key>: \"<value>\" no es un número entero."
+    effect-off: "Apagado"
+    effects-title: "Efectos del faro"
+    effects-help: "<c:muted>Nivel máximo de cada efecto (Apagado = no se puede comprar). Cada compra o subida cuesta el precio del faro."
+    rewards-title: "Premios del competitivo"
+    rewards-help: "<c:muted>Comandos de consola para los clanes de cada puesto al cerrar el mes, uno por línea. {player} = cada miembro, {clan}, {tag}, {position}."
+    reward-position: "Puesto <position>"
+    requirements-title: "Requisitos para entrar"
+    requirement:
+      name: "<c:text><id>"
+      lore: |-
+        <c:muted>Tipo: <type>
+        <c:action>Click: editar · Shift + click derecho: borrar
+    requirement-new:
+      name: "<c:success>Nuevo requisito"
+    requirement-delete: "¿Borrar el requisito <id>?"
+    requirement-title: "Requisito <id>"
+    requirement-help: "<c:muted>Permiso: el jugador tiene que tenerlo. Placeholder: su valor tiene que ser al menos \"mínimo\" o igual a \"igual a\"."
+    requirement-id: "Id (letras, números, - o _)"
+    requirement-name: "Nombre que se muestra (MiniMessage)"
+    requirement-type: "Tipo"
+    type-permission: "Permiso"
+    type-placeholder: "Placeholder"
+    requirement-permission: "Permiso"
+    requirement-placeholder: "Placeholder (%...%)"
+    requirement-min: "Mínimo (placeholder)"
+    requirement-equals: "Igual a (placeholder)"
+  ranks:
+    title: "Rangos de clanes nuevos"
+    rank:
+      name: "<c:rank><rank>"
+      lore: |-
+        <c:muted>Prioridad: <c:value><priority>
+        <c:muted>Permisos: <c:value><count>
+        <c:muted>Rango por defecto: <default>
+        <c:action>Click: editar · Shift + click derecho: borrar
+    leader:
+      name: "<c:text>Rango de líder: <c:value><name>"
+      lore: |-
+        <c:muted>Siempre tiene todos los permisos.
+    new:
+      name: "<c:success>Nuevo rango"
+    delete: "¿Borrar el rango <rank>?"
+    leader-title: "Rango de líder"
+    form-title: "Rango <rank>"
+    help: "<c:muted>Más prioridad = más importante (sin repetir). Solo un rango puede ser el de por defecto."
+    id: "Id (letras, números, - o _)"
+    name: "Nombre"
+    priority: "Prioridad (1 a 999999)"
+    default: "Rango por defecto (miembros nuevos)"
+    name-empty: "<c:error>El nombre no puede quedar vacío."
+    bad-priority: "<c:error>\"<value>\" no es una prioridad válida (1 a 999999)."
+  menus:
+    title: "Menús"
+    menu:
+      name: "<c:text><menu>"
+      lore: |-
+        <c:muted><count> botones
+    menu-title: "Menú <menu>"
+    general:
+      name: "<c:success>Título, filas y relleno"
+    element:
+      name: "<c:text><element>"
+      lore: |-
+        <c:muted>Casillas, material, nombre y lore.
+    general-title: "Menú <menu>"
+    general-help: "<c:muted>Título vacío = el del archivo de idioma. Relleno: un material, o none."
+    menu-name: "Título (MiniMessage, vacío = archivo de idioma)"
+    rows: "Filas"
+    filler: "Relleno"
+    element-title: "<menu>: <element>"
+    element-help: "<c:muted>Casillas: 0 = arriba a la izquierda; \"4\" o \"10-16, 19-25\"; vacío = oculto. Nombre o lore vacíos = el texto del archivo de idioma."
+    slots: "Casillas"
+    material: "Material (vacío = automático)"
+    name: "Nombre (MiniMessage)"
+    lore: "Lore (una línea por renglón)"
+    bad-slot: "<c:error>\"<value>\" no es una casilla (un número o un rango como 10-16)."
+    bad-material: "<c:error>\"<value>\" no es un objeto."
+  panel:
+    title: "Clanes (<page>/<pages>)"
+    clan:
+      name: "<c:clan><clan></c> <c:muted>[<tag>]"
+      lore: |-
+        <c:muted>Nivel <c:value><level></c> · <count> miembros · <chunks> chunks
+        <c:action>Click: administrar
+    clan-title: "Clan <clan>"
+    info:
+      name: "<c:clan><clan></c> <c:muted>[<tag>]"
+      lore: |-
+        <c:muted>Líder: <c:player><leader>
+        <c:muted>Nivel: <c:value><level></c> <c:muted>(<xp> xp)
+        <c:muted>Banco: <c:money><money>
+        <c:muted>Miembros: <c:value><count>/<capacity>
+        <c:muted>Chunks: <c:value><chunks>/<max></c> <c:muted>· en peligro: <danger>
+        <c:muted>Raid contra: <c:value><raid>
+    level:
+      name: "<c:text>Nivel y experiencia"
+      lore: |-
+        <c:muted>Nivel <c:value><level></c> <c:muted>(<xp> xp)
+    level-title: "Nivel"
+    level-field: "Nivel (queda al principio del nivel)"
+    xp-field: "O experiencia exacta (vacío = usar el nivel)"
+    money:
+      name: "<c:text>Banco"
+      lore: |-
+        <c:money><money>
+    money-title: "Banco"
+    money-mode: "Acción"
+    mode-set: "Fijar"
+    mode-add: "Sumar"
+    mode-take: "Quitar"
+    amount: "Cantidad (por ejemplo 5000000 o 5m)"
+    capacity:
+      name: "<c:text>Capacidad"
+      lore: |-
+        <c:muted><count> ampliaciones · lugar para <capacity>
+    capacity-title: "Capacidad"
+    capacity-field: "Ampliaciones compradas"
+    rename:
+      name: "<c:text>Nombre y tag"
+      lore: |-
+        <c:muted><clan> [<tag>]
+    rename-title: "Nombre y tag"
+    name-field: "Nombre"
+    tag-field: "Tag"
+    description:
+      name: "<c:text>Descripción"
+    description-title: "Descripción"
+    description-field: "Descripción"
+    competitive:
+      name: "<c:text>Modo competitivo: <state>"
+      lore: |-
+        <c:action>Click: cambiar (sin espera)
+    ff:
+      name: "<c:text>Fuego amigo: <state>"
+      lore: |-
+        <c:action>Click: cambiar
+    members:
+      name: "<c:text>Miembros (<count>)"
+      lore: |-
+        <c:muted>Hacer líder o expulsar.
+    members-title: "Miembros de <clan>"
+    member:
+      name: "<c:player><player>"
+      lore: |-
+        <c:muted>Rango: <c:rank><rank>
+        <c:muted>Conectado: <online>
+        <c:action>Click: hacer líder · Shift + click derecho: expulsar
+    kick-confirm: "¿Expulsar a <player>?"
+    kick: "Expulsar"
+    leader-confirm: "¿Hacer líder a <player>?"
+    make-leader: "Hacer líder"
+    teleport:
+      name: "<c:text>Ir al territorio"
+      lore: |-
+        <c:muted>Al chunk padre (o al primer home).
+    no-place: "<c:error>Este clan no tiene territorio ni homes."
+    raid-end:
+      name: "<c:error>Terminar la raid"
+    raid-end-confirm: "¿Terminar la raid de <clan>?"
+    disband:
+      name: "<c:error>Borrar el clan"
+    disband-confirm: "¿Borrar <clan>? No se puede deshacer."
+    bad-value: "<c:error>Ese valor no es válido."
+
+config:
+  unknown-language: "no existe el idioma «<value>»; se usa <default>."
+  not-a-number: "«<value>» no es un número entero; se usa <default>."
+  out-of-range: "<value> está fuera de <min>–<max>; se usa <used>."
+  not-a-decimal: "«<value>» no es un número; se usa <default>."
+  invalid-option: "«<value>» no es válido; se ignora. Opciones: <allowed>."
+  invalid-list-entry: "elemento de lista no válido «<value>»; se ignora."
+  not-a-list: "se esperaba una lista y hay «<value>»; se ignora."
+  not-a-section: "se esperaba una sección con claves y hay «<value>»; se ignora."
+  not-boolean: "«<value>» debe ser true o false; se usa <default>."
+  not-text: "se esperaba un texto; se usa <default>."
+  unknown-key: "clave desconocida (¿error de tipeo?), se ignora. Claves válidas: <allowed>."
+  missing-file: "el archivo no existe; se usan los valores por defecto."
+  not-utf8: "el archivo no está guardado en UTF-8 (las tildes pueden verse mal). Se leyó como Windows-1252; guárdalo en UTF-8."
+  invalid-yaml: "el archivo no es YAML válido y se ignoró (<reason>)."
+  read-failed: "no se pudo leer el archivo (<reason>)."
+  invalid-color: "«<value>» no es un color válido (usa #RRGGBB o un nombre como gold); se usa el de fábrica."
+  invalid-slot: "«<value>» no es una casilla de este menú (0 a <max>); se ignora."
+  unknown-material: "no existe el objeto o bloque «<value>»; se ignora."
+  invalid-pattern: "«<value>» no es una expresión regular válida; se usa la de fábrica."
+  invalid-money: "«<value>» no es un monto válido; se usa <default>."
+  invalid-duration: "«<value>» no es un tiempo válido (30s, 5m, 2h, 1d); se usa <default>."
+  invalid-number: "«<value>» no es un número válido; se ignora."
+  rank-duplicate: "el rango <value> repite un nombre o una prioridad (o usa el nombre del líder); se ignora."
+  no-ranks: "no hay rangos válidos; se usa un único rango «Member»."
+  rank-default: "exactamente un rango debe tener default: true; se usa el más bajo."
+  requirement-missing: "al requisito le falta <value>; se ignora."
+  requirement-type: "tipo de requisito desconocido «<value>» (permission o placeholder); se ignora."
+
+  invalid-effect: "\"<value>\" no es un efecto de poción; se ignora."
+  invalid-flag: "\"<value>\" no es un permiso de base; se ignora. Opciones: build, break, containers, doors, redstone, animals, decorations, buckets, fire."
