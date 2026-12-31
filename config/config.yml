@@ -103,6 +103,10 @@ requests:
 # Time a player must wait after leaving (or being kicked from) a clan before joining another one (0 = none).
 rejoin-cooldown: 0
 
+# Members (not the leader) who don't join the server for this long leave the clan on their own (0 = never), e.g. 30d.
+# It can cost the clan power: power.inactive-kick-loss.
+inactive-kick: 0
+
 home:
   # Seconds to wait before teleporting to a clan home (0 = instant). complexclans.home.bypass-warmup skips it.
   warmup: 10
@@ -168,21 +172,23 @@ levels:
   # false = no levels: upgrades don't depend on the level and no experience is earned.
   enabled: true
   max-level: 30
-  # Experience to go from level 1 to 2, and how much more each next level costs.
-  # Level N -> N+1 costs base-cost + cost-increase x (N - 1). With 40 and 6, level 30 needs 3596 in total.
+  # Clans start at level 0. Level 0 -> 1 costs base-cost; level N -> N+1 costs base-cost + cost-increase x (N - 1).
+  # With 40 and 6, level 30 needs 3636 in total.
   base-cost: 40
   cost-increase: 6
-  # Once a clan reaches one of these levels, it can't drop below it.
-  safe-levels: [5, 10, 15, 20, 25, 30]
+  # Once a clan reaches one of these levels, it can't drop below it (both modes; raids and war bets ignore them).
+  safe-levels: [10, 20]
   xp:
     # Killing a player of another clan (players without a clan and allies give nothing).
     kill-neutral: 10
     kill-enemy: 20
-    # Competitive clans lose experience when a member is killed by a player of another clan:
-    # death-neutral (or death-enemy) + death-per-member x members of the clan. Big clans lose more.
-    death-neutral: 5
-    death-enemy: 15
-    death-per-member: 1
+    # Experience a clan loses when a member is killed by a player of another clan: death-normal (or death-competitive)
+    # + the per-member amount x members of the clan, so big clans lose more. Killed by an enemy clan: death-enemy, fixed.
+    death-normal: 10
+    death-normal-per-member: 1
+    death-competitive: 10
+    death-competitive-per-member: 2
+    death-enemy: 75
     # Experience for killing the Ender Dragon, split between the clans by the damage of their members.
     ender-dragon: 300
     # Time before the same clan can get dragon experience again.
@@ -206,11 +212,15 @@ levels:
     same-ip: true
 
 competitive:
-  # Clans in competitive mode appear in the monthly KDR ranking and lose experience when their members are killed
-  # by other clans. Turning it on resets the KDR of every member. The KDR of competitive clans is reset on the 1st
-  # of every month (server time), after saving the ranking of the month.
-  # Time between changes of the mode (it can't be turned off in combat either).
+  # Clans in competitive mode appear in the monthly KDR ranking and can hold more chunks (power.max-chunks-competitive),
+  # but lose more experience and power when their members are killed by other clans. Turning it on resets the KDR of
+  # every member. The KDR of competitive clans is reset on the 1st of every month (server time), after saving the
+  # ranking of the month.
+  # Time between changes of the mode. The mode can't change in danger or during a raid (nor be turned off in combat).
   toggle-cooldown: 7d
+  # Leaving the competitive mode with more chunks than power.max-chunks-normal: false = not allowed until the clan
+  # releases the extra ones; true = allowed, and the extra chunks leave the clan in danger (raidable).
+  extra-chunks-raidable: false
   # Kills a clan needs in the month to appear in the KDR ranking.
   min-kills: 20
   # Console commands for the top clans when a month closes. {clan}, {tag}, {leader}, {position}; with {player},
@@ -239,8 +249,6 @@ territory:
   # Price of each chunk (from the clan bank) and % given back when it is released.
   claim-cost: 5000000
   unclaim-refund: 50
-  # Most chunks = clan level x this. A clan with more chunks than that is "in danger" and can be raided.
-  chunks-per-level: 1
   # Free chunks that must stay between territories of different clans (diagonals count, allies too).
   min-distance: 1
   # Experience per chunk per day (does not count for the daily limit).
@@ -304,8 +312,8 @@ territory:
 # ═══════════════════════════════════════════════════════════════
 #  Raids (/clan raid <clan>)
 # ═══════════════════════════════════════════════════════════════
-# A raid needs: both clans competitive, enemies, at least min-level, and the defender in danger (more chunks than
-# its level allows) and not protected. The defender can't refuse.
+# Any clan can raid any other (normal or competitive, enemies or not). Both need at least min-level, and the defender
+# must be in danger (less power than its chunks need, see "power") and not protected. The defender can't refuse.
 raids:
   min-level: 10
   cost: 1000000
@@ -355,6 +363,34 @@ war:
   negotiable-items: [golden_apple, enchanted_golden_apple, totem_of_undying, elytra, ender_pearl, chorus_fruit, wind_charge]
   # Announce the result to the whole server.
   broadcast: true
+  # true = kills between the clans in the arena change their power like outside (see "power").
+  power-loss: false
+
+# ═══════════════════════════════════════════════════════════════
+#  Power: what keeps the chunks
+# ═══════════════════════════════════════════════════════════════
+# Max power = start + per-level x clan level (level 0 = 60, level 30 = 360). Each chunk needs per-chunk power: with
+# less power than its chunks need, the clan is "in danger" and can be raided. Power never goes above the max by kills
+# or time; if the clan drops levels it keeps its power ("300/200") but it doesn't grow until it is below the max again.
+power:
+  start: 60
+  per-level: 10
+  per-chunk: 10
+  # Most chunks of each mode.
+  max-chunks-normal: 30
+  max-chunks-competitive: 36
+  # Power back per hour, and for killing a player of another clan (allies give nothing).
+  regen-per-hour: 10
+  kill: 5
+  # Power lost when a member is killed by a player of another clan.
+  death-normal: 5
+  death-competitive: 10
+  # The same during a raid between the two clans (raids also take experience, see "raids").
+  raid-death-normal: 0
+  raid-death-competitive: 10
+  # Power lost for each level the clan drops, and for each member who leaves for inactivity (0 = nothing).
+  level-down-loss: 0
+  inactive-kick-loss: 0
 
 # ComplexSkills (only if it is installed): who counts as an ally for abilities (healing aura, domain, area effects).
 complexskills:

@@ -125,7 +125,8 @@ error:
   claim-own: "<c:error>This chunk is already yours."
   claim-taken: "<c:error>This chunk belongs to <c:clan><clan></c>."
   claim-shared: "<c:error>This chunk was taken in a raid: it is free in <c:value><time></c>."
-  claim-limit: "<c:error>Your clan already has <c:value><max></c> chunks, the most its level (<level>) allows."
+  claim-limit: "<c:error>Your clan already has <c:value><max></c> chunks, the most its mode allows."
+  claim-power: "<c:error>Not enough power: the clan has <c:value><power></c> and that chunk needs <c:value><needed></c> (10 per chunk). Power grows with the level, kills and time."
   claim-not-adjacent: "<c:error>New chunks must touch a side of one of your chunks."
   claim-too-close: "<c:error>Too close to <c:clan><clan></c>: leave <c:value><distance></c> free chunk(s) between territories."
   claim-not-own: "<c:error>This chunk is not your clan's."
@@ -133,7 +134,8 @@ error:
   unclaim-parent: "<c:error>The parent chunk can only be released when it is the last one."
   unclaim-split: "<c:error>Releasing this chunk would cut your territory in two."
   unclaim-raid: "<c:error>You can't release chunks during a raid."
-  competitive-danger: "<c:error>Your clan is in danger (more chunks than its level allows): it can't leave the competitive mode."
+  competitive-danger: "<c:error>Your clan is in danger (not enough power for its chunks): it can't change its mode."
+  competitive-chunks: "<c:error>To leave the competitive mode the clan needs <c:value><max></c> chunks or fewer (it has <count>)."
   section-name: "<c:error>Section names: 1 to 16 letters, numbers, - or _."
   section-exists: "<c:error>There is already a section called <c:value><section></c>."
   section-limit: "<c:error>At most <c:value><max></c> sections."
@@ -149,11 +151,9 @@ error:
   home-territory: "<c:error>Clan homes can only be set inside your territory."
   intel-own: "<c:error>That is your own clan."
   intel-active: "<c:error>You already have that intel for <c:value><time></c>."
-  raid-not-enemy: "<c:error>You must be enemies of <c:clan><clan></c> to raid them."
-  raid-not-competitive: "<c:error><c:clan><clan></c> is not in competitive mode: both clans must be."
   raid-level: "<c:error><c:clan><clan></c> needs level <c:value><level></c> or more for raids."
   raid-busy: "<c:error><c:clan><clan></c> is already in a raid."
-  raid-not-danger: "<c:error><c:clan><clan></c> is not in danger (it doesn't have more chunks than its level allows)."
+  raid-not-danger: "<c:error><c:clan><clan></c> is not in danger (it has enough power for its chunks)."
   raid-protected: "<c:error><c:clan><clan></c> is protected from raids for <c:value><time></c>."
   no-raid: "<c:error>Your clan is not in a raid."
   raid-active: "<c:error>Not during a raid."
@@ -217,6 +217,7 @@ member:
   kicked: "<c:success><c:player><player></c> was kicked."
   kicked-you: "<c:warning>You were kicked from <c:clan><clan></c> by <c:player><actor></c>."
   kicked-broadcast: "<c:text><c:player><player></c> was kicked by <c:player><actor></c>."
+  inactive-broadcast: "<c:muted><c:player><player></c> left the clan for inactivity (<time> without playing)."
   banned: "<c:success><c:player><player></c> is banned from the clan."
   banned-you: "<c:warning>You were banned from <c:clan><clan></c>."
   unbanned: "<c:success><c:player><player></c> is no longer banned."
@@ -381,6 +382,7 @@ leave-reason:
   kicked: "kicked"
   banned: "banned"
   admin: "removed by an admin"
+  inactive: "inactive"
   disbanded: "clan disbanded"
   "null": "-"
 
@@ -398,7 +400,7 @@ confirm:
   hint: "<click:run_command:'/clan confirm'><c:action>[Confirm]</c></click> <c:muted>or type /clan confirm within <seconds>s."
   nothing: "<c:error>There is nothing to confirm."
   enemy: "<c:warning>Declare <c:clan><clan></c> an enemy? It is for both clans and peace needs both to agree."
-  competitive-on: "<c:warning>Turn on the competitive mode? The KDR of every member is reset, and the clan loses experience when members are killed by other clans."
+  competitive-on: "<c:warning>Turn on the competitive mode? The KDR of every member is reset. The clan can hold up to 36 chunks (30 in normal mode), but loses more experience and power when members are killed by other clans."
   competitive-off: "<c:warning>Turn off the competitive mode? The clan leaves the KDR ranking."
   claim: "<c:warning>Claim this chunk for <c:money><amount></c> from the bank?"
   unclaim: "<c:warning>Release this chunk? The bank gets back <c:money><amount></c>."
@@ -499,6 +501,7 @@ history:
       kicked: "<c:player><actor></c> <c:text>kicked <c:player><player>"
       banned: "<c:player><actor></c> <c:text>kicked and banned <c:player><player>"
       admin: "<c:player><actor></c> <c:text>removed <c:player><player>"
+      inactive: "<c:player><player></c> <c:text>left for inactivity"
       ban: "<c:player><actor></c> <c:text>banned <c:player><player>"
       unban: "<c:player><actor></c> <c:text>unbanned <c:player><player>"
       description: "<c:player><actor></c> <c:text>changed the description of <c:player><player>"
@@ -537,6 +540,7 @@ history:
       up: "<c:success>The clan reached level <c:value><to>"
       down: "<c:error>The clan dropped to level <c:value><to>"
       admin: "<c:player><actor></c> <c:text>set the experience to <xp> (level <level>)"
+      power: "<c:player><actor></c> <c:text>set the power to <power>"
     competitive:
       "on": "<c:player><actor></c> <c:text>turned on the competitive mode"
       "off": "<c:player><actor></c> <c:text>turned off the competitive mode"
@@ -607,6 +611,7 @@ admin:
   balance-set: "<c:success>Bank of <c:clan><clan></c>: <c:money><balance></c>."
   capacity-set: "<c:success><c:clan><clan></c> now has room for <c:value><capacity></c> members."
   xp-set: "<c:success><c:clan><clan></c>: level <c:value><level></c> (<xp> xp)."
+  power-set: "<c:success><c:clan><clan></c>: power <c:value><power></c>/<max>."
   relation-set: "<c:success><c:clan><clan></c> and <c:clan><other></c> are now <c:value><relation></c>."
   season-ended: "<c:success>Season <c:value><season></c> closed: <c:value><count></c> clans ranked, KDR reset."
   bypass-on: "<c:success>You now ignore the territory protection."
@@ -788,10 +793,10 @@ confirm-menu:
     info: {name: "<c:success>Accept peace with <clan>", lore: ["<c:muted>You become neutral."]}
     confirm: {name: "<c:success>Accept"}
   competitive-on:
-    info: {name: "<c:warning>Turn on the competitive mode", lore: ["<c:error>The KDR of every member is reset.", "<c:muted>The clan enters the monthly KDR ranking", "<c:muted>(reset every month) and loses experience", "<c:muted>when members are killed by other clans."]}
+    info: {name: "<c:warning>Turn on the competitive mode", lore: ["<c:error>The KDR of every member is reset.", "<c:muted>The clan enters the monthly KDR ranking", "<c:muted>(reset every month) and can hold up to 36", "<c:muted>chunks (30 in normal mode), but loses more", "<c:muted>experience and power when members die."]}
     confirm: {name: "<c:success>Turn on"}
   competitive-off:
-    info: {name: "<c:text>Turn off the competitive mode", lore: ["<c:muted>The clan leaves the KDR ranking and", "<c:muted>stops losing experience. Nothing is reset."]}
+    info: {name: "<c:text>Turn off the competitive mode", lore: ["<c:muted>The clan leaves the KDR ranking and loses", "<c:muted>less when members die. Up to 30 chunks.", "<c:muted>Nothing is reset."]}
     confirm: {name: "<c:error>Turn off"}
   claim:
     info: {name: "<c:text>Claim chunk <x>, <z>", lore: ["<c:muted>Price: <c:money><amount></c> (clan bank)."]}
@@ -864,7 +869,7 @@ menus:
     settings: {name: "<c:text>Settings", lore: ["<c:muted>Join mode, chat, friendly fire...", "", "<c:action>Click: open"]}
     history: {name: "<c:text>History", lore: ["<c:muted>Who did what and when.", "", "<c:action>Click: open"]}
     chat: {name: "<c:chat>Chat mode", lore: ["<c:muted>Now: <state>", "<c:muted>Clan: everything you write goes to the clan.", "<c:muted>Allies: to the clan and its allies.", "", "<c:action>Click: <next>"]}
-    level: {name: "<c:success>Level <level></c> <c:muted>/ <max>", lore: ["<c:value><bar></c> <c:muted><percent>%", "<c:muted>Experience: <c:value><progress>/<cost></c> <c:muted>(total <xp>)", "<c:muted>Safe level: <c:value><safe></c> <c:muted>(you can't drop below it)", "<c:muted>Experience left today: <c:value><today>", "", "<c:muted>Usable with this level:", "<c:muted> Capacity upgrades: <c:value><capacity>/<capacity_max>", "<c:muted> Homes: <c:value><homes>/<homes_max>", "<c:muted> Home wait upgrades: <c:value><warmup>/<warmup_max>", "", "<c:muted>Competitive mode: <competitive>", "<c:muted>Kill players of other clans (enemies", "<c:muted>give double) and the Ender Dragon."]}
+    level: {name: "<c:success>Level <level></c> <c:muted>/ <max>", lore: ["<c:value><bar></c> <c:muted><percent>%", "<c:muted>Experience: <c:value><progress>/<cost></c> <c:muted>(total <xp>)", "<c:muted>Safe level: <c:value><safe></c> <c:muted>(you can't drop below it)", "<c:muted>Power: <c:value><power>/<power_max>", "<c:muted>Experience left today: <c:value><today>", "", "<c:muted>Usable with this level:", "<c:muted> Capacity upgrades: <c:value><capacity>/<capacity_max>", "<c:muted> Homes: <c:value><homes>/<homes_max>", "<c:muted> Home wait upgrades: <c:value><warmup>/<warmup_max>", "", "<c:muted>Competitive mode: <competitive>", "<c:muted>Kill players of other clans (enemies", "<c:muted>give double) and the Ender Dragon."]}
     relations: {name: "<c:text>Relations", lore: ["<c:muted>Allies: <c:success><allies>", "<c:muted>Enemies: <c:error><enemies>", "<c:muted>Proposals received: <c:value><proposals>", "", "<c:action>Click: see them"]}
     top: {name: "<c:money>Rankings", lore: ["<c:muted>Your clan by level: <c:value>#<level>", "<c:muted>By KDR this month: <c:value><kdr>", "", "<c:action>Click: open"]}
     leave: {name: "<c:error>Leave the clan", lore: ["", "<c:action>Click: leave"]}
@@ -962,7 +967,7 @@ menus:
     requirements: {name: "<c:text>Join requirements", lore: ["<c:muted>For the restricted mode.", "<c:muted>Active: <c:value><count>", "", "<c:action>Click: choose"]}
     description: {name: "<c:text>Clan description", lore: ["", "<c:action>Click: write it"]}
     competitive-ready: "now"
-    competitive: {name: "<c:text>Competitive mode: <state>", lore: ["<c:muted>Monthly KDR ranking (reset every month).", "<c:muted>The clan loses experience when members", "<c:muted>are killed by other clans.", "<c:muted>Turning it on resets the KDR of everyone.", "<c:muted>Can change again: <c:value><wait>", "", "<c:action>Click: change (leader only)"]}
+    competitive: {name: "<c:text>Competitive mode: <state>", lore: ["<c:muted>Monthly KDR ranking (reset every month).", "<c:muted>Up to 36 chunks (normal: 30), but members' deaths", "<c:muted>cost more experience and power.", "<c:muted>Turning it on resets the KDR of everyone.", "<c:muted>Can change again: <c:value><wait>", "", "<c:action>Click: change (leader only)"]}
     back: {name: "<c:muted>Back"}
   requirements:
     title: "Join requirements"
@@ -1068,7 +1073,7 @@ menus:
     war: {name: "<c:error>Arena war", lore: ["<c:muted>Challenge <c:clan><clan></c> to a fight in an arena,", "<c:muted>with a kit and a bet.", "", "<c:action>Click: prepare the challenge"]}
     ally: {name: "<c:success>Ally", lore: ["<c:muted>No PvP between allies (unless both", "<c:muted>clans have friendly fire on) and ally chat.", "<c:muted>Both clans must agree.", "<c:error><wait>", "<state>"]}
     neutral: {name: "<c:text>Neutral", lore: ["<c:muted>Kills give normal experience.", "<c:error><wait>", "<state>"]}
-    enemy: {name: "<c:error>Enemy", lore: ["<c:muted>Kills give double experience, and", "<c:muted>competitive clans lose more when they die.", "<c:muted>For both clans, without asking.", "<c:error><wait>", "", "<c:action>Click: declare"]}
+    enemy: {name: "<c:error>Enemy", lore: ["<c:muted>Kills give double experience, and each", "<c:muted>death costs a fixed 75 experience.", "<c:muted>For both clans, without asking.", "<c:error><wait>", "", "<c:action>Click: declare"]}
     previous: {name: "<c:action>← Page <page>"}
     next: {name: "<c:action>Page <page> →"}
     back: {name: "<c:muted>Back"}
@@ -1109,12 +1114,12 @@ menus:
   chest-title: "Chest of <clan>"
   territory:
     title: "Territory of <clan>"
-    danger: "<c:error>IN DANGER (<count> chunk(s) too many)"
+    danger: "<c:error>IN DANGER (<count> chunk(s) without power)"
     safe: "<c:success>safe"
     attacking: "<c:error>Attacking <clan>"
     defending: "<c:error>Raided by <clan>"
     no-raid: "<c:muted>No raid"
-    info: {name: "<c:text>Territory: <c:value><count>/<max></c> chunks", lore: ["<c:muted>State: <state>", "<c:muted>Parent chunk: <c:value><parent>", "<c:muted>Experience per day: <c:value>+<xp>", "<c:muted>Raid protection: <c:value><shield>", "<c:muted>Revenge available against: <c:value><revenge>", "", "<c:muted>More chunks than your level allows =", "<c:muted>danger: enemies can raid you."]}
+    info: {name: "<c:text>Territory: <c:value><count>/<max></c> chunks", lore: ["<c:muted>State: <state>", "<c:muted>Power: <c:value><power>/<power_max></c> <c:muted>(chunks need <needed>)", "<c:muted>Parent chunk: <c:value><parent>", "<c:muted>Experience per day: <c:value>+<xp>", "<c:muted>Raid protection: <c:value><shield>", "<c:muted>Revenge available against: <c:value><revenge>", "", "<c:muted>More chunks than your level allows =", "<c:muted>danger: enemies can raid you."]}
     claim: {name: "<c:success>Claim this chunk", lore: ["<c:muted>Chunk <x>, <z> (owner: <owner>)", "<c:muted>Price: <c:money><amount></c> (clan bank)", "<c:muted>It must touch a side of your territory.", "", "<c:action>Click: claim"]}
     unclaim: {name: "<c:error>Release this chunk", lore: ["<c:muted>Refund: <c:money><amount>", "<c:muted>The parent chunk goes last.", "", "<c:action>Click: release"]}
     map: {name: "<c:text>Map", lore: ["<c:muted>The territory around you, in the chat.", "", "<c:action>Click: show"]}
@@ -1232,11 +1237,18 @@ level:
   kill-xp: "<c:success>+<amount> clan experience"
   kill-enemy-xp: "<c:success>+<amount> clan experience <c:error>(enemy)"
   death-xp: "<c:error>-<amount> clan experience"
+  kill-power: "<c:success>+<power> clan power"
+  kill-xp-power: "<c:success>+<amount> clan experience · +<power> power"
+  kill-enemy-power: "<c:success>+<power> clan power <c:error>(enemy)"
+  kill-enemy-xp-power: "<c:success>+<amount> clan experience · +<power> power <c:error>(enemy)"
+  death-power: "<c:error>-<power> clan power"
+  death-xp-power: "<c:error>-<amount> clan experience · -<power> power"
   dragon-broadcast: "<c:success>The Ender Dragon gave the clan <c:value><amount></c> experience (<percent>% of the damage)."
   dragon-cooldown: "<c:muted>The clan already got experience from a dragon; it can again in <time>."
   info-header: "<c:text>Clan <c:clan><clan></c> <c:muted>· level <c:value><level></c><c:muted>/<max>"
   info-xp: "<c:muted> Experience: <c:value><progress>/<cost></c> <c:muted>(total <xp>, <next> to the next level)"
   info-safe: "<c:muted> Safe level: <c:value><level></c> <c:muted>(you can't drop below it)"
+  info-power: "<c:muted> Power: <c:value><power>/<max></c> <c:muted>(chunks <count>/<chunks_max>, they need <needed>)"
   info-today: "<c:muted> Experience left today: <c:value><amount>"
   info-unlocks: "<c:muted> Usable: capacity <c:value><capacity>/<capacity_max></c><c:muted>, homes <c:value><homes>/<homes_max></c><c:muted>, home wait <c:value><warmup>/<warmup_max>"
   info-competitive-on: "<c:muted> Competitive mode: <c:warning>on"
@@ -1278,7 +1290,7 @@ competitive:
   status-on: "<c:text>Competitive mode: <c:warning>on"
   status-off: "<c:text>Competitive mode: <c:value>off"
   status-wait: "<c:muted> Can change again in <c:value><time>"
-  status-usage: "<c:muted> /clan competitive <on|off> (leader only). On: monthly KDR ranking and experience lost when killed by other clans; turning it on resets everyone's KDR."
+  status-usage: "<c:muted> /clan competitive <on|off> (leader only). On: monthly KDR ranking, up to 36 chunks instead of 30, and more experience and power lost when killed by other clans; turning it on resets everyone's KDR."
   season-position: "<c:success>Season <c:value><season></c> closed: the clan finished <c:value>#<position></c> in the KDR ranking!"
   season-reset: "<c:text>A new competitive month started: the KDR of the clan was reset."
   no-seasons: "<c:muted>No month has been closed yet."

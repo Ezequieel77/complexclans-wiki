@@ -125,7 +125,8 @@ error:
   claim-own: "<c:error>Este chunk ya es tuyo."
   claim-taken: "<c:error>Este chunk es de <c:clan><clan></c>."
   claim-shared: "<c:error>Este chunk fue tomado en una raid: queda libre en <c:value><time></c>."
-  claim-limit: "<c:error>Tu clan ya tiene <c:value><max></c> chunks, lo máximo que permite su nivel (<level>)."
+  claim-limit: "<c:error>Tu clan ya tiene <c:value><max></c> chunks, lo máximo que permite su modo."
+  claim-power: "<c:error>Falta poder: el clan tiene <c:value><power></c> y ese chunk necesita <c:value><needed></c> (10 por chunk). El poder sube con el nivel, las kills y el tiempo."
   claim-not-adjacent: "<c:error>Los chunks nuevos tienen que tocar un lado de uno de tus chunks."
   claim-too-close: "<c:error>Muy cerca de <c:clan><clan></c>: deja <c:value><distance></c> chunk(s) libre(s) entre territorios."
   claim-not-own: "<c:error>Este chunk no es de tu clan."
@@ -133,7 +134,8 @@ error:
   unclaim-parent: "<c:error>El chunk padre solo se puede liberar cuando es el último."
   unclaim-split: "<c:error>Liberar este chunk partiría tu territorio en dos."
   unclaim-raid: "<c:error>No se pueden liberar chunks durante una raid."
-  competitive-danger: "<c:error>Tu clan está en peligro (más chunks de los que permite su nivel): no puede salir del modo competitivo."
+  competitive-danger: "<c:error>Tu clan está en peligro (no tiene poder para todos sus chunks): no puede cambiar de modo."
+  competitive-chunks: "<c:error>Para salir del modo competitivo el clan tiene que tener <c:value><max></c> chunks o menos (tiene <count>)."
   section-name: "<c:error>Nombres de sección: de 1 a 16 letras, números, - o _."
   section-exists: "<c:error>Ya hay una sección llamada <c:value><section></c>."
   section-limit: "<c:error>Como máximo <c:value><max></c> secciones."
@@ -149,11 +151,9 @@ error:
   home-territory: "<c:error>Los homes del clan solo se pueden poner dentro de tu territorio."
   intel-own: "<c:error>Ese es tu propio clan."
   intel-active: "<c:error>Ya tienes esa información por <c:value><time></c>."
-  raid-not-enemy: "<c:error>Tienen que ser enemigos de <c:clan><clan></c> para hacerle una raid."
-  raid-not-competitive: "<c:error><c:clan><clan></c> no está en modo competitivo: ambos clanes tienen que estarlo."
   raid-level: "<c:error><c:clan><clan></c> necesita nivel <c:value><level></c> o más para las raids."
   raid-busy: "<c:error><c:clan><clan></c> ya está en una raid."
-  raid-not-danger: "<c:error><c:clan><clan></c> no está en peligro (no tiene más chunks de los que permite su nivel)."
+  raid-not-danger: "<c:error><c:clan><clan></c> no está en peligro (tiene poder para todos sus chunks)."
   raid-protected: "<c:error><c:clan><clan></c> está protegido de raids por <c:value><time></c>."
   no-raid: "<c:error>Tu clan no está en una raid."
   raid-active: "<c:error>No durante una raid."
@@ -217,6 +217,7 @@ member:
   kicked: "<c:success><c:player><player></c> fue expulsado."
   kicked-you: "<c:warning><c:player><actor></c> te expulsó de <c:clan><clan></c>."
   kicked-broadcast: "<c:text><c:player><actor></c> expulsó a <c:player><player></c>."
+  inactive-broadcast: "<c:muted><c:player><player></c> salió del clan por inactividad (<time> sin jugar)."
   banned: "<c:success><c:player><player></c> quedó bloqueado en el clan."
   banned-you: "<c:warning>Te bloquearon en <c:clan><clan></c>."
   unbanned: "<c:success><c:player><player></c> ya no está bloqueado."
@@ -381,6 +382,7 @@ leave-reason:
   kicked: "expulsado"
   banned: "bloqueado"
   admin: "quitado por un administrador"
+  inactive: "inactividad"
   disbanded: "clan borrado"
   "null": "-"
 
@@ -398,7 +400,7 @@ confirm:
   hint: "<click:run_command:'/clan confirm'><c:action>[Confirmar]</c></click> <c:muted>o escribe /clan confirm antes de <seconds>s."
   nothing: "<c:error>No hay nada que confirmar."
   enemy: "<c:warning>¿Declarar enemigo a <c:clan><clan></c>? Vale para los dos clanes y para hacer las paces tienen que aceptar los dos."
-  competitive-on: "<c:warning>¿Activar el modo competitivo? Se reinicia el KDR de todos los integrantes y el clan pierde experiencia cuando otros clanes matan a sus integrantes."
+  competitive-on: "<c:warning>¿Activar el modo competitivo? Se reinicia el KDR de todos los integrantes. El clan puede tener hasta 36 chunks (30 en modo normal), pero pierde más experiencia y poder cuando otros clanes matan a sus integrantes."
   competitive-off: "<c:warning>¿Desactivar el modo competitivo? El clan sale del ranking de KDR."
   claim: "<c:warning>¿Reclamar este chunk por <c:money><amount></c> del banco?"
   unclaim: "<c:warning>¿Liberar este chunk? El banco recupera <c:money><amount></c>."
@@ -499,6 +501,7 @@ history:
       kicked: "<c:player><actor></c> <c:text>expulsó a <c:player><player>"
       banned: "<c:player><actor></c> <c:text>expulsó y bloqueó a <c:player><player>"
       admin: "<c:player><actor></c> <c:text>quitó a <c:player><player>"
+      inactive: "<c:player><player></c> <c:text>salió por inactividad"
       ban: "<c:player><actor></c> <c:text>bloqueó a <c:player><player>"
       unban: "<c:player><actor></c> <c:text>desbloqueó a <c:player><player>"
       description: "<c:player><actor></c> <c:text>cambió la descripción de <c:player><player>"
@@ -537,6 +540,7 @@ history:
       up: "<c:success>El clan llegó al nivel <c:value><to>"
       down: "<c:error>El clan bajó al nivel <c:value><to>"
       admin: "<c:player><actor></c> <c:text>puso la experiencia en <xp> (nivel <level>)"
+      power: "<c:player><actor></c> <c:text>puso el poder en <power>"
     competitive:
       "on": "<c:player><actor></c> <c:text>activó el modo competitivo"
       "off": "<c:player><actor></c> <c:text>desactivó el modo competitivo"
@@ -607,6 +611,7 @@ admin:
   balance-set: "<c:success>Banco de <c:clan><clan></c>: <c:money><balance></c>."
   capacity-set: "<c:success><c:clan><clan></c> ahora tiene lugar para <c:value><capacity></c> integrantes."
   xp-set: "<c:success><c:clan><clan></c>: nivel <c:value><level></c> (<xp> de experiencia)."
+  power-set: "<c:success><c:clan><clan></c>: poder <c:value><power></c>/<max>."
   relation-set: "<c:success><c:clan><clan></c> y <c:clan><other></c> ahora son <c:value><relation></c>."
   season-ended: "<c:success>Mes <c:value><season></c> cerrado: <c:value><count></c> clanes en el ranking, KDR reiniciado."
   bypass-on: "<c:success>Ahora ignoras la protección de los territorios."
@@ -788,10 +793,10 @@ confirm-menu:
     info: {name: "<c:success>Aceptar la paz con <clan>", lore: ["<c:muted>Pasan a ser neutrales."]}
     confirm: {name: "<c:success>Aceptar"}
   competitive-on:
-    info: {name: "<c:warning>Activar el modo competitivo", lore: ["<c:error>Se reinicia el KDR de todos los integrantes.", "<c:muted>El clan entra al ranking mensual de KDR", "<c:muted>(se reinicia cada mes) y pierde experiencia", "<c:muted>cuando otros clanes matan a sus integrantes."]}
+    info: {name: "<c:warning>Activar el modo competitivo", lore: ["<c:error>Se reinicia el KDR de todos los integrantes.", "<c:muted>El clan entra al ranking mensual de KDR", "<c:muted>(se reinicia cada mes) y puede tener hasta", "<c:muted>36 chunks (30 en modo normal), pero pierde", "<c:muted>más experiencia y poder cuando lo matan."]}
     confirm: {name: "<c:success>Activar"}
   competitive-off:
-    info: {name: "<c:text>Desactivar el modo competitivo", lore: ["<c:muted>El clan sale del ranking de KDR y deja", "<c:muted>de perder experiencia. No se reinicia nada."]}
+    info: {name: "<c:text>Desactivar el modo competitivo", lore: ["<c:muted>El clan sale del ranking de KDR y pierde", "<c:muted>menos al morir. Hasta 30 chunks.", "<c:muted>No se reinicia nada."]}
     confirm: {name: "<c:error>Desactivar"}
   claim:
     info: {name: "<c:text>Reclamar el chunk <x>, <z>", lore: ["<c:muted>Precio: <c:money><amount></c> (banco del clan)."]}
@@ -864,7 +869,7 @@ menus:
     settings: {name: "<c:text>Opciones", lore: ["<c:muted>Modo de entrada, chat, friendly fire...", "", "<c:action>Click: abrir"]}
     history: {name: "<c:text>Historial", lore: ["<c:muted>Quién hizo qué y cuándo.", "", "<c:action>Click: abrir"]}
     chat: {name: "<c:chat>Modo de chat", lore: ["<c:muted>Ahora: <state>", "<c:muted>Clan: todo lo que escribas va al clan.", "<c:muted>Aliados: al clan y sus aliados.", "", "<c:action>Click: <next>"]}
-    level: {name: "<c:success>Nivel <level></c> <c:muted>/ <max>", lore: ["<c:value><bar></c> <c:muted><percent>%", "<c:muted>Experiencia: <c:value><progress>/<cost></c> <c:muted>(total <xp>)", "<c:muted>Nivel seguro: <c:value><safe></c> <c:muted>(no se baja de ahí)", "<c:muted>Experiencia que queda hoy: <c:value><today>", "", "<c:muted>Lo que se puede usar con este nivel:", "<c:muted> Ampliaciones de capacidad: <c:value><capacity>/<capacity_max>", "<c:muted> Homes: <c:value><homes>/<homes_max>", "<c:muted> Mejoras de espera del home: <c:value><warmup>/<warmup_max>", "", "<c:muted>Modo competitivo: <competitive>", "<c:muted>Se gana matando jugadores de otros clanes", "<c:muted>(los enemigos dan el doble) y al Ender Dragon."]}
+    level: {name: "<c:success>Nivel <level></c> <c:muted>/ <max>", lore: ["<c:value><bar></c> <c:muted><percent>%", "<c:muted>Experiencia: <c:value><progress>/<cost></c> <c:muted>(total <xp>)", "<c:muted>Nivel seguro: <c:value><safe></c> <c:muted>(no se baja de ahí)", "<c:muted>Poder: <c:value><power>/<power_max>", "<c:muted>Experiencia que queda hoy: <c:value><today>", "", "<c:muted>Lo que se puede usar con este nivel:", "<c:muted> Ampliaciones de capacidad: <c:value><capacity>/<capacity_max>", "<c:muted> Homes: <c:value><homes>/<homes_max>", "<c:muted> Mejoras de espera del home: <c:value><warmup>/<warmup_max>", "", "<c:muted>Modo competitivo: <competitive>", "<c:muted>Se gana matando jugadores de otros clanes", "<c:muted>(los enemigos dan el doble) y al Ender Dragon."]}
     relations: {name: "<c:text>Relaciones", lore: ["<c:muted>Aliados: <c:success><allies>", "<c:muted>Enemigos: <c:error><enemies>", "<c:muted>Propuestas recibidas: <c:value><proposals>", "", "<c:action>Click: ver"]}
     top: {name: "<c:money>Rankings", lore: ["<c:muted>Tu clan por nivel: <c:value>#<level>", "<c:muted>Por KDR del mes: <c:value><kdr>", "", "<c:action>Click: abrir"]}
     leave: {name: "<c:error>Salir del clan", lore: ["", "<c:action>Click: salir"]}
@@ -962,7 +967,7 @@ menus:
     requirements: {name: "<c:text>Requisitos para entrar", lore: ["<c:muted>Para el modo restringido.", "<c:muted>Activos: <c:value><count>", "", "<c:action>Click: elegir"]}
     description: {name: "<c:text>Descripción del clan", lore: ["", "<c:action>Click: escribirla"]}
     competitive-ready: "ya"
-    competitive: {name: "<c:text>Modo competitivo: <state>", lore: ["<c:muted>Ranking mensual de KDR (se reinicia cada mes).", "<c:muted>El clan pierde experiencia cuando otros", "<c:muted>clanes matan a sus integrantes.", "<c:muted>Al activarlo se reinicia el KDR de todos.", "<c:muted>Se puede volver a cambiar: <c:value><wait>", "", "<c:action>Click: cambiar (solo el líder)"]}
+    competitive: {name: "<c:text>Modo competitivo: <state>", lore: ["<c:muted>Ranking mensual de KDR (se reinicia cada mes).", "<c:muted>Hasta 36 chunks (normal: 30), pero las muertes", "<c:muted>cuestan más experiencia y poder.", "<c:muted>Al activarlo se reinicia el KDR de todos.", "<c:muted>Se puede volver a cambiar: <c:value><wait>", "", "<c:action>Click: cambiar (solo el líder)"]}
     back: {name: "<c:muted>Volver"}
   requirements:
     title: "Requisitos para entrar"
@@ -1068,7 +1073,7 @@ menus:
     war: {name: "<c:error>Guerra en arena", lore: ["<c:muted>Desafía a <c:clan><clan></c> a pelear en una arena,", "<c:muted>con un kit y una apuesta.", "", "<c:action>Click: preparar el desafío"]}
     ally: {name: "<c:success>Aliado", lore: ["<c:muted>Sin PvP entre aliados (salvo que los dos", "<c:muted>tengan el friendly fire activado) y chat de aliados.", "<c:muted>Tienen que aceptar los dos clanes.", "<c:error><wait>", "<state>"]}
     neutral: {name: "<c:text>Neutral", lore: ["<c:muted>Las kills dan la experiencia normal.", "<c:error><wait>", "<state>"]}
-    enemy: {name: "<c:error>Enemigo", lore: ["<c:muted>Las kills dan el doble de experiencia, y", "<c:muted>los clanes competitivos pierden más al morir.", "<c:muted>Vale para los dos clanes, sin preguntar.", "<c:error><wait>", "", "<c:action>Click: declarar"]}
+    enemy: {name: "<c:error>Enemigo", lore: ["<c:muted>Las kills dan el doble de experiencia, y", "<c:muted>cada muerte cuesta 75 de experiencia fijos.", "<c:muted>Vale para los dos clanes, sin preguntar.", "<c:error><wait>", "", "<c:action>Click: declarar"]}
     previous: {name: "<c:action>← Página <page>"}
     next: {name: "<c:action>Página <page> →"}
     back: {name: "<c:muted>Volver"}
@@ -1109,12 +1114,12 @@ menus:
   chest-title: "Cofre de <clan>"
   territory:
     title: "Territorio de <clan>"
-    danger: "<c:error>EN PELIGRO (<count> chunk(s) de más)"
+    danger: "<c:error>EN PELIGRO (<count> chunk(s) sin poder)"
     safe: "<c:success>a salvo"
     attacking: "<c:error>Atacando a <clan>"
     defending: "<c:error>Atacados por <clan>"
     no-raid: "<c:muted>Sin raid"
-    info: {name: "<c:text>Territorio: <c:value><count>/<max></c> chunks", lore: ["<c:muted>Estado: <state>", "<c:muted>Chunk padre: <c:value><parent>", "<c:muted>Experiencia por día: <c:value>+<xp>", "<c:muted>Protección contra raids: <c:value><shield>", "<c:muted>Venganza disponible contra: <c:value><revenge>", "", "<c:muted>Más chunks de los que permite tu nivel =", "<c:muted>peligro: los enemigos pueden atacarte."]}
+    info: {name: "<c:text>Territorio: <c:value><count>/<max></c> chunks", lore: ["<c:muted>Estado: <state>", "<c:muted>Poder: <c:value><power>/<power_max></c> <c:muted>(los chunks piden <needed>)", "<c:muted>Chunk padre: <c:value><parent>", "<c:muted>Experiencia por día: <c:value>+<xp>", "<c:muted>Protección contra raids: <c:value><shield>", "<c:muted>Venganza disponible contra: <c:value><revenge>", "", "<c:muted>Más chunks de los que permite tu nivel =", "<c:muted>peligro: los enemigos pueden atacarte."]}
     claim: {name: "<c:success>Reclamar este chunk", lore: ["<c:muted>Chunk <x>, <z> (dueño: <owner>)", "<c:muted>Precio: <c:money><amount></c> (banco del clan)", "<c:muted>Tiene que tocar un lado de tu territorio.", "", "<c:action>Click: reclamar"]}
     unclaim: {name: "<c:error>Liberar este chunk", lore: ["<c:muted>Devolución: <c:money><amount>", "<c:muted>El chunk padre va al final.", "", "<c:action>Click: liberar"]}
     map: {name: "<c:text>Mapa", lore: ["<c:muted>El territorio a tu alrededor, en el chat.", "", "<c:action>Click: mostrar"]}
@@ -1232,11 +1237,18 @@ level:
   kill-xp: "<c:success>+<amount> de experiencia para el clan"
   kill-enemy-xp: "<c:success>+<amount> de experiencia para el clan <c:error>(enemigo)"
   death-xp: "<c:error>-<amount> de experiencia del clan"
+  kill-power: "<c:success>+<power> de poder para el clan"
+  kill-xp-power: "<c:success>+<amount> de experiencia · +<power> de poder para el clan"
+  kill-enemy-power: "<c:success>+<power> de poder para el clan <c:error>(enemigo)"
+  kill-enemy-xp-power: "<c:success>+<amount> de experiencia · +<power> de poder <c:error>(enemigo)"
+  death-power: "<c:error>-<power> de poder del clan"
+  death-xp-power: "<c:error>-<amount> de experiencia · -<power> de poder del clan"
   dragon-broadcast: "<c:success>El Ender Dragon le dio al clan <c:value><amount></c> de experiencia (<percent>% del daño)."
   dragon-cooldown: "<c:muted>El clan ya cobró experiencia de un dragón; puede volver a cobrar en <time>."
   info-header: "<c:text>Clan <c:clan><clan></c> <c:muted>· nivel <c:value><level></c><c:muted>/<max>"
   info-xp: "<c:muted> Experiencia: <c:value><progress>/<cost></c> <c:muted>(total <xp>, faltan <next> para el siguiente nivel)"
   info-safe: "<c:muted> Nivel seguro: <c:value><level></c> <c:muted>(no se baja de ahí)"
+  info-power: "<c:muted> Poder: <c:value><power>/<max></c> <c:muted>(chunks <count>/<chunks_max>, piden <needed>)"
   info-today: "<c:muted> Experiencia que queda hoy: <c:value><amount>"
   info-unlocks: "<c:muted> En uso: capacidad <c:value><capacity>/<capacity_max></c><c:muted>, homes <c:value><homes>/<homes_max></c><c:muted>, espera del home <c:value><warmup>/<warmup_max>"
   info-competitive-on: "<c:muted> Modo competitivo: <c:warning>activado"
@@ -1278,7 +1290,7 @@ competitive:
   status-on: "<c:text>Modo competitivo: <c:warning>activado"
   status-off: "<c:text>Modo competitivo: <c:value>desactivado"
   status-wait: "<c:muted> Se puede volver a cambiar en <c:value><time>"
-  status-usage: "<c:muted> /clan competitive <on|off> (solo el líder). Activado: ranking mensual de KDR y pérdida de experiencia cuando otros clanes matan a los integrantes; al activarlo se reinicia el KDR de todos."
+  status-usage: "<c:muted> /clan competitive <on|off> (solo el líder). Activado: ranking mensual de KDR, hasta 36 chunks en vez de 30, y más experiencia y poder perdidos cuando otros clanes matan a los integrantes; al activarlo se reinicia el KDR de todos."
   season-position: "<c:success>Mes <c:value><season></c> cerrado: ¡el clan terminó <c:value>#<position></c> en el ranking de KDR!"
   season-reset: "<c:text>Empezó un nuevo mes competitivo: se reinició el KDR del clan."
   no-seasons: "<c:muted>Todavía no se cerró ningún mes."
