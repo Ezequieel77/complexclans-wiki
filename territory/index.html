@@ -807,6 +807,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#danger" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1320,6 +1331,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#danger" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1353,7 +1375,7 @@
 <ul>
 <li><code>/clan claim</code> claims the chunk where you stand; <code>/clan unclaim</code> releases it. Needs <code>clan.claim</code>.</li>
 <li>Each chunk costs 5M from the bank; releasing one gives back 50% (<code>territory.claim-cost</code>, <code>unclaim-refund</code>).</li>
-<li>Most chunks = clan level × <code>chunks-per-level</code> (1): a level 12 clan can hold 12 chunks.</li>
+<li>Most chunks: what the clan's <a href="#power">power</a> holds, up to 30 (normal mode) or 36 (competitive mode).</li>
 <li>The first chunk is the <strong>parent chunk</strong>. New chunks must touch a side (not a corner) of a clan chunk. The parent
   chunk can only be released last, and releasing a chunk can't cut the territory in two.</li>
 <li>Between territories of different clans at least 1 chunk must stay free, diagonals and allies included
@@ -1460,12 +1482,29 @@ disbanded with items in the chest.</p>
 <h2 id="intel">Intel<a class="headerlink" href="#intel" title="Permanent link">&para;</a></h2>
 <p><code>/clan intel &lt;clan&gt;</code>, or <strong>Intel</strong> in the menu of another clan (needs <code>clan.intel</code>): for 2.5M, your clan sees for 1 hour
 their chunks, base upgrades, active effects, chest size, online members and raid protection. Never coordinates.</p>
+<h2 id="power">Power<a class="headerlink" href="#power" title="Permanent link">&para;</a></h2>
+<p>Power is what keeps the chunks. Each chunk needs <strong>10 power</strong> (<code>power.per-chunk</code>), and the clan can't claim more than
+its power allows: 30 chunks in normal mode, 36 in competitive (<code>power.max-chunks-normal</code>, <code>max-chunks-competitive</code>).</p>
+<ul>
+<li><strong>Max power</strong> = 60 + 10 × level (<code>power.start</code>, <code>per-level</code>): 60 at level 0 (6 chunks), 360 at level 30.</li>
+<li><strong>Goes up:</strong> +10 per hour and +5 for each kill of a player of another clan, never above the max.</li>
+<li><strong>Goes down</strong> when a member is killed by a player of another clan: −5 in normal mode, −10 in competitive. In a raid,
+  competitive clans lose the same and normal clans lose nothing (only experience). Arena wars don't touch power unless
+  <code>war.power-loss: true</code>.</li>
+<li><strong>Leveling up</strong> only raises the max; the power fills up with time and kills.</li>
+<li><strong>Dropping a level</strong> keeps the power: a clan can be at 300/200. Then it doesn't grow until it is below the max
+  again. Optional: <code>power.level-down-loss</code> (power lost per level dropped).</li>
+<li>Optional: members who don't play for <code>inactive-kick</code> (e.g. <code>30d</code>) leave the clan on their own, and each one can cost
+  <code>power.inactive-kick-loss</code>.</li>
+</ul>
+<p><code>/clan level</code>, the territory menu and the placeholders <code>%complexclans_power%</code>, <code>%complexclans_power_max%</code> and
+<code>%complexclans_power_needed%</code> show it. Admins: <code>/clanadmin power &lt;clan&gt; &lt;amount&gt;</code>.</p>
 <h2 id="danger">Danger<a class="headerlink" href="#danger" title="Permanent link">&para;</a></h2>
-<p>A clan with <strong>more chunks than its level allows</strong> is <strong>in danger</strong>. This is public (shown in <code>/clan info</code> and on the
-map). A clan in danger can be <a href="../raids/">raided</a> by its enemies. Before that happens it can release the extra chunks;
-during a raid it can't. It also can't leave the competitive mode while in danger.</p>
-<p>A clan usually ends up in danger when it <strong>drops a level</strong> (for example after losing experience in competitive
-mode or in a war) while holding as many chunks as its old level allowed.</p>
+<p>A clan with <strong>less power than its chunks need</strong> is <strong>in danger</strong>. This is public (shown in <code>/clan info</code> and on the
+map). Any clan of level 10 or more can <a href="../raids/">raid</a> it. Before that happens it can release the chunks it can't
+hold; during a raid it can't. The mode can't change while in danger.</p>
+<p>A clan usually ends up in danger when its members <strong>die a lot</strong> while holding about as many chunks as its power
+allows. Power comes back with time (+10 per hour), so the danger can pass on its own.</p>
 
 
 

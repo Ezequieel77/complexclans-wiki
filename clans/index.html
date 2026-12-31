@@ -1402,6 +1402,8 @@
 <li><strong>Requirements</strong> are defined by the server in <code>config.yml</code> → <code>requirements</code> (a permission, or a PlaceholderAPI
   value with a minimum). Each clan only picks which ones it uses, so nobody can type their own placeholders.</li>
 <li><code>rejoin-cooldown</code>: time a player waits after leaving a clan before joining another one (0 = none).</li>
+<li><code>inactive-kick</code>: members (not the leader) who don't join for this long leave the clan on their own (0 = never,
+  e.g. <code>30d</code>). Each one can cost the clan power (<code>power.inactive-kick-loss</code>).</li>
 <li>Invitations and requests are saved: they survive a restart.</li>
 </ul>
 <h2 id="members">Members<a class="headerlink" href="#members" title="Permanent link">&para;</a></h2>

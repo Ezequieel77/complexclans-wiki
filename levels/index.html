@@ -624,6 +624,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#losing-experience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Losing experience
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#against-abuse-levelsanti-abuse" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1266,6 +1277,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#losing-experience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Losing experience
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#against-abuse-levelsanti-abuse" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1361,8 +1383,9 @@
 
 <h1 id="levels-and-competitive-mode">Levels and competitive mode<a class="headerlink" href="#levels-and-competitive-mode" title="Permanent link">&para;</a></h1>
 <h2 id="levels-and-experience">Levels and experience<a class="headerlink" href="#levels-and-experience" title="Permanent link">&para;</a></h2>
-<p>Every clan starts at level 1. There are 30 levels (<code>levels.max-level</code>). Going from level N to N+1 costs
-<code>base-cost + cost-increase × (N − 1)</code>: with the defaults (40 and 6), level 30 needs about 3,600 experience in total.</p>
+<p>Every clan starts at level 0. There are 30 levels (<code>levels.max-level</code>). Going from level 0 to 1 costs <code>base-cost</code>, and
+from level N to N+1 <code>base-cost + cost-increase × (N − 1)</code>: with the defaults (40 and 6), level 30 needs about 3,600
+experience in total.</p>
 <table>
 <thead>
 <tr>
@@ -1397,8 +1420,33 @@
 </tr>
 </tbody>
 </table>
-<p><code>/clan level</code> (or the level item of the menu) shows the bar, the safe level and what the level unlocks.</p>
-<p><strong>Safe levels</strong> 5, 10, 15, 20, 25 and 30: once a clan reaches one, it can't drop below it (raids and arena war bets
+<p><code>/clan level</code> (or the level item of the menu) shows the bar, the safe level, the <a href="../territory/#power">power</a> and what
+the level unlocks.</p>
+<h3 id="losing-experience">Losing experience<a class="headerlink" href="#losing-experience" title="Permanent link">&para;</a></h3>
+<p>When a member is killed by a player of another clan (not an ally), the clan loses:</p>
+<table>
+<thead>
+<tr>
+<th>Killer</th>
+<th>Normal mode</th>
+<th>Competitive mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neutral clan</td>
+<td>10 + 1 × members</td>
+<td>10 + 2 × members</td>
+</tr>
+<tr>
+<td>Enemy clan</td>
+<td>75</td>
+<td>75</td>
+</tr>
+</tbody>
+</table>
+<p>Big clans lose more. Raids have their own loss (see <a href="../raids/">Raids</a>).</p>
+<p><strong>Safe levels</strong> 10 and 20: once a clan reaches one, it can't drop below it, in both modes (raids and arena war bets
 ignore this). Experience never goes below 0.</p>
 <h3 id="against-abuse-levelsanti-abuse">Against abuse (<code>levels.anti-abuse</code>)<a class="headerlink" href="#against-abuse-levelsanti-abuse" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1430,7 +1478,7 @@ ignore this). Experience never goes below 0.</p>
 </tr>
 <tr>
 <td>Chunks</td>
-<td>level × <code>territory.chunks-per-level</code></td>
+<td>depends on the <a href="../territory/#power">power</a>, not directly on the level</td>
 </tr>
 </tbody>
 </table>
@@ -1442,13 +1490,13 @@ kill and death is announced to the clan with the KDR before and after. Players w
 <h2 id="competitive-mode">Competitive mode<a class="headerlink" href="#competitive-mode" title="Permanent link">&para;</a></h2>
 <p>Only the leader turns it on or off: <code>/clan competitive on|off</code> or the clan settings.</p>
 <ul>
-<li><strong>On:</strong> the clan enters the <strong>monthly KDR ranking</strong>, and it loses experience when a member is killed by a player
-  of another clan: <code>5 + members of the clan</code> (neutral killer) or <code>15 + members</code> (enemy killer). Big clans lose more.
+<li><strong>On:</strong> the clan enters the <strong>monthly KDR ranking</strong> and can hold up to <strong>36 chunks</strong> (30 in normal mode), but
+  loses more experience and power when members are killed (see the table above and <a href="../territory/#power">Power</a>).
   Turning it on <strong>resets the KDR</strong> of every member (a confirmation menu says so).</li>
-<li><strong>Off:</strong> nothing is reset; the clan leaves the ranking and stops losing experience.</li>
-<li>After a change, the mode can't change again for 7 days (<code>competitive.toggle-cooldown</code>). It can't be turned off in
-  combat, in danger or during a raid.</li>
-<li>Only competitive clans can raid and be raided.</li>
+<li><strong>Off:</strong> nothing is reset; the clan leaves the ranking. To turn it off the clan needs 30 chunks or fewer
+  (<code>competitive.extra-chunks-raidable: true</code> allows it anyway, and the extra chunks leave the clan in danger).</li>
+<li>After a change, the mode can't change again for 7 days (<code>competitive.toggle-cooldown</code>). It can't change in danger
+  or during a raid, and it can't be turned off in combat.</li>
 </ul>
 <h3 id="monthly-season">Monthly season<a class="headerlink" href="#monthly-season" title="Permanent link">&para;</a></h3>
 <p>On the 1st of every month (00:00, server time) the plugin saves the KDR ranking of the month, runs the rewards and

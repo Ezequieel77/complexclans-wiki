@@ -1248,13 +1248,12 @@
 
 
 <h1 id="raids">Raids<a class="headerlink" href="#raids" title="Permanent link">&para;</a></h1>
-<p>Una raid permite que un clan ataque el territorio de un enemigo que tiene <strong>más chunks de los que permite su nivel</strong>, y
-le quite los chunks que le sobran.</p>
+<p>Una raid permite que un clan ataque el territorio de un clan <strong>en peligro</strong> (con menos <a href="../territory/#poder">poder</a> del
+que piden sus chunks), y le quite los chunks que no puede sostener.</p>
 <h2 id="requisitos">Requisitos<a class="headerlink" href="#requisitos" title="Permanent link">&para;</a></h2>
 <p><code>/clan raid &lt;clan&gt;</code> (necesita <code>clan.raid</code>, cuesta 1M del banco) funciona cuando:</p>
 <ul>
-<li>los dos clanes están en <strong>modo competitivo</strong> y son <strong>enemigos</strong>;</li>
-<li>los dos tienen nivel 10 o más (<code>raids.min-level</code>);</li>
+<li>los dos tienen nivel 10 o más (<code>raids.min-level</code>). No hace falta que sean enemigos ni competitivos;</li>
 <li>el defensor está <strong>en peligro</strong> y sin protección, y ninguno de los dos está en otra raid.</li>
 </ul>
 <p>El defensor no puede rechazarla, y la raid puede empezar aunque no haya defensores conectados.</p>
@@ -1262,13 +1261,14 @@ le quite los chunks que le sobran.</p>
 <p>Dura 12 horas (<code>raids.duration</code>) o hasta que un clan se rinda.</p>
 <ul>
 <li>Entre los dos clanes, las kills no dan experiencia; <strong>cada muerte quita 100 de experiencia</strong> (máximo 500 por hora
-  por clan) y <strong>los niveles seguros no protegen</strong>: un clan puede bajar hasta el nivel 1.</li>
+  por clan) y <strong>los niveles seguros no protegen</strong>: un clan puede bajar hasta el nivel 0. Poder: el clan del que mata
+  suma 5; el del muerto pierde 10 si es competitivo y nada si es normal.</li>
 <li><strong>Tomar un chunk:</strong> párate en un chunk de borde del defensor (que no sea el chunk padre) y usa
   <code>/clan raid targethere</code> (funciona en combate). Después <strong>agáchate dentro</strong>: cada atacante agachado suma 1 punto por
   segundo, y con 300 puntos se toma el chunk. El progreso se guarda si se van, pero vuelve a 0 si muere cualquier
   atacante. El defensor recibe avisos con los puntos que faltan (300, 240, 180, 120, 60, 30, 15, 10, 5).</li>
-<li>Solo se pueden tomar chunks que sobran: cuando los chunks del defensor vuelven a ser iguales a su nivel, no queda
-  nada para tomar. Tomar un chunk no puede partir el territorio del defensor en dos.</li>
+<li>Solo se pueden tomar los chunks que su poder no sostiene: cuando el defensor sale del peligro, no queda nada para
+  tomar. Tomar un chunk no puede partir el territorio del defensor en dos.</li>
 <li>Un chunk tomado queda <strong>compartido durante 12 horas</strong>: solo los dos clanes pueden usarlo. Después queda libre para
   reclamar.</li>
 <li>La protección del territorio sigue valiendo para todos los demás.</li>
@@ -1292,7 +1292,7 @@ le quite los chunks que le sobran.</p>
 </tr>
 <tr>
 <td>El defensor se rinde</td>
-<td>Entrega chunks de borde al azar hasta que sus chunks sean iguales a su nivel (gratis si ya lo son)</td>
+<td>Entrega chunks de borde al azar hasta que su poder sostenga el resto (gratis si ya lo hace)</td>
 </tr>
 <tr>
 <td>Un admin (<code>/clanadmin raid end &lt;clan&gt;</code>)</td>

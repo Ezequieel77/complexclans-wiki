@@ -1248,13 +1248,12 @@
 
 
 <h1 id="raids">Raids<a class="headerlink" href="#raids" title="Permanent link">&para;</a></h1>
-<p>A raid lets a clan attack the territory of an enemy that holds <strong>more chunks than its level allows</strong>, and take the
-extra chunks.</p>
+<p>A raid lets a clan attack the territory of a clan <strong>in danger</strong> (less <a href="../territory/#power">power</a> than its chunks
+need), and take the chunks it can't hold.</p>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <p><code>/clan raid &lt;clan&gt;</code> (needs <code>clan.raid</code>, costs 1M from the bank) works when:</p>
 <ul>
-<li>both clans are in <strong>competitive mode</strong> and are <strong>enemies</strong>;</li>
-<li>both have level 10 or more (<code>raids.min-level</code>);</li>
+<li>both have level 10 or more (<code>raids.min-level</code>). They don't need to be enemies or competitive;</li>
 <li>the defender is <strong>in danger</strong> and not protected, and neither clan is in another raid.</li>
 </ul>
 <p>The defender can't refuse, and the raid can start even if no defender is online.</p>
@@ -1262,12 +1261,14 @@ extra chunks.</p>
 <p>It lasts 12 hours (<code>raids.duration</code>) or until a clan surrenders.</p>
 <ul>
 <li>Between the two clans, kills give no experience; <strong>each death takes 100 experience</strong> (at most 500 per hour per
-  clan) and <strong>safe levels don't protect</strong>: a clan can drop down to level 1.</li>
+  clan) and <strong>safe levels don't protect</strong>: a clan can drop down to level 0. Power: the killer's clan gets +5;
+  the dead player's clan loses 10 if it is competitive, nothing if it is normal.</li>
 <li><strong>Taking a chunk:</strong> stand in a border chunk of the defender (not the parent chunk) and use <code>/clan raid targethere</code>
   (it works in combat). Then <strong>sneak inside</strong> it: each sneaking attacker adds 1 point per second, and 300 points take
   the chunk. Progress is kept if you leave, but goes back to 0 if any attacker dies. The defender gets alerts with
   the points left (300, 240, 180, 120, 60, 30, 15, 10, 5).</li>
-<li>Only extra chunks can be taken: when the defender's chunks are back to its level, there is nothing left to take.
+<li>Only the chunks its power can't hold can be taken: when the defender is out of danger, there is nothing left to
+  take.
   Taking a chunk can't cut the defender's territory in two.</li>
 <li>A taken chunk is <strong>shared for 12 hours</strong>: only the two clans can use it. Then it is free to claim.</li>
 <li>Territory protection still applies to everyone else.</li>
@@ -1291,7 +1292,7 @@ extra chunks.</p>
 </tr>
 <tr>
 <td>The defender surrenders</td>
-<td>Gives up random border chunks until its chunks equal its level (free if they already do)</td>
+<td>Gives up random border chunks until its power holds the rest (free if it already does)</td>
 </tr>
 <tr>
 <td>An admin (<code>/clanadmin raid end &lt;clan&gt;</code>)</td>

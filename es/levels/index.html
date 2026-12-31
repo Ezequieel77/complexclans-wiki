@@ -624,6 +624,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#perder-experiencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perder experiencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#contra-el-abuso-levelsanti-abuse" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1266,6 +1277,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#perder-experiencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perder experiencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#contra-el-abuso-levelsanti-abuse" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1361,9 +1383,9 @@
 
 <h1 id="niveles-y-modo-competitivo">Niveles y modo competitivo<a class="headerlink" href="#niveles-y-modo-competitivo" title="Permanent link">&para;</a></h1>
 <h2 id="niveles-y-experiencia">Niveles y experiencia<a class="headerlink" href="#niveles-y-experiencia" title="Permanent link">&para;</a></h2>
-<p>Todos los clanes empiezan en nivel 1. Hay 30 niveles (<code>levels.max-level</code>). Pasar del nivel N al N+1 cuesta
-<code>base-cost + cost-increase × (N − 1)</code>: con los valores por defecto (40 y 6), el nivel 30 necesita unos 3.600 de
-experiencia en total.</p>
+<p>Todos los clanes empiezan en nivel 0. Hay 30 niveles (<code>levels.max-level</code>). Pasar del nivel 0 al 1 cuesta <code>base-cost</code>,
+y del nivel N al N+1 <code>base-cost + cost-increase × (N − 1)</code>: con los valores por defecto (40 y 6), el nivel 30 necesita
+unos 3.600 de experiencia en total.</p>
 <table>
 <thead>
 <tr>
@@ -1398,9 +1420,34 @@ experiencia en total.</p>
 </tr>
 </tbody>
 </table>
-<p><code>/clan level</code> (o el ítem de nivel del menú) muestra la barra, el nivel seguro y lo que desbloquea el nivel.</p>
-<p><strong>Niveles seguros</strong> 5, 10, 15, 20, 25 y 30: cuando un clan llega a uno, ya no baja de ahí (las raids y las apuestas de
-las guerras en arena no lo respetan). La experiencia nunca baja de 0.</p>
+<p><code>/clan level</code> (o el ítem de nivel del menú) muestra la barra, el nivel seguro, el <a href="../territory/#poder">poder</a> y lo que
+desbloquea el nivel.</p>
+<h3 id="perder-experiencia">Perder experiencia<a class="headerlink" href="#perder-experiencia" title="Permanent link">&para;</a></h3>
+<p>Cuando un jugador de otro clan (que no sea aliado) mata a un integrante, el clan pierde:</p>
+<table>
+<thead>
+<tr>
+<th>Asesino</th>
+<th>Modo normal</th>
+<th>Modo competitivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clan neutral</td>
+<td>10 + 1 × integrantes</td>
+<td>10 + 2 × integrantes</td>
+</tr>
+<tr>
+<td>Clan enemigo</td>
+<td>75</td>
+<td>75</td>
+</tr>
+</tbody>
+</table>
+<p>Los clanes grandes pierden más. Las raids tienen su propia pérdida (ver <a href="../raids/">Raids</a>).</p>
+<p><strong>Niveles seguros</strong> 10 y 20: cuando un clan llega a uno, ya no baja de ahí, en los dos modos (las raids y las apuestas
+de las guerras en arena no lo respetan). La experiencia nunca baja de 0.</p>
 <h3 id="contra-el-abuso-levelsanti-abuse">Contra el abuso (<code>levels.anti-abuse</code>)<a class="headerlink" href="#contra-el-abuso-levelsanti-abuse" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Como máximo 800 de experiencia por clan y 200 por jugador al día (se reinicia a las 00:00, hora del servidor).</li>
@@ -1431,7 +1478,7 @@ las guerras en arena no lo respetan). La experiencia nunca baja de 0.</p>
 </tr>
 <tr>
 <td>Chunks</td>
-<td>nivel × <code>territory.chunks-per-level</code></td>
+<td>dependen del <a href="../territory/#poder">poder</a>, no directamente del nivel</td>
 </tr>
 </tbody>
 </table>
@@ -1444,13 +1491,13 @@ kill y muerte se avisa al clan con el KDR de antes y de después. Los jugadores 
 <h2 id="modo-competitivo">Modo competitivo<a class="headerlink" href="#modo-competitivo" title="Permanent link">&para;</a></h2>
 <p>Solo el líder lo activa o lo desactiva: <code>/clan competitive on|off</code> o desde las opciones del clan.</p>
 <ul>
-<li><strong>Activado:</strong> el clan entra al <strong>ranking mensual de KDR</strong>, y pierde experiencia cuando un jugador de otro clan mata
-  a un integrante: <code>5 + integrantes del clan</code> (asesino neutral) o <code>15 + integrantes</code> (asesino enemigo). Los clanes
-  grandes pierden más. Activarlo <strong>reinicia el KDR</strong> de todos los integrantes (un menú de confirmación lo avisa).</li>
-<li><strong>Desactivado:</strong> no se reinicia nada; el clan sale del ranking y deja de perder experiencia.</li>
-<li>Después de un cambio, el modo no puede cambiar de nuevo durante 7 días (<code>competitive.toggle-cooldown</code>). No se puede
-  desactivar en combate, en peligro ni durante una raid.</li>
-<li>Solo los clanes competitivos pueden hacer raids y recibirlas.</li>
+<li><strong>Activado:</strong> el clan entra al <strong>ranking mensual de KDR</strong> y puede tener hasta <strong>36 chunks</strong> (30 en modo normal), pero
+  pierde más experiencia y poder cuando matan a sus integrantes (ver la tabla de arriba y <a href="../territory/#poder">Poder</a>).
+  Activarlo <strong>reinicia el KDR</strong> de todos los integrantes (un menú de confirmación lo avisa).</li>
+<li><strong>Desactivado:</strong> no se reinicia nada; el clan sale del ranking. Para desactivarlo, el clan tiene que tener 30 chunks
+  o menos (<code>competitive.extra-chunks-raidable: true</code> lo permite igual, y los chunks de más dejan al clan en peligro).</li>
+<li>Después de un cambio, el modo no puede cambiar de nuevo durante 7 días (<code>competitive.toggle-cooldown</code>). No puede
+  cambiar en peligro ni durante una raid, y no se puede desactivar en combate.</li>
 </ul>
 <h3 id="temporada-mensual">Temporada mensual<a class="headerlink" href="#temporada-mensual" title="Permanent link">&para;</a></h3>
 <p>El día 1 de cada mes (00:00, hora del servidor) el plugin guarda el ranking de KDR del mes, entrega los premios y
